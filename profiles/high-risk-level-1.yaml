@@ -1,0 +1,91 @@
+profile:
+  uuid: 6b8acd00-915f-53ab-b574-14a58743a201
+  metadata:
+    title: High-Risk - Level 1
+    last-modified: '2026-03-24T00:00:00+08:00'
+    version: 2026.03.24
+    oscal-version: 1.1.2
+    props:
+    - name: label
+      value: high-risk-level-1
+    - name: risk
+      value: high-risk
+    - name: level
+      value: '1'
+    remarks: The Level 1 baseline includes controls that support a standard secure product. Agencies can
+      seek approval from the agency's ICT and Digitalisation Steering Committee (IDSC) or delegated approval
+      authority such as the agency CIO or CISO for deviations from controls in this baseline in any default
+      system security plan. Deviations must be documented in a custom System Security Plan with explanations
+      for each deviation and submitted centrally. If a control is not applicable to the system, the agency
+      does not need to seek IDSC approval but must provide explanation for why it is not applicable.
+  imports:
+  - href: trestle://profiles/high-risk-level-0.yaml
+    include-all: {}
+  - href: trestle://catalogs/im8-reform.yaml
+    include-controls:
+    - with-ids:
+      - as-2
+      - as-9
+      - as-13
+      - as-15
+      - sc-1
+      - sc-4
+      - sc-5
+      - sc-6
+      - ns-2
+      - ns-3
+      - ns-4
+      - ns-6
+      - ns-7
+      - ns-9
+      - ns-10
+      - dp-2
+      - dp-3
+      - dp-4
+      - lm-10
+      - lm-11
+      - lm-14
+      - lm-15
+      - lm-19
+      - lm-21
+      - ac-4
+      - ac-7
+      - ac-8
+      - ac-9
+      - ac-11
+      - ac-12
+      - ac-13
+      - ac-14
+      - ac-16
+      - cs-3
+      - cs-4
+      - cs-7
+      - cs-8
+      - cs-9
+      - cs-10
+      - is-1
+      - is-2
+      - is-4
+      - is-6
+      - is-8
+      - is-9
+      - is-10
+      - is-12
+      - is-13
+      - sd-1
+      - sd-2
+      - sd-3
+      - sd-4
+      - sd-5
+      - sd-7
+      - sd-10
+      - ck-2
+      - ck-3
+      - hr-2
+      - hr-3
+      - rs-2
+  merge:
+    combine:
+      method: merge
+    as-is: true
+  modify: {}

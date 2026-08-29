@@ -1,0 +1,121 @@
+<?xml version='1.0' encoding='utf-8'?>
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="b7747060-bab3-5545-8cf0-bb68c0d6ed34">
+   <metadata>
+      <title>Medium-Risk - Level 1</title>
+      <last-modified>2026-03-24T00:00:00+08:00</last-modified>
+      <version>2026.03.24</version>
+      <oscal-version>1.1.2</oscal-version>
+      <prop name="label" value="medium-risk-level-1" />
+      <prop name="risk" value="medium-risk" />
+      <prop name="level" value="1" />
+      <role id="creator">
+         <title>Creator</title>
+      </role>
+      <role id="contact">
+         <title>Contact</title>
+      </role>
+      <party uuid="d42526af-0b2b-4b27-82b3-2a2f24db5f07" type="organization">
+         <name>IM8-reform Medium Risk Working Group</name>
+         <email-address>kevin_kb_ng@tech.gov.sg</email-address>
+         <email-address>hunter_nield@tech.gov.sg</email-address>
+         <email-address>goh_sheen_an@tech.gov.sg</email-address>
+         <email-address>alex_ng@tech.gov.sg</email-address>
+         <email-address>nitya@open.gov.sg</email-address>
+         <email-address>andy_hh_chua@tech.gov.sg</email-address>
+         <email-address>nicholas_tan_from.persolkelly@tech.gov.sg</email-address>
+         <email-address>ivan_leong@htx.gov.sg</email-address>
+         <email-address>samuel_huang@tech.gov.sg</email-address>
+         <email-address>eileen_goh@tech.gov.sg</email-address>
+         <email-address>eugene_lim@tech.gov.sg</email-address>
+      </party>
+      <responsible-party role-id="creator">
+         <party-uuid>d42526af-0b2b-4b27-82b3-2a2f24db5f07</party-uuid>
+      </responsible-party>
+      <responsible-party role-id="contact">
+         <party-uuid>d42526af-0b2b-4b27-82b3-2a2f24db5f07</party-uuid>
+      </responsible-party>
+      <remarks>
+         <p>The Level 1 baseline includes controls that support a standard secure product. Agencies can seek approval from the agency's ICT and Digitalisation Steering Committee (IDSC) or delegated approval authority such as the agency CIO or CISO for deviations from controls in this baseline in any default system security plan. Deviations must be documented in a custom System Security Plan with explanations for each deviation and submitted centrally. If a control is not applicable to the system, the agency does not need to seek IDSC approval but must provide explanation for why it is not applicable.</p>
+      </remarks>
+   </metadata>
+   <import href="trestle://profiles/medium-risk-level-0.xml">
+      <include-all />
+   </import>
+   <import href="trestle://catalogs/im8-reform.xml">
+      <include-controls>
+         <with-id>as-2</with-id>
+         <with-id>as-4</with-id>
+         <with-id>as-5</with-id>
+         <with-id>as-6</with-id>
+         <with-id>as-9</with-id>
+         <with-id>as-11</with-id>
+         <with-id>as-15</with-id>
+         <with-id>sc-1</with-id>
+         <with-id>sc-3</with-id>
+         <with-id>sc-4</with-id>
+         <with-id>sc-5</with-id>
+         <with-id>sc-6</with-id>
+         <with-id>st-2</with-id>
+         <with-id>st-5</with-id>
+         <with-id>ns-2</with-id>
+         <with-id>ns-3</with-id>
+         <with-id>ns-4</with-id>
+         <with-id>ns-6</with-id>
+         <with-id>ns-7</with-id>
+         <with-id>ns-8</with-id>
+         <with-id>br-2</with-id>
+         <with-id>br-3</with-id>
+         <with-id>dp-2</with-id>
+         <with-id>dp-3</with-id>
+         <with-id>dp-4</with-id>
+         <with-id>lm-1</with-id>
+         <with-id>lm-2</with-id>
+         <with-id>lm-5</with-id>
+         <with-id>lm-7</with-id>
+         <with-id>lm-8</with-id>
+         <with-id>lm-10</with-id>
+         <with-id>lm-19</with-id>
+         <with-id>ac-1</with-id>
+         <with-id>ac-4</with-id>
+         <with-id>ac-7</with-id>
+         <with-id>ac-8</with-id>
+         <with-id>ac-9</with-id>
+         <with-id>ac-12</with-id>
+         <with-id>ac-14</with-id>
+         <with-id>cs-3</with-id>
+         <with-id>cs-4</with-id>
+         <with-id>cs-7</with-id>
+         <with-id>cs-8</with-id>
+         <with-id>cs-9</with-id>
+         <with-id>cs-10</with-id>
+         <with-id>pm-1</with-id>
+         <with-id>pm-2</with-id>
+         <with-id>pm-6</with-id>
+         <with-id>is-1</with-id>
+         <with-id>is-2</with-id>
+         <with-id>is-3</with-id>
+         <with-id>is-4</with-id>
+         <with-id>is-5</with-id>
+         <with-id>is-6</with-id>
+         <with-id>is-7</with-id>
+         <with-id>is-9</with-id>
+         <with-id>is-10</with-id>
+         <with-id>is-12</with-id>
+         <with-id>is-13</with-id>
+         <with-id>sd-1</with-id>
+         <with-id>sd-2</with-id>
+         <with-id>sd-3</with-id>
+         <with-id>sd-4</with-id>
+         <with-id>sd-5</with-id>
+         <with-id>sd-6</with-id>
+         <with-id>sd-7</with-id>
+         <with-id>ck-1</with-id>
+         <with-id>ck-2</with-id>
+      </include-controls>
+   </import>
+   <merge>
+      <combine method="merge" />
+      <as-is>true</as-is>
+   </merge>
+   <modify />
+</profile>

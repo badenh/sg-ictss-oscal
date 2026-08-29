@@ -1,0 +1,261 @@
+<?xml version='1.0' encoding='utf-8'?>
+<catalog xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="4fa5b9c2-7097-5bf5-89da-0d1bde5113d9">
+   <metadata>
+      <title>Low-Risk - Level 0 (resolved)</title>
+      <last-modified>2026-03-24T00:00:00+08:00</last-modified>
+      <version>2026.03.24</version>
+      <oscal-version>1.1.2</oscal-version>
+      <prop name="label" value="low-risk-level-0" />
+      <prop name="risk" value="low-risk" />
+      <prop name="level" value="0" />
+      <prop name="resolution" value="profile-resolved" />
+      <prop name="keywords" value="IM8, GovTech, Singapore, cloud, instruction manual, application security" />
+      <role id="creator">
+         <title>Creator</title>
+      </role>
+      <role id="contact">
+         <title>Contact</title>
+      </role>
+      <party uuid="e738ab7c-ed26-4fe6-a1e7-f485265d50cc" type="organization">
+         <name>Workstream 1A (Content), IM8-reform Executive Committee</name>
+         <email-address>kevin_kb_ng@tech.gov.sg</email-address>
+         <email-address>hunter_nield@tech.gov.sg</email-address>
+         <email-address>eugene_lim@pmo.gov.sg</email-address>
+      </party>
+      <responsible-party role-id="creator">
+         <party-uuid>e738ab7c-ed26-4fe6-a1e7-f485265d50cc</party-uuid>
+      </responsible-party>
+      <responsible-party role-id="contact">
+         <party-uuid>e738ab7c-ed26-4fe6-a1e7-f485265d50cc</party-uuid>
+      </responsible-party>
+      <remarks>
+         <p>The Level 0 baseline includes controls that provide central oversight of systems' security. Agencies cannot deviate from controls in this baseline.</p>
+      </remarks>
+   </metadata>
+   <group id="dp">
+      <title>Data Protection</title>
+      <part name="overview">
+         <p>Controls to protect the data of a system.</p>
+      </part>
+      <control id="dp-1">
+         <title>Data Residency</title>
+         <param id="dp-1_prm_1" class="str">
+            <label>country</label>
+            <guideline>
+               <p>The country the data resides in.</p>
+            </guideline>
+         </param>
+         <param id="dp-1_prm_2" class="str">
+            <label>type</label>
+            <guideline>
+               <p>The type of data that should have enforced data residency.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to enforce data residency in the appropriate country may lead to legal and regulatory compliance issues, privacy concerns, and potential unauthorised access or storage of sensitive data outside the jurisdiction, increasing the risk of legal consequences and data breaches." />
+         <prop name="published" value="2023-08-10T23:29:40+0800" />
+         <prop name="last-modified" value="2025-02-18T18:04:37+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 1.6: Compliance</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.3/S3</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 1.1/S1a</text>
+         </link>
+         <link href="#e53f998a-09d0-4fc5-be2c-9d891c8cded3" rel="reference">
+            <text>IM8 Cloud SaaS Security: 1.1/S4</text>
+         </link>
+         <part id="dp-1_smt" name="statement">
+            <p>Enforce data residency of <insert type="param" id-ref="dp-1_prm_2" /> data in <insert type="param" id-ref="dp-1_prm_1" />.</p>
+         </part>
+         <part id="dp-1_gdn" name="guidance">
+            <p>Data residency in Singapore must be enforced for <insert type="param" id-ref="dp-1_prm_2" /> data.</p>
+         </part>
+      </control>
+   </group>
+   <group id="is">
+      <title>Infrastructure Security</title>
+      <part name="overview">
+         <p>Controls to secure infrastructure that host applications, services, and data.</p>
+      </part>
+      <control id="is-11">
+         <title>Central Domain Name Registration</title>
+         <prop name="risk-statement" value="Improper management of domain names increase the risk of phishing attacks or domain takeovers." />
+         <prop name="published" value="2024-03-18T01:21:38+0800" />
+         <prop name="last-modified" value="2025-01-27T12:56:45+0800" />
+         <link href="#3402c67f-c59f-440a-b82d-81cf4d92de90" rel="reference">
+            <text>IM8 Cloud ADO: 2.1/S1, 2.1/S2</text>
+         </link>
+         <link href="#c83c5d3f-cb13-492b-9028-ab7dc717e396" rel="reference">
+            <text>MCI ICT Circular Minute No 5/2014: Internet Domain Names Registration, Management and Protection</text>
+         </link>
+         <part id="is-11_smt" name="statement">
+            <p>Register .gov.sg and .edu.sg domain names with GovTech as the sole registrar.</p>
+         </part>
+         <part id="is-11_gdn" name="guidance">
+            <p>Use the Whole of Government Domain Name Server (DNS) portal on the IT Service Management (ITSM) portal to register domain names. While the root level of the domain must be registered with ITSM, the use of subdomain delegation to external DNS Services (e.g. AWS Route53, Cloudflare DNS, etc) is allowed.</p>
+         </part>
+      </control>
+      <control id="is-14">
+         <title>Singapore SMS Sender ID Registry Registration</title>
+         <prop name="risk-statement" value="Lack of Sender ID registration allows malicious entities to spoof legitimate Government SMSes." />
+         <prop name="published" value="2024-05-21T02:15:22+0800" />
+         <prop name="last-modified" value="2025-01-27T12:56:45+0800" />
+         <link href="#17e0e48b-e687-4dbf-afb0-56adfc0bbc3e" rel="reference">
+            <text>PMO(SNDGO) Circular Minute No 4/2022: Mandatory Registration with the Singapore SMS Sender ID Registry</text>
+         </link>
+         <link href="#824c06dc-a7bb-4d1a-8ea7-7ce2095ff55c" rel="reference">
+            <text>PMO(SNDGO) Circular No 1/2024: Implementation of Measures to Establish Trusted Channels for Government Calls and Messages (Building Trusted Networks)</text>
+         </link>
+         <link href="#31761a08-1ca2-48f2-90f5-13fc96128f45" rel="reference">
+            <text>PMO (SNDGO) Circular No 2/2024: Amendments to PMO (SNDGO) Circular Minute No 1/2024: Implementation of Measures to Establish Trusted Channels for Government Calls and Messages (Building Trusted Networks)</text>
+         </link>
+         <part id="is-14_smt" name="statement">
+            <p>Register and use whitelisted SMS Sender IDs with the Singapore SMS Sender ID Registry for sending SMSes to members of the public.</p>
+         </part>
+         <part id="is-14_gdn" name="guidance">
+            <p>Agencies must use the "gov.sg" Sender ID via the Postman tool to send SMSes to members of the public unless exempted. Whitelist Sender IDs used to send SMSes and blacklist Sender IDs which are variants of the whitelisted Sender IDs, agency names, or names of services.</p>
+         </part>
+      </control>
+   </group>
+   <group id="lm">
+      <title>Logging and Monitoring</title>
+      <part name="overview">
+         <p>Controls to support detection and response to security and operations incidents.</p>
+      </part>
+      <control id="lm-12">
+         <title>Central Security Log Management and Monitoring</title>
+         <param id="lm-12_prm_1" class="str">
+            <label>service</label>
+            <guideline>
+               <p>The central security log management and monitoring service.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Lack of central security log management and monitoring increases the risk of delayed or unnoticed security incidents, hindering effective response, and compromising the overall cybersecurity posture." />
+         <prop name="published" value="2023-10-10T18:06:24+0800" />
+         <prop name="last-modified" value="2024-05-29T21:33:13+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S3</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 7.1/S3</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 AU-6(4): Central Review and Analysis</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 PL-9: Central Management</text>
+         </link>
+         <part id="lm-12_smt" name="statement">
+            <p>Centralise security log management and monitoring with <insert type="param" id-ref="lm-12_prm_1" />.</p>
+         </part>
+         <part id="lm-12_gdn" name="guidance">
+            <p>Tenants on Government Commercial Cloud (GCC) already have Cloud Service Provider (CSP) tenant security logs stored centrally and available for forwarding to Government Cyber Security Operations Centre (GCSOC). Contact GCSOC for subscription and additional services.</p>
+         </part>
+      </control>
+   </group>
+   <group id="pm">
+      <title>Security Programme Management</title>
+      <part name="overview">
+         <p>Controls to implement cybersecurity governance, risk, and compliance processes and policies.</p>
+      </part>
+      <control id="pm-3">
+         <title>System Security Plan (SSP) Development</title>
+         <prop name="risk-statement" value="Failure to develop a comprehensive SSP can result in inadequate documentation and security controls, leading to increased vulnerability to cyber threats and non-compliance with regulatory requirements." />
+         <prop name="published" value="2023-10-05T09:00:00+0800" />
+         <prop name="last-modified" value="2024-11-14T15:37:13+0800" />
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>Data Protection (Data Security): 1.1</text>
+         </link>
+         <part id="pm-3_smt" name="statement">
+            <p>Develop and maintain a comprehensive System Security Plan (SSP) that accurately reflects the system characteristics and security controls in place for the organisation's systems and environments.</p>
+         </part>
+         <part id="pm-3_gdn" name="guidance">
+            <p>The SSP should be detailed, covering all aspects of security controls, roles, responsibilities, and operational processes. Regular updates are necessary to reflect changes in the security landscape and system evolution.</p>
+         </part>
+      </control>
+      <control id="pm-4">
+         <title>Approval of Residual Risks</title>
+         <param id="pm-4_prm_1" class="str">
+            <label>approving authority</label>
+            <guideline>
+               <p>The authority for approval of residual risks.</p>
+            </guideline>
+         </param>
+         <param id="pm-4_prm_2" class="int">
+            <label>review frequency</label>
+            <guideline>
+               <p>The frequency of risk review requirement.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to seek the right level of authority to accept and approve the residual risks regularly can lead to misalignment of the business implications and trade-offs from the controls set in the SSP with the Agency IDSC direction." />
+         <prop name="published" value="2023-10-12T11:45:00+0800" />
+         <prop name="last-modified" value="2024-11-01T10:26:13+0800" />
+         <part id="pm-4_smt" name="statement">
+            <p>Get acceptance and approval of the residual risks from agency's <insert type="param" id-ref="pm-4_prm_1" />, and review and seek approval every <insert type="param" id-ref="pm-4_prm_2" /> days.</p>
+         </part>
+         <part id="pm-4_gdn" name="guidance">
+            <p>Agencies should seek acceptance and approval from their <insert type="param" id-ref="pm-4_prm_1" /> on the residual risks based on the SSP and inform GovTech of the approval.</p>
+         </part>
+      </control>
+      <control id="pm-5">
+         <title>Central Submission of Approved System Security Plan (SSP)</title>
+         <prop name="risk-statement" value="Inconsistent or decentralised submission of the SSP can lead to decreased visibility of security and compliance adoption across Government." />
+         <prop name="published" value="2023-10-20T08:30:00+0800" />
+         <prop name="last-modified" value="2024-12-18T20:50:25+0800" />
+         <part id="pm-5_smt" name="statement">
+            <p>Submit approved SSPs centrally to maintain a unified and up-to-date repository of security plans and practices.</p>
+         </part>
+         <part id="pm-5_gdn" name="guidance">
+            <p>Use a central submission channel for SSPs.</p>
+         </part>
+      </control>
+   </group>
+   <back-matter>
+      <resource uuid="0062e6a3-8ac4-44db-92df-8357b437ca0c">
+         <title>SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations</title>
+         <rlink href="https://doi.org/10.6028/NIST.SP.800-53r5" />
+      </resource>
+      <resource uuid="8723fc45-7378-478f-b61f-2e22a170e98c">
+         <title>Minimum Viable Secure Product</title>
+         <rlink href="https://mvsp.dev/" />
+      </resource>
+      <resource uuid="da71948e-4dff-4a9d-a645-69ced821fe97">
+         <title>IM8 Cloud Security (IaaS and PaaS)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Cloud-Security.aspx" />
+      </resource>
+      <resource uuid="3402c67f-c59f-440a-b82d-81cf4d92de90">
+         <title>IM8 Cloud Application Development and Operations (ADO)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Application-Development-and-Operations-(For-Cloud).aspx" />
+      </resource>
+      <resource uuid="f3057503-f399-4735-9d7b-ea9830f3b2ac">
+         <title>IM8 On-Premise Infrastructure Security (IS) (For Non-S)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/On-Premise/Topics/Infrastructure-Security-(For-Non-S).aspx" />
+      </resource>
+      <resource uuid="c83c5d3f-cb13-492b-9028-ab7dc717e396">
+         <title>MCI ICT Circular Minute No 5/2014: Internet Domain Names Registration, Management and Protection</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Circulars/ICT/Circular-Minutes/2014/Internet-Domain-Names-Registration,-Management-and.aspx" />
+      </resource>
+      <resource uuid="17e0e48b-e687-4dbf-afb0-56adfc0bbc3e">
+         <title>PMO (SNDGO) Circular Minute No 4/2022: Mandatory Registration with the Singapore SMS Sender ID Registry</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Circulars/ICT/Circular-Minutes/2022/PMO(SNDGO)-CIRCULAR-MINUTE-NO-4-2022-Mandatory-Reg.aspx" />
+      </resource>
+      <resource uuid="824c06dc-a7bb-4d1a-8ea7-7ce2095ff55c">
+         <title>PMO (SNDGO) Circular No 1/2024: Implementation of Measures to Establish Trusted Channels for Government Calls and Messages (Building Trusted Networks)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Circulars/ICT/Circulars/2024/IMPLEMENTATION-OF-MEASURES-TO-ESTABLISH-TRUSTED-CH.aspx" />
+      </resource>
+      <resource uuid="31761a08-1ca2-48f2-90f5-13fc96128f45">
+         <title>PMO (SNDGO) Circular Minute No 2/2024: Amendments to PMO (SNDGO) Circular Minute No 1/2024: Implementation of Measures to Establish Trusted Channels for Government Calls and Messages (Building Trusted Networks)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Circulars/ICT/Circulars/2024/AMENDMENTS-TO-PMO-(SNDGO)-CIRCULAR-NO-1-2024-IMPLE.aspx" />
+      </resource>
+      <resource uuid="e53f998a-09d0-4fc5-be2c-9d891c8cded3">
+         <title>IM8 Cloud SaaS Security</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Cloud-(SaaS)-Security.aspx" />
+      </resource>
+      <resource uuid="df7805b5-1324-421e-9bcf-1a12cca74f77">
+         <title>Data Protection (Data Security)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Data/Data-(2)/Data-Protection-(Data-Security).aspx" />
+      </resource>
+   </back-matter>
+</catalog>

@@ -1,0 +1,53 @@
+profile:
+  uuid: c8fadcb0-e7ca-54ca-83fe-5543ded43008
+  metadata:
+    title: Low-Risk - Level 0
+    last-modified: '2026-03-24T00:00:00+08:00'
+    version: 2026.03.24
+    oscal-version: 1.1.2
+    props:
+    - name: label
+      value: low-risk-level-0
+    - name: risk
+      value: low-risk
+    - name: level
+      value: '0'
+    roles:
+    - id: creator
+      title: Creator
+    - id: contact
+      title: Contact
+    parties:
+    - uuid: e738ab7c-ed26-4fe6-a1e7-f485265d50cc
+      type: organization
+      name: IM8-reform Executive Committee
+      email-addresses:
+      - kevin_kb_ng@tech.gov.sg
+      - hunter_nield@tech.gov.sg
+      - eugene_lim@tech.gov.sg
+      - loke_yew_leong@moe.gov.sg
+    responsible-parties:
+    - role-id: creator
+      party-uuids:
+      - e738ab7c-ed26-4fe6-a1e7-f485265d50cc
+    - role-id: contact
+      party-uuids:
+      - e738ab7c-ed26-4fe6-a1e7-f485265d50cc
+    remarks: The Level 0 baseline includes controls that provide central oversight of systems' security.
+      Agencies cannot deviate from controls in this baseline.
+  imports:
+  - href: trestle://catalogs/im8-reform.yaml
+    include-controls:
+    - with-ids:
+      - dp-1
+      - lm-12
+      - pm-3
+      - pm-4
+      - pm-5
+      - is-11
+      - is-14
+  merge:
+    combine:
+      method: merge
+    as-is: true
+  modify: {}

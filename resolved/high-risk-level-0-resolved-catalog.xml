@@ -1,0 +1,1698 @@
+<?xml version='1.0' encoding='utf-8'?>
+<catalog xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="085dd594-1f2d-58d3-bc23-286900e23955">
+   <metadata>
+      <title>High-Risk - Level 0 (resolved)</title>
+      <last-modified>2026-03-24T00:00:00+08:00</last-modified>
+      <version>2026.03.24</version>
+      <oscal-version>1.1.2</oscal-version>
+      <prop name="label" value="high-risk-level-0" />
+      <prop name="risk" value="high-risk" />
+      <prop name="level" value="0" />
+      <prop name="resolution" value="profile-resolved" />
+      <prop name="keywords" value="IM8, GovTech, Singapore, cloud, instruction manual, application security" />
+      <role id="creator">
+         <title>Creator</title>
+      </role>
+      <role id="contact">
+         <title>Contact</title>
+      </role>
+      <party uuid="e738ab7c-ed26-4fe6-a1e7-f485265d50cc" type="organization">
+         <name>Workstream 1A (Content), IM8-reform Executive Committee</name>
+         <email-address>kevin_kb_ng@tech.gov.sg</email-address>
+         <email-address>hunter_nield@tech.gov.sg</email-address>
+         <email-address>eugene_lim@pmo.gov.sg</email-address>
+      </party>
+      <responsible-party role-id="creator">
+         <party-uuid>e738ab7c-ed26-4fe6-a1e7-f485265d50cc</party-uuid>
+      </responsible-party>
+      <responsible-party role-id="contact">
+         <party-uuid>e738ab7c-ed26-4fe6-a1e7-f485265d50cc</party-uuid>
+      </responsible-party>
+      <remarks>
+         <p>The Level 0 baseline includes controls that provide central oversight of systems' security. Agencies cannot deviate from controls in this baseline.</p>
+      </remarks>
+   </metadata>
+   <group id="ac">
+      <title>Access Control</title>
+      <part name="overview">
+         <p>Controls to protect against unauthorised access to agency systems.</p>
+      </part>
+      <control id="ac-1">
+         <title>Principle of Least Privilege</title>
+         <prop name="risk-statement" value="Violating the principle of least privileges increases the risk of unauthorised access, privilege escalation, and potential security breaches due to unnecessary permissions, compromising the overall security posture." />
+         <prop name="published" value="2023-08-17T14:31:33+0800" />
+         <prop name="last-modified" value="2025-02-07T10:16:55+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 4.2: Logical access</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S7</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.5/S4e</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.7/S1b</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.9</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.10</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.12</text>
+         </link>
+         <part id="ac-1_smt" name="statement">
+            <p>Deny access by default and grant only the minimum permissions required for authorised accounts or processes to perform a specific function based on the account inventory implemented.</p>
+         </part>
+         <part id="ac-1_gdn" name="guidance">
+            <p>Consider attribute- or feature-based access control for greater customisability and granularity. Use automated tools such as AWS IAM Access Advisor or Azure AD Access Review to assist with granular permission management.</p>
+         </part>
+      </control>
+      <control id="ac-2">
+         <title>Multi-Factor Authentication (MFA)</title>
+         <prop name="risk-statement" value="Without requiring phishing-resistant Multi-Factor Authentication (MFA) for remote access, there is an increased risk of unauthorised access, credential theft, and potential compromise of sensitive systems, especially for accounts with elevated privileges." />
+         <prop name="published" value="2023-08-17T14:31:33+0800" />
+         <prop name="last-modified" value="2024-11-20T12:52:44+0800" />
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 IA-2(1): Multi-factor Authentication to Privileged Accounts</text>
+         </link>
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 4.2: Logical access</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S20a</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 2.4/S2</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.9</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.10</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.12</text>
+         </link>
+         <part id="ac-2_smt" name="statement">
+            <p>Require MFA for privileged accounts at login.</p>
+         </part>
+         <part id="ac-2_gdn" name="guidance">
+            <p>Ensure that the authentication factors are different and independent of the accessing device. For additional security, consider MFA for privileged actions at the application level (such as step-up MFA challenges via PIM tools).</p>
+         </part>
+      </control>
+      <control id="ac-3">
+         <title>Inactive and Expired Accounts</title>
+         <param id="ac-3_prm_1" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days after account expiry.</p>
+            </guideline>
+         </param>
+         <param id="ac-3_prm_2" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days of account inactivity.</p>
+            </guideline>
+         </param>
+         <param id="ac-3_prm_3" class="str">
+            <label>type</label>
+            <guideline>
+               <p>The type of accounts.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to disable or remove unused accounts or credentials with elevated access increases the risk of unauthorised access, as dormant accounts may become targets for exploitation, compromising the security of the system." />
+         <prop name="published" value="2023-08-17T14:31:33+0800" />
+         <prop name="last-modified" value="2025-02-07T10:35:36+0800" />
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 AC-2(3): Disable Accounts</text>
+         </link>
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 4.2: Logical access</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S15</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S18b</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 2.3/S2, 2.3/S3</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.9</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.10</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.12</text>
+         </link>
+         <part id="ac-3_smt" name="statement">
+            <p>Disable or remove <insert type="param" id-ref="ac-3_prm_3" /> accounts within <insert type="param" id-ref="ac-3_prm_1" /> day(s) from last day of authorised use or have not been used for <insert type="param" id-ref="ac-3_prm_2" /> day(s).</p>
+         </part>
+         <part id="ac-3_gdn" name="guidance">
+            <p>Use automated checks to identify accounts and credentials that should be disabled. Consider using automated workflows such as System for Cross-domain Identity Management (SCIM) or identity lifecycle management tools. For cloud service provider accounts, use tools such as AWS Config iam-user-unused-credentials-check to manage Identity and Access Management (IAM) Users.</p>
+         </part>
+      </control>
+      <control id="ac-5">
+         <title>Endpoint Device Hardening</title>
+         <prop name="risk-statement" value="Without requiring hardened endpoint devices for remote access, there's an increased risk of compromised endpoints, potential malware infections, and security breaches, which could lead to unauthorised access and compromise the integrity of systems." />
+         <prop name="published" value="2023-08-17T14:31:33+0800" />
+         <prop name="last-modified" value="2025-05-13T10:00:00+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S20a</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 1.3/S1, 4.7/S3</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.9</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.10</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.12</text>
+         </link>
+         <part id="ac-5_smt" name="statement">
+            <p>Require hardened endpoint devices for remote developer, maintainer, or administrator access.</p>
+         </part>
+         <part id="ac-5_gdn" name="guidance">
+            <p>Use Endpoint Management platforms to continuously check and enforce device security posture and deny access if the hardening requirements are not met.</p>
+         </part>
+      </control>
+      <control id="ac-6">
+         <title>Default Credentials</title>
+         <prop name="risk-statement" value="Failure to change default credentials prior to first use increases the risk of unauthorised access, as default credentials are often well-known and targeted by attackers, compromising the security of the system or device." />
+         <prop name="published" value="2023-10-02T10:34:05+0800" />
+         <prop name="last-modified" value="2024-02-09T21:46:03+0800" />
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 IA-5: Authenticator Management</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S1c</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S2c</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 2.2/S1d, 2.3/S5</text>
+         </link>
+         <part id="ac-6_smt" name="statement">
+            <p>Change default credentials prior to first use.</p>
+         </part>
+         <part id="ac-6_gdn" name="guidance">
+            <p>Identify any default credentials used in any system components before deploying and change them. Configure end-user systems to prompt for password change on first login after account creation or reset.</p>
+         </part>
+      </control>
+   </group>
+   <group id="as">
+      <title>Application Security</title>
+      <part name="overview">
+         <p>Controls to prevent application vulnerabilities caused by insecure coding.</p>
+      </part>
+      <control id="as-1">
+         <title>Input Validation</title>
+         <prop name="risk-statement" value="Without input validation, there's a heightened risk of injection attacks, data manipulation, or system crashes due to unexpected input, potentially leading to unauthorised access or disruption of services." />
+         <prop name="published" value="2023-08-01T01:03:42+0800" />
+         <prop name="last-modified" value="2024-02-09T21:46:03+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.5: Security libraries</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.7/S1c</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.7/S8b</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 1.1/S1b</text>
+         </link>
+         <part id="as-1_smt" name="statement">
+            <p>Validate all application inputs to ensure that they match the expected type, structure, or format.</p>
+         </part>
+         <part id="as-1_gdn" name="guidance">
+            <p>Strictly validating inputs against a comprehensive schema prevents injection attacks caused by inserting special characters or content that would cause the application to perform incorrect operations.</p>
+         </part>
+      </control>
+      <control id="as-3">
+         <title>Output Sanitisation</title>
+         <prop name="risk-statement" value="Lack of sanitisation for application outputs used in rendering HTML documents exposes the system to the risk of cross-site scripting (XSS) attacks, allowing malicious code execution in browsers." />
+         <prop name="published" value="2023-08-01T01:03:42+0800" />
+         <prop name="last-modified" value="2024-02-06T01:24:43+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.5: Security libraries</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.7/S8e</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 1.1/S1e,k,l</text>
+         </link>
+         <part id="as-3_smt" name="statement">
+            <p>Sanitise all application outputs that will be used to render a HTML document.</p>
+         </part>
+         <part id="as-3_gdn" name="guidance">
+            <p>Any application outputs that are returned to the requester and used to render a HTML document can lead to cross-site scripting (XSS) attacks if they contain special characters that change the rendering of the HTML document by the browser.</p>
+         </part>
+      </control>
+      <control id="as-4">
+         <title>Authentication Mechanism Rate-Limiting</title>
+         <prop name="risk-statement" value="Without rate-limiting, there's an increased risk of unauthorised access as attackers may exploit weak credentials through repeated login attempts." />
+         <prop name="published" value="2023-08-01T01:03:42+0800" />
+         <prop name="last-modified" value="2025-02-10T18:06:26+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.4: Password policy</text>
+         </link>
+         <link href="#ee9148b4-3f31-48c8-8503-24fb5cd73db8" rel="reference">
+            <text>IM8 Cloud ADS: 2.2/S1j, 2.2/S5b</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 2.2/S5</text>
+         </link>
+         <part id="as-4_smt" name="statement">
+            <p>Apply rate-limiting on all authentication mechanisms to deter brute-force attacks.</p>
+         </part>
+         <part id="as-4_gdn" name="guidance">
+            <p>Consider rate-limiting to a maximum of 3 consecutive failed authentication attempts within 15 minutes or other reasonable rate limits. Time delays between log-on attempts reduce the risk of successful brute-forcing attacks. Bot mitigation tools such as CAPTCHA can further reduce this risk.</p>
+         </part>
+      </control>
+      <control id="as-5">
+         <title>Password Requirements</title>
+         <param id="as-5_prm_1" class="int">
+            <label>number of characters</label>
+            <guideline>
+               <p>The minimum length of a password.</p>
+            </guideline>
+         </param>
+         <param id="as-5_prm_2" class="str">
+            <label>policy</label>
+            <guideline>
+               <p>The password policy.</p>
+            </guideline>
+         </param>
+         <param id="as-5_prm_3" class="str">
+            <label>type</label>
+            <guideline>
+               <p>The type of password.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Short or commonly used passwords increase the vulnerability to unauthorised access, potentially leading to compromised accounts and unauthorised activities on the system." />
+         <prop name="published" value="2023-08-01T01:03:42+0800" />
+         <prop name="last-modified" value="2024-03-01T12:02:40+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.4: Password policy</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 IA-5(1): Password-based Authentication</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S1a</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S2a</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 2.2/S1</text>
+         </link>
+         <part id="as-5_smt" name="statement">
+            <p>Where SSO or passwordless is not supported, verify that <insert type="param" id-ref="as-5_prm_3" /> passwords are at least <insert type="param" id-ref="as-5_prm_1" /> characters in length and <insert type="param" id-ref="as-5_prm_2" />.</p>
+         </part>
+         <part id="as-5_gdn" name="guidance">
+            <p>Latest NIST <a href="#e59c5a7c-8b1f-49ca-8de0-6ee0882180ce">SP 800-63B</a> guidelines found that password length is a primary factor in determining the strength of a password while composition and complexity rules provide marginal security benefits.</p>
+         </part>
+      </control>
+      <control id="as-6">
+         <title>Password Salting and Hashing</title>
+         <prop name="risk-statement" value="Without salting and hashing, in case of a data breach, exposed passwords can be easily extracted, leading to potential compromise of accounts and sensitive information." />
+         <prop name="published" value="2023-08-01T01:03:42+0800" />
+         <prop name="last-modified" value="2024-02-09T21:46:03+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.4: Password policy</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S3</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 2.2/S3</text>
+         </link>
+         <part id="as-6_smt" name="statement">
+            <p>Store passwords as salted hashes using a password hashing scheme that is resistant to offline attacks such as those described in NIST <a href="#e59c5a7c-8b1f-49ca-8de0-6ee0882180ce">SP 800-63b</a>. The salt should be:</p>
+            <ul>
+               <li>Generated using a cryptographically secure pseudo-random number generator in accordance with industry standards;</li>
+               <li>At least 32 bits long; and</li>
+               <li>Randomly generated for each account.</li>
+            </ul>
+         </part>
+         <part id="as-6_gdn" name="guidance">
+            <p>Refer to NIST <a href="#64357b22-9868-4453-9b9e-36c2665d12b3">SP 800-90Ar1</a> for suitable pseudo-random number generators. Refer to NIST <a href="#e59c5a7c-8b1f-49ca-8de0-6ee0882180ce">SP 800-63b</a> Memorized Secret Verifiers section for suitable hashing schemes, including Argon2, scrypt, and PBKDF2. For application source code, use a cryptographically secure pseudo-random number generator function instead of an insecure one, such as crypto.randomBytes instead of Math.random in Node.js and java.security.SecureRandom.nextBytes instead of java.util.Random in Java.</p>
+         </part>
+      </control>
+      <control id="as-7">
+         <title>Access Control Check Enforcement</title>
+         <prop name="risk-statement" value="Failure to perform access control checks on authenticated requests increases the risk of unauthorised access to sensitive data or functionalities, potentially leading to data breaches and misuse of system resources." />
+         <prop name="published" value="2023-08-01T01:03:42+0800" />
+         <prop name="last-modified" value="2024-02-06T01:24:43+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 3.3: Vulnerability prevention</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.7/S8a</text>
+         </link>
+         <part id="as-7_smt" name="statement">
+            <p>Perform access control checks on all authenticated requests.</p>
+         </part>
+         <part id="as-7_gdn" name="guidance">
+            <p>Utilise authorisation filters or middleware to force all authenticated requests to undergo access control checks.</p>
+         </part>
+      </control>
+      <control id="as-8">
+         <title>Secrets Management</title>
+         <prop name="risk-statement" value="Exposure of sensitive information and unauthorised access to system credentials may occur if application secrets are stored insecurely or hard-coded in source code." />
+         <prop name="published" value="2023-08-01T01:03:42+0800" />
+         <prop name="last-modified" value="2025-05-13T10:00:00+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.7/S11</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 1.1/S1f, 2.2/S4, 3.1/S1 and 3.1/S4</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>IA-5(7): No Embedded Unencrypted Static Authenticators</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>IA-5(6): Protection Of Authenticators</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S24</text>
+         </link>
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>IM8 Data Protection (Data Security): 1.21</text>
+         </link>
+         <part id="as-8_smt" name="statement">
+            <p>Securely store secrets in an appropriate secrets management solution with access control enforcement, encryption, and monitoring.</p>
+         </part>
+         <part id="as-8_gdn" name="guidance">
+            <p>Secrets include API keys, access keys, and other static credentials. Do not store secrets unencrypted in source code or configuration files. Store secrets in cloud-native solutions like AWS Secrets Manager and Azure Key Vault or cloud-agnostic solutions like HashiCorp Vault and CyberArk Conjur. For SaaS or platforms, ensure that secrets are stored in an appropriate solution. For example, use GitHub Actions secrets instead of variables.</p>
+         </part>
+      </control>
+      <control id="as-11">
+         <title>Session Management</title>
+         <param id="as-11_prm_1" class="int">
+            <label>time period (hours)</label>
+            <guideline>
+               <p>The maximum time period in hours of a user's session.</p>
+            </guideline>
+         </param>
+         <param id="as-11_prm_2" class="str">
+            <label>type</label>
+            <guideline>
+               <p>The type of session.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Not re-authenticating regularly and at suitable checkpoints could allow someone who has access to the account to carry out unauthorised actions." />
+         <prop name="published" value="2024-01-02T16:00:00+0000" />
+         <prop name="last-modified" value="2025-01-27T12:56:45+0800" />
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 AC-12: Session Termination</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 IA-11: Re-authentication</text>
+         </link>
+         <link href="#ee9148b4-3f31-48c8-8503-24fb5cd73db8" rel="reference">
+            <text>IM8 Cloud ADS: 2.5/S2</text>
+         </link>
+         <link href="#e59c5a7c-8b1f-49ca-8de0-6ee0882180ce" rel="reference">
+            <text>NIST SP 800-63B 4.2.3: Reauthentication</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 2.5/S2</text>
+         </link>
+         <part id="as-11_smt" name="statement">
+            <p>Require <insert type="param" id-ref="as-11_prm_2" /> to re-authenticate after their session exceeds <insert type="param" id-ref="as-11_prm_1" /> hour(s) or terminate the session.</p>
+         </part>
+         <part id="as-11_gdn" name="guidance">
+            <p>NIST SP 800-63B recommends re-authentication once per 30 days for Authenticator Assurance Level 1, 12 hours or 30 minutes inactivity for Authenticator Assurance Level 2, and 12 hours or 15 minutes inactivity for Authenticator Assurance Level 3. In addition to time period, system can consider re-authentication when roles, authenticators or credentials change or when the execution of privileged functions occurs.</p>
+         </part>
+      </control>
+      <control id="as-12">
+         <title>Malware Scanning of Uploaded Files</title>
+         <prop name="risk-statement" value="Without scanning uploaded files for malware, there's an increased risk of exploits or infection for consumers of the files." />
+         <prop name="published" value="2024-04-16T16:00:00+0000" />
+         <prop name="last-modified" value="2024-05-15T00:54:47+0800" />
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 SI-3: Malicious Code Protection</text>
+         </link>
+         <part id="as-12_smt" name="statement">
+            <p>Scan file uploads for malware before further processing by the system.</p>
+         </part>
+         <part id="as-12_gdn" name="guidance">
+            <p>Consider uploading the files to temporary storage for malware scanning on ephemeral compute like serverless functions before moving safe files to another storage for further processing or unsafe files to quarantine storage.</p>
+         </part>
+      </control>
+      <control id="as-14">
+         <title>Secure Cryptographic Libraries</title>
+         <prop name="risk-statement" value="Using insecure cryptographic libraries and functions can expose applications to significant security risks, such as data breaches and unauthorised access, compromising sensitive information." />
+         <prop name="published" value="2024-10-06T10:00:00+0800" />
+         <prop name="last-modified" value="2025-05-13T10:00:00+0800" />
+         <link href="#6a9eaf64-6b63-4d9f-932d-f9f835a4e9cb" rel="reference">
+            <text>OWASP Cryptographic Storage Cheat Sheet</text>
+         </link>
+         <link href="#9f82e3e9-e85f-4253-90dc-39ef67a949e4" rel="reference">
+            <text>NIST CMVP Validated Modules</text>
+         </link>
+         <part id="as-14_smt" name="statement">
+            <p>Use reputable and secure cryptographic libraries and functions to handle cryptographic operations.</p>
+         </part>
+         <part id="as-14_gdn" name="guidance">
+            <p>Follow the OWASP Cryptographic Storage Cheat Sheet for best practices in securely implementing cryptographic operations. Regularly update libraries and prefer widely recognised ones such as OpenSSL. Consider using libraries that are FIPS 140-2 or FIPS 140-3 compliant for enhanced security assurance.</p>
+         </part>
+      </control>
+   </group>
+   <group id="br">
+      <title>Backup and Recovery</title>
+      <part name="overview">
+         <p>Controls to support backup and disaster recovery.</p>
+      </part>
+      <control id="br-1">
+         <title>Backup</title>
+         <param id="br-1_prm_1" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days for backup.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Without regular backups stored in a secure and separate location, there is an increased risk of data loss, system failures, and extended downtime in the event of accidental deletion, hardware failures, or malicious attacks." />
+         <prop name="published" value="2023-08-10T18:00:44+0800" />
+         <prop name="last-modified" value="2025-02-06T19:09:04+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 4.4: Backup and Disaster recovery</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.2/S2</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 1.5/S1</text>
+         </link>
+         <part id="br-1_smt" name="statement">
+            <p>Backup all important data and systems at least every <insert type="param" id-ref="br-1_prm_1" /> day(s), and store backups in a secure and separate location.</p>
+         </part>
+         <part id="br-1_gdn" name="guidance">
+            <p>Use default CSP-managed backup services (e.g., AWS Backup, Azure Backup, GCP Backup and DR Service). Consider alternative backup services only when default CSP services cannot be used. Store backups and snapshots separately to primary data storage with data encrypted-at-rest. For SaaS, ensure that SaaS provider is able to restore last backup.</p>
+         </part>
+      </control>
+      <control id="br-2">
+         <title>Recovery Testing</title>
+         <param id="br-2_prm_1" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days for recovery testing.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to regularly test recovery processes may result in ineffective response during actual incidents, increasing the risk of prolonged downtime, data loss, and compromised business continuity in the event of a disaster or system failure." />
+         <prop name="published" value="2023-08-10T18:00:44+0800" />
+         <prop name="last-modified" value="2025-02-06T17:40:29+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 4.4: Backup and Disaster recovery</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.2/S1d</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 1.5/S1d</text>
+         </link>
+         <part id="br-2_smt" name="statement">
+            <p>Conduct testing of recovery processes at least every <insert type="param" id-ref="br-2_prm_1" /> day(s) to ensure their effectiveness.</p>
+         </part>
+         <part id="br-2_gdn" name="guidance">
+            <p>Ensure each test verifies the system's ability to fully restore all data and services.</p>
+         </part>
+      </control>
+      <control id="br-3">
+         <title>Backup Retention</title>
+         <param id="br-3_prm_1" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days of backup retention.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Lack of prevention measures against the modification or deletion of backups for the specified duration increases the risk of data loss, unauthorised alterations, and potential inability to recover from incidents, compromising the integrity and availability of critical information." />
+         <prop name="published" value="2023-08-28T17:32:36+0800" />
+         <prop name="last-modified" value="2025-02-18T19:41:43+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 4.4: Backup and Disaster recovery</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.2/S1b</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 1.5/S2c</text>
+         </link>
+         <part id="br-3_smt" name="statement">
+            <p>Prevent backups from being modified or deleted for <insert type="param" id-ref="br-3_prm_1" /> day(s) or as stipulated in the agency's data retention policies.</p>
+         </part>
+         <part id="br-3_gdn" name="guidance">
+            <p>Use S3 Object Lock or Azure Blob Storage with immutability enabled to enforce time-based retention policies.</p>
+         </part>
+      </control>
+      <control id="br-4">
+         <title>Disaster Recovery Plan</title>
+         <prop name="risk-statement" value="Absence of a comprehensive disaster recovery plan increases the risk of prolonged system downtime, data loss, and inability to maintain business continuity in the event of a disaster, potentially leading to significant financial losses and damage to organisational reputation." />
+         <prop name="published" value="2025-01-26T09:00:00+0800" />
+         <prop name="last-modified" value="2025-01-27T17:16:45+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 4.4: Backup and Disaster recovery</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>SP 800-53 CP-2: Contingency Plan</text>
+         </link>
+         <link href="#cbcac1ae-38f2-4488-ab72-faa303cd62fc" rel="reference">
+            <text>Cloud Controls Matrix BCR-09: Disaster Response Plan</text>
+         </link>
+         <part id="br-4_smt" name="statement">
+            <p>Develop, maintain, and regularly test a disaster recovery plan that ensures critical functions and data can be restored within the Recovery Time Objective (RTO) and Recovery Point Objective (RPO) as determined by business requirements and risk assessments.</p>
+         </part>
+         <part id="br-4_gdn" name="guidance">
+            <p>The disaster recovery plan should include clearly defined roles and responsibilities, step-by-step recovery procedures, communication protocols during a disaster, and integration with the overall business continuity plan. Assess the effectiveness of the existing disaster recovery plan during disaster recovery exercises.</p>
+         </part>
+      </control>
+      <control id="br-5">
+         <title>Business Continuity Plan</title>
+         <prop name="risk-statement" value="Failure to develop a Business Continuity Plan may result in prolonged system downtime, loss of critical data, and diminished organisational resilience during disruptive events, increasing the risk of financial and reputational damage." />
+         <part id="br-5_smt" name="statement">
+            <p>Develop a business continuity plan.</p>
+         </part>
+         <part id="br-5_gdn" name="guidance">
+            <p>Refer to the <a href="#d90ebf27-ad15-40c3-84f1-c83c98383d16">Cyber Security Agency's Cybersecurity Toolkit for IT Teams</a> for a business continuity plan template.</p>
+         </part>
+      </control>
+      <control id="br-6">
+         <title>Business Continuity Exercise</title>
+         <param id="br-6_prm_1" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days of business continuity exercise frequency.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to conduct regular business continuity exercises may lead to unpreparedness during an actual disruption, increasing response times, operational impact, and the risk of ineffective recovery, ultimately jeopardising business operations and stakeholder trust." />
+         <part id="br-6_smt" name="statement">
+            <p>Conduct a business continuity exercise at least every <insert type="param" id-ref="br-6_prm_1" /> day(s) to test the effectiveness of the business continuity plan.</p>
+         </part>
+         <part id="br-6_gdn" name="guidance">
+            <p>Conduct testing based on the business continuity plan which can include checklists, tabletop exercises, and simulations.</p>
+         </part>
+      </control>
+   </group>
+   <group id="ck">
+      <title>Cryptography, Encryption and Key Management</title>
+      <part name="overview">
+         <p>Controls to secure cryptographic protocols.</p>
+      </part>
+      <control id="ck-1">
+         <title>Cryptographic Key Establishment</title>
+         <prop name="risk-statement" value="Insecure cryptographic key establishment can lead to weak or broken encryption." />
+         <prop name="published" value="2024-11-05T16:50:47+0800" />
+         <prop name="last-modified" value="2025-02-10T16:38:44+0800" />
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 SC-12: Cryptographic Key Establishment and Management</text>
+         </link>
+         <link href="#935b00a7-1605-40ca-a37d-f31151c237c9" rel="reference">
+            <text>NIST SP 800-57: Recommendation for Key Management</text>
+         </link>
+         <part id="ck-1_smt" name="statement">
+            <p>Use industry-standard cryptographic key establishment schemes and key derivation methods.</p>
+         </part>
+         <part id="ck-1_gdn" name="guidance">
+            <p>Refer to <a href="#ae501bfa-d6e9-4f29-990b-11b3bf82c606">SP 800-56A</a>, <a href="#c5aa6da6-83ac-41e6-b4b7-fa898461e761">SP 800-56B</a>, and <a href="#1208c023-833f-40be-a901-5a271adcae2f">SP 800-56C</a> for updated industry-standard cryptographic key establishment schemes and key derivation methods. Cloud services such as AWS Key Management Service and Azure Key Vault can be used for generating and managing cryptographic keys.</p>
+         </part>
+      </control>
+      <control id="ck-4">
+         <title>Cryptographic Key Storage</title>
+         <prop name="risk-statement" value="Inadequate key storage and access controls can lead to unauthorised key access and potential data breaches." />
+         <part id="ck-4_smt" name="statement">
+            <p>Securely store cryptographic keys and implement strict access controls based on the principle of least privilege.</p>
+         </part>
+         <part id="ck-4_gdn" name="guidance">
+            <p>Use cloud services such as AWS Key Management Service and Azure Key Vault to securely store cryptographic keys with access controls.</p>
+         </part>
+      </control>
+   </group>
+   <group id="dp">
+      <title>Data Protection</title>
+      <part name="overview">
+         <p>Controls to protect the data of a system.</p>
+      </part>
+      <control id="dp-1">
+         <title>Data Residency</title>
+         <param id="dp-1_prm_1" class="str">
+            <label>country</label>
+            <guideline>
+               <p>The country the data resides in.</p>
+            </guideline>
+         </param>
+         <param id="dp-1_prm_2" class="str">
+            <label>type</label>
+            <guideline>
+               <p>The type of data that should have enforced data residency.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to enforce data residency in the appropriate country may lead to legal and regulatory compliance issues, privacy concerns, and potential unauthorised access or storage of sensitive data outside the jurisdiction, increasing the risk of legal consequences and data breaches." />
+         <prop name="published" value="2023-08-10T23:29:40+0800" />
+         <prop name="last-modified" value="2025-02-18T18:04:37+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 1.6: Compliance</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.3/S3</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 1.1/S1a</text>
+         </link>
+         <link href="#e53f998a-09d0-4fc5-be2c-9d891c8cded3" rel="reference">
+            <text>IM8 Cloud SaaS Security: 1.1/S4</text>
+         </link>
+         <part id="dp-1_smt" name="statement">
+            <p>Enforce data residency of <insert type="param" id-ref="dp-1_prm_2" /> data in <insert type="param" id-ref="dp-1_prm_1" />.</p>
+         </part>
+         <part id="dp-1_gdn" name="guidance">
+            <p>Data residency in Singapore must be enforced for <insert type="param" id-ref="dp-1_prm_2" /> data.</p>
+         </part>
+      </control>
+   </group>
+   <group id="hr">
+      <title>Human Resource</title>
+      <part name="overview">
+         <p>Controls for human resources.</p>
+      </part>
+      <control id="hr-1">
+         <title>Security Awareness Training</title>
+         <param id="hr-1_prm_1" class="int">
+            <label>time period (months)</label>
+            <guideline>
+               <p>The frequency at which security awareness training should be conducted.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Inadequate or infrequent security awareness programs increase the likelihood of successful social engineering attacks or data breaches and non-compliance due to human error or negligence." />
+         <part id="hr-1_smt" name="statement">
+            <p>Conduct security awareness training for all employees that operate and manage the system every <insert type="param" id-ref="hr-1_prm_1" /> months.</p>
+         </part>
+         <part id="hr-1_gdn" name="guidance">
+            <p>Develop a comprehensive security awareness training that covers: (a) Relevant laws, regulations, codes of practice, policies, standards, guidelines and procedures (b) Phishing and social engineering awareness (c) Incident reporting procedures (d) Secure handling of sensitive information</p>
+            <p>Utilise other methods such as posters, emails to provide regular and timely communication covering cybersecurity awareness messages and prevailing threats, impacts and mitigations.</p>
+         </part>
+      </control>
+   </group>
+   <group id="is">
+      <title>Infrastructure Security</title>
+      <part name="overview">
+         <p>Controls to secure infrastructure that host applications, services, and data.</p>
+      </part>
+      <control id="is-3">
+         <title>Restricted Administrator Privileges</title>
+         <prop name="risk-statement" value="Without restricting administrator privileges, there is an increased risk of unauthorised access, privilege escalation, and potential security breaches, compromising the integrity and security of the system." />
+         <prop name="published" value="2023-09-01T16:44:29+0800" />
+         <prop name="last-modified" value="2025-01-27T12:56:45+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.6/S1d</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.6/S1e</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 1.2/S2a</text>
+         </link>
+         <part id="is-3_smt" name="statement">
+            <p>Restrict administrator privileges by disabling remote login for the root/administrator user and restricting sudo/administrators group access.</p>
+         </part>
+         <part id="is-3_gdn" name="guidance">
+            <p>Further reduce the attack surface by running common services such as the web server or database without root/administrator/system privileges.</p>
+         </part>
+      </control>
+      <control id="is-5">
+         <title>Host System Hardening</title>
+         <prop name="risk-statement" value="Without hardening the operating system configuration according to industry standards, there's an increased risk of security vulnerabilities, unauthorised access, and potential exploitation, compromising the overall security posture and resilience of the operating system." />
+         <prop name="published" value="2023-09-01T16:44:29+0800" />
+         <prop name="last-modified" value="2025-01-27T12:56:45+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.6/G2</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.6/S2</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 1.2/S1</text>
+         </link>
+         <part id="is-5_smt" name="statement">
+            <p>Harden the host configuration with reference to industry standards.</p>
+         </part>
+         <part id="is-5_gdn" name="guidance">
+            <p>Select the appropriate benchmark for the host such as from the <a href="#521952dd-5c57-4277-a069-4dae6bc0c28d">NIST National Checklist Program</a> or <a href="#09ba067b-8923-4f22-bb31-b8619edcaa07">CIS Benchmarks</a>. Automate the configuration process or use hardened images instead of manually configuring.</p>
+         </part>
+      </control>
+      <control id="is-7">
+         <title>Malware Protection</title>
+         <prop name="risk-statement" value="Without malware protection, there's an increased risk of undetected malicious activities, potential data breaches, and compromise of host systems, highlighting the importance of proactive measures to ensure the security and integrity of the environment." />
+         <prop name="published" value="2023-09-20T11:06:17+0800" />
+         <prop name="last-modified" value="2025-05-13T10:00:00+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.6/S1a</text>
+         </link>
+         <part id="is-7_smt" name="statement">
+            <p>Detect and quarantine malware on hosts with anti-malware tools.</p>
+         </part>
+         <part id="is-7_gdn" name="guidance">
+            <p>Configure anti-malware tools for all compute hosts, preferably leveraging cloud-native services where available. These tools should be kept up-to-date with the latest malware signatures. Regular scans should be scheduled to detect and quarantine potential threats.</p>
+         </part>
+      </control>
+      <control id="is-11">
+         <title>Central Domain Name Registration</title>
+         <prop name="risk-statement" value="Improper management of domain names increase the risk of phishing attacks or domain takeovers." />
+         <prop name="published" value="2024-03-18T01:21:38+0800" />
+         <prop name="last-modified" value="2025-01-27T12:56:45+0800" />
+         <link href="#3402c67f-c59f-440a-b82d-81cf4d92de90" rel="reference">
+            <text>IM8 Cloud ADO: 2.1/S1, 2.1/S2</text>
+         </link>
+         <link href="#c83c5d3f-cb13-492b-9028-ab7dc717e396" rel="reference">
+            <text>MCI ICT Circular Minute No 5/2014: Internet Domain Names Registration, Management and Protection</text>
+         </link>
+         <part id="is-11_smt" name="statement">
+            <p>Register .gov.sg and .edu.sg domain names with GovTech as the sole registrar.</p>
+         </part>
+         <part id="is-11_gdn" name="guidance">
+            <p>Use the Whole of Government Domain Name Server (DNS) portal on the IT Service Management (ITSM) portal to register domain names. While the root level of the domain must be registered with ITSM, the use of subdomain delegation to external DNS Services (e.g. AWS Route53, Cloudflare DNS, etc) is allowed.</p>
+         </part>
+      </control>
+   </group>
+   <group id="lm">
+      <title>Logging and Monitoring</title>
+      <part name="overview">
+         <p>Controls to support detection and response to security and operations incidents.</p>
+      </part>
+      <control id="lm-1">
+         <title>Separate Log Storage</title>
+         <prop name="risk-statement" value="Storing logs in a repository separate from the system component reduces the risk of tampering, unauthorised access, and manipulation of logs if the system component is compromised." />
+         <prop name="published" value="2023-08-16T12:41:27+0800" />
+         <prop name="last-modified" value="2025-05-13T10:00:00+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.7: Logging</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 AU-9(2): Store on Separate Physical Systems or Components</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 7.2/S8</text>
+         </link>
+         <part id="lm-1_smt" name="statement">
+            <p>Store logs in a different system or system component than the system component that generated the logs.</p>
+         </part>
+         <part id="lm-1_gdn" name="guidance">
+            <p>Do not store logs only in the same system component that generated it. For example, an application server on EC2 or ECS should send logs to a separate storage such as an S3 bucket as soon as possible after the logged event instead of only storing it on the server. For cloud audit logs, store them in a separate system or account.</p>
+         </part>
+      </control>
+      <control id="lm-2">
+         <title>Tamper-Resistant Log Storage</title>
+         <prop name="risk-statement" value="Without protection measures, logs are susceptible to unauthorised access, modification, or deletion, leading to the risk of tampering, loss of crucial audit information, and compromised forensic analysis capabilities during security incidents." />
+         <prop name="published" value="2023-08-16T12:41:27+0800" />
+         <prop name="last-modified" value="2024-02-06T01:24:43+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S4</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S5</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S9d</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 7.1/S2</text>
+         </link>
+         <part id="lm-2_smt" name="statement">
+            <p>Protect logs from unauthorised access, modification, and deletion.</p>
+         </part>
+         <part id="lm-2_gdn" name="guidance">
+            <p>Apply access control policies to logs based on the principle of least privilege. As far as possible, only read access should be granted. Logs sent to GCC Central Logs are tamper-resistant.</p>
+         </part>
+      </control>
+      <control id="lm-3">
+         <title>Network Flow Logging</title>
+         <prop name="risk-statement" value="Failing to log network traffic going to and from network interfaces increases the risk of overlooking suspicious activities, potential security breaches, and the inability to trace and investigate network-related incidents effectively." />
+         <prop name="published" value="2023-08-16T12:41:27+0800" />
+         <prop name="last-modified" value="2024-02-06T01:24:43+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.5/S6a</text>
+         </link>
+         <part id="lm-3_smt" name="statement">
+            <p>Log network traffic going to and from network interfaces.</p>
+         </part>
+         <part id="lm-3_gdn" name="guidance">
+            <p>Enable VPC Flow Logs for AWS or its equivalents.</p>
+         </part>
+      </control>
+      <control id="lm-4">
+         <title>Audit Logging</title>
+         <prop name="risk-statement" value="Neglecting to log and manage audit events increases the risk of undetected security incidents, compromises visibility into system activities, and hinders effective forensic analysis and compliance monitoring." />
+         <prop name="published" value="2023-08-16T12:41:27+0800" />
+         <prop name="last-modified" value="2024-11-05T16:56:47+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.7: Logging</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S7</text>
+         </link>
+         <link href="#09ba067b-8923-4f22-bb31-b8619edcaa07" rel="reference">
+            <text>CIS Critical Security Controls v8 8.2: Collect Audit Logs</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 AU-2: Event Logging</text>
+         </link>
+         <part id="lm-4_smt" name="statement">
+            <p>Log management and audit events.</p>
+         </part>
+         <part id="lm-4_gdn" name="guidance">
+            <p>For cloud, configure CloudTrail for AWS or its equivalents to log management and audit events such as changes to accounts, access, IAM policies and resources. For SaaS and COTS, enable audit logging features.</p>
+         </part>
+      </control>
+      <control id="lm-5">
+         <title>Database Logging</title>
+         <prop name="risk-statement" value="Neglecting to log database audit events raises the risk of overlooking unauthorised activities, compromises in data security, and hinders the ability to track and investigate security incidents or compliance violations within the database environment." />
+         <prop name="published" value="2023-08-16T12:41:27+0800" />
+         <prop name="last-modified" value="2024-02-06T01:24:43+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.7: Logging</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S3</text>
+         </link>
+         <part id="lm-5_smt" name="statement">
+            <p>Log database audit events.</p>
+         </part>
+         <part id="lm-5_gdn" name="guidance">
+            <p>Enable RDS logging for AWS or its equivalents.</p>
+         </part>
+      </control>
+      <control id="lm-6">
+         <title>Access Logging</title>
+         <prop name="risk-statement" value="Failure to log access requests sent to web application firewalls, load balancers, proxies, or web servers increases the risk of overlooking potential security threats, unauthorised access attempts, and compromises visibility into the traffic that could lead to security incidents." />
+         <prop name="published" value="2023-08-16T12:41:27+0800" />
+         <prop name="last-modified" value="2024-02-06T01:24:43+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.7: Logging</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.6/S4e</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S3</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 7.1/S3</text>
+         </link>
+         <part id="lm-6_smt" name="statement">
+            <p>Log access requests sent to web application firewalls, load balancers, proxies or web servers.</p>
+         </part>
+         <part id="lm-6_gdn" name="guidance">
+            <p>Enable AWS WAF logging, Application Load Balancer logging, API Gateways, or their equivalents.</p>
+         </part>
+      </control>
+      <control id="lm-7">
+         <title>Host Security Event Logging</title>
+         <prop name="risk-statement" value="Neglecting to log security events on hosts increases the risk of undetected security incidents, compromises incident response capabilities, and hinders forensic analysis, limiting the ability to identify and mitigate potential threats." />
+         <prop name="published" value="2023-08-16T12:41:27+0800" />
+         <prop name="last-modified" value="2024-11-05T16:59:16+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S2</text>
+         </link>
+         <part id="lm-7_smt" name="statement">
+            <p>Log security events on hosts.</p>
+         </part>
+         <part id="lm-7_gdn" name="guidance">
+            <p>Host security events include operating system security events, authentication, and endpoint detection and response alerts, configuration changes, and account and access rights changes.</p>
+         </part>
+      </control>
+      <control id="lm-8">
+         <title>Security Log Retention</title>
+         <param id="lm-8_prm_1" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days of log retention.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to retain security logs increases the risk of losing crucial historical data, hindering investigations, compliance audits, and the ability to identify and respond to security incidents that occurred beyond a limited timeframe." />
+         <prop name="published" value="2023-08-16T12:41:27+0800" />
+         <prop name="last-modified" value="2024-03-01T12:02:40+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 2.7: Logging</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S3</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S9</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S13</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 7.2/S6</text>
+         </link>
+         <part id="lm-8_smt" name="statement">
+            <p>Retain security logs for at least <insert type="param" id-ref="lm-8_prm_1" /> day(s).</p>
+         </part>
+         <part id="lm-8_gdn" name="guidance">
+            <p>Security logs include network flow logs, cloud management logs, access logs, database logs and host logs. Retain non-security logs (e.g. application, operations and performance logs) as long as needed for incident resolution and debugging. Consider log lifecycle management automation, such as Amazon S3 Lifecycle configurations.</p>
+         </part>
+      </control>
+      <control id="lm-9">
+         <title>Security Monitoring and Alerting</title>
+         <prop name="risk-statement" value="Without configuring security monitoring to identify potential security violations or breaches and send automated alerts, there's an increased risk of delayed or unnoticed security incidents, hindering timely response and mitigation efforts to protect the system from further compromise." />
+         <prop name="published" value="2023-08-16T12:41:27+0800" />
+         <prop name="last-modified" value="2025-02-06T17:38:56+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S3</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S7</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S10</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S11</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S13</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 7.2/S10</text>
+         </link>
+         <part id="lm-9_smt" name="statement">
+            <p>Configure security monitoring to identify potential security violations or breaches and send automated alerts, and respond to them accordingly.</p>
+         </part>
+         <part id="lm-9_gdn" name="guidance">
+            <p>Enable Amazon GuardDuty, Microsoft Azure Security Center, or their equivalents.</p>
+         </part>
+      </control>
+      <control id="lm-12">
+         <title>Central Security Log Management and Monitoring</title>
+         <param id="lm-12_prm_1" class="str">
+            <label>service</label>
+            <guideline>
+               <p>The central security log management and monitoring service.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Lack of central security log management and monitoring increases the risk of delayed or unnoticed security incidents, hindering effective response, and compromising the overall cybersecurity posture." />
+         <prop name="published" value="2023-10-10T18:06:24+0800" />
+         <prop name="last-modified" value="2024-05-29T21:33:13+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.9/S3</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 7.1/S3</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 AU-6(4): Central Review and Analysis</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 PL-9: Central Management</text>
+         </link>
+         <part id="lm-12_smt" name="statement">
+            <p>Centralise security log management and monitoring with <insert type="param" id-ref="lm-12_prm_1" />.</p>
+         </part>
+         <part id="lm-12_gdn" name="guidance">
+            <p>Tenants on Government Commercial Cloud (GCC) already have Cloud Service Provider (CSP) tenant security logs stored centrally and available for forwarding to Government Cyber Security Operations Centre (GCSOC). Contact GCSOC for subscription and additional services.</p>
+         </part>
+      </control>
+      <control id="lm-13">
+         <title>Anomalous Database Activity Monitoring</title>
+         <prop name="risk-statement" value="Neglecting to monitor database activities for anomalous behaviour increases the risk of undetected security threats, unauthorised access, and compromises in data integrity, hindering the ability to identify and respond to potential database-related incidents." />
+         <prop name="published" value="2023-10-10T18:06:24+0800" />
+         <prop name="last-modified" value="2025-02-18T17:46:28+0800" />
+         <part id="lm-13_smt" name="statement">
+            <p>Monitor database activities for anomalous activity.</p>
+         </part>
+         <part id="lm-13_gdn" name="guidance">
+            <p>Configure database activity monitoring tools, such as RDS Activity Streams or similar mechanisms, to detect and alert on unusual authentication attempts, abnormal read or write operations, or other anomalous database activity.</p>
+         </part>
+      </control>
+   </group>
+   <group id="ns">
+      <title>Network Security</title>
+      <part name="overview">
+         <p>Controls to secure the network boundaries of a system.</p>
+      </part>
+      <control id="ns-1">
+         <title>Network and System Component Segmentation</title>
+         <prop name="risk-statement" value="Failure to segregate private and public resources within distinct subnets in a virtual network increases the risk of unauthorised access to sensitive data, as private resources may be exposed to the public internet, compromising the overall security of the infrastructure." />
+         <prop name="published" value="2023-08-02T14:26:27+0800" />
+         <prop name="last-modified" value="2024-03-01T10:02:08+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.5/S1</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.5/S2</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.7/S14</text>
+         </link>
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 4.2/S1a</text>
+         </link>
+         <link href="#52e1d19c-bf27-4de8-b66a-c2523c9a0d69" rel="reference">
+            <text>IM8 On-Premise AAS (Non-S): 1.1/S1, 2.1/S1</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.5/S6b</text>
+         </link>
+         <part id="ns-1_smt" name="statement">
+            <p>Segment and isolate system components into separate physical and logical networks or environments based on their security requirements and risk levels.</p>
+         </part>
+         <part id="ns-1_gdn" name="guidance">
+            <p>Deploy security controls such as firewalls, security groups, and API gateways to establish and maintain segmentation. In cloud environments, implement a tiered network architecture where internet-facing services are restricted to designated public segments, while sensitive backend systems remain in private segments with controlled outbound access. Consider micro-segmentation for granular control based on workload sensitivity.</p>
+         </part>
+      </control>
+      <control id="ns-5">
+         <title>Network and Application Layer Filtering</title>
+         <prop name="risk-statement" value="Lack of filtering for direct traffic from the internet exposes the system to the risk of network and application layer attacks, increasing the likelihood of unauthorised access, denial-of-service incidents, and compromise of sensitive data." />
+         <prop name="published" value="2023-08-11T22:26:01+0800" />
+         <prop name="last-modified" value="2025-02-10T17:54:53+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.5/S5</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 1.1/S4</text>
+         </link>
+         <part id="ns-5_smt" name="statement">
+            <p>Filter direct traffic from the internet to protect against network and application layer attacks.</p>
+         </part>
+         <part id="ns-5_gdn" name="guidance">
+            <p>Deploy the following mechanisms as appropriate for the system and network architecture:</p>
+            <ul>
+               <li>Web Application Firewall</li>
+               <li>Distributed Denial of Service Protection (e.g., AWS Shield)</li>
+               <li>Content Delivery Network (e.g., CloudFront)</li>
+            </ul>
+         </part>
+      </control>
+      <control id="ns-8">
+         <title>Secure Cloud and On-Premises Connectivity</title>
+         <prop name="risk-statement" value="Insecure connectivity between cloud and on-premises environments can lead to data breaches, unauthorised access, and compromise of both cloud and on-premises resources." />
+         <prop name="published" value="2023-08-23T23:58:33+0800" />
+         <prop name="last-modified" value="2024-05-10T01:06:11+0800" />
+         <part id="ns-8_smt" name="statement">
+            <p>Route network traffic between on-premises systems and cloud systems through a secure intermediary.</p>
+         </part>
+         <part id="ns-8_gdn" name="guidance">
+            <p>Design and build secure communications to or from on-premises systems through a managed interface with boundary protection mechanisms rather than direct connectivity (e.g. via API gateways, application proxies or private endpoint services).</p>
+         </part>
+      </control>
+      <control id="ns-11">
+         <title>Alerts on Firewall Configuration Changes</title>
+         <prop name="risk-statement" value="Any unintended changes to firewall rules can significantly lower the perimeter defence of a network." />
+         <prop name="published" value="2024-02-29T16:06:38+0800" />
+         <prop name="last-modified" value="2024-05-10T01:06:28+0800" />
+         <link href="#f3057503-f399-4735-9d7b-ea9830f3b2ac" rel="reference">
+            <text>IM8 On-Premise IS (Non-S): 4.3/S2</text>
+         </link>
+         <part id="ns-11_smt" name="statement">
+            <p>Generate alerts to inform appointed administrators on changes to firewall rules, including the enabling or disabling of rules.</p>
+         </part>
+         <part id="ns-11_gdn" name="guidance">
+            <p>Implement real time alerts to inform administrators of creation, deletion, modification, enabling and disabling of firewall rules. Also alert administrators when unusual or sudden spike/drop in utilisation of firewall's system resources.</p>
+         </part>
+      </control>
+   </group>
+   <group id="rs">
+      <title>Resiliency</title>
+      <part name="overview">
+         <p>Controls for resiliency.</p>
+      </part>
+      <control id="rs-1">
+         <title>Multi-AZ Deployment</title>
+         <param id="rs-1_prm_1" class="str">
+            <label>number of zones</label>
+            <guideline>
+               <p>The number of availability zones to deploy to.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to deploy services across multiple availability zones increases the risk of extended service outages due to a single point of failure." />
+         <part id="rs-1_smt" name="statement">
+            <p>Deploy the system in <insert type="param" id-ref="rs-1_prm_1" /> availability zones (AZs) within the region.</p>
+         </part>
+         <part id="rs-1_gdn" name="guidance">
+            <p>Utilise cloud-native services for load-balancing and auto-scaling across multiple AZs. Implement health checks and automated failover mechanisms to redirect traffic. Ensure data is replicated across multiple AZs.</p>
+         </part>
+      </control>
+   </group>
+   <group id="sd">
+      <title>Secure Development</title>
+      <part name="overview">
+         <p>Controls to secure the development pipeline and perform source code quality assurance.</p>
+      </part>
+      <control id="sd-6">
+         <title>Secret Detection</title>
+         <param id="sd-6_prm_1" class="str">
+            <label>location</label>
+            <guideline>
+               <p>The location where secret detection occurs.</p>
+            </guideline>
+            <select how-many="one-or-more">
+               <choice>CI/CD pipeline</choice>
+               <choice>code repository</choice>
+               <choice>secret detection platform</choice>
+            </select>
+         </param>
+         <param id="sd-6_prm_2" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>Number of days within which to remediate a secret detection true positive.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Without setting up secret detection and addressing true positive findings promptly, there's an increased risk of exposing sensitive information, potential unauthorised access, and compromised security." />
+         <prop name="published" value="2023-09-04T21:33:34+0800" />
+         <prop name="last-modified" value="2024-10-02T10:36:58+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.7/S8f</text>
+         </link>
+         <link href="#ee9148b4-3f31-48c8-8503-24fb5cd73db8" rel="reference">
+            <text>IM8 Cloud ADS: 1.1/S1f</text>
+         </link>
+         <link href="#ee9148b4-3f31-48c8-8503-24fb5cd73db8" rel="reference">
+            <text>IM8 Cloud ADS: 6.4/G1b</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 6.4/G1</text>
+         </link>
+         <part id="sd-6_smt" name="statement">
+            <p>Set up secret detection in the <insert type="param" id-ref="sd-6_prm_1" /> and remediate true positives within <insert type="param" id-ref="sd-6_prm_2" /> day(s).</p>
+         </part>
+         <part id="sd-6_gdn" name="guidance">
+            <p>Ensure that the exposed secret is revoked and purged from the Git history.</p>
+         </part>
+      </control>
+      <control id="sd-8">
+         <title>Deployment Environment Segregation</title>
+         <prop name="risk-statement" value="Failure to segregate production and non-production environments increases the risk of unauthorised access, data leaks, and denial of service attacks, as compromises in non-production environments may lead to cascading impacts on production systems." />
+         <prop name="published" value="2023-09-04T21:33:34+0800" />
+         <prop name="last-modified" value="2025-05-13T10:00:00+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 4.2: Logical access</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.4/S9</text>
+         </link>
+         <part id="sd-8_smt" name="statement">
+            <p>Segregate production and non-production environments including applications, services, data, secrets, roles, and networks.</p>
+         </part>
+         <part id="sd-8_gdn" name="guidance">
+            <p>Achieve segregation using separate cloud tenant accounts for environments such as production, development, test, and staging. Account segregation enhances security by limiting exposure, simplifies resource and cost management, maintains configuration integrity, facilitates compliance and auditing and streamlines operational tasks. Deploy and operate environments as similarly as possible to enhance debugging and time-to-market.</p>
+         </part>
+      </control>
+   </group>
+   <group id="pm">
+      <title>Security Programme Management</title>
+      <part name="overview">
+         <p>Controls to implement cybersecurity governance, risk, and compliance processes and policies.</p>
+      </part>
+      <control id="pm-1">
+         <title>Cybersecurity Incident Management Plan</title>
+         <prop name="risk-statement" value="Lack of a cybersecurity incident management plan increases the risk of ineffective response to cybersecurity incidents, hindering the ability to contain, mitigate, and recover from security breaches, potentially leading to extended downtime and data compromise." />
+         <prop name="published" value="2023-08-18T12:51:56+0800" />
+         <prop name="last-modified" value="2024-05-21T00:23:39+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 1.7: Incident handling</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.1/S3</text>
+         </link>
+         <link href="#424d176f-09ad-41c5-8a44-a064a9f1e37d" rel="reference">
+            <text>GIROC ICT and Data Incident Reporting Resources</text>
+         </link>
+         <part id="pm-1_smt" name="statement">
+            <p>Develop, document, and disseminate an organisation-level cybersecurity incident management plan to respond to cybersecurity incidents.</p>
+         </part>
+         <part id="pm-1_gdn" name="guidance">
+            <p>Refer to the NIST SP 800-61 Computer Security Incident Handling Guide for guidelines on incident planning and handling.</p>
+         </part>
+      </control>
+      <control id="pm-2">
+         <title>Risk Assessment</title>
+         <param id="pm-2_prm_1" class="str">
+            <label>system owner</label>
+            <guideline>
+               <p>The owner of the system.</p>
+            </guideline>
+         </param>
+         <param id="pm-2_prm_2" class="str">
+            <label>risk assessment approver</label>
+            <guideline>
+               <p>The approver of the risk assessment.</p>
+            </guideline>
+         </param>
+         <param id="pm-2_prm_3" class="str">
+            <label>risk assessment use case</label>
+            <guideline>
+               <p>The use case of the risk assessment.</p>
+            </guideline>
+            <select how-many="one">
+               <choice>SaaS subscription</choice>
+               <choice>initial full release</choice>
+            </select>
+         </param>
+         <param id="pm-2_prm_4" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days for risk assessment.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Without developing and documenting risk assessment before the initial full release, there's an increased risk of overlooking potential security threats, vulnerabilities, and regulatory compliance issues, compromising the overall security posture of the system." />
+         <prop name="published" value="2023-08-18T12:51:56+0800" />
+         <prop name="last-modified" value="2025-01-08T10:42:57+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 1.3: Self-assessment</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.1/S1</text>
+         </link>
+         <link href="#48ad54be-73c0-4e84-9da0-c63adb9a5af2" rel="reference">
+            <text>IM8 Risk Management: 1.1/S1</text>
+         </link>
+         <part id="pm-2_smt" name="statement">
+            <p>Develop and document a risk assessment by <insert type="param" id-ref="pm-2_prm_1" /> and get it approved by <insert type="param" id-ref="pm-2_prm_2" /> prior to <insert type="param" id-ref="pm-2_prm_3" /> and conduct a review every <insert type="param" id-ref="pm-2_prm_4" /> day(s).</p>
+         </part>
+         <part id="pm-2_gdn" name="guidance">
+            <p>The Risk Assessment should cover Cyber Risk, Data Risk, Resiliency Risk, Business Risk, Project Risk, Offshore Risk and other types of risk where applicable.</p>
+         </part>
+      </control>
+      <control id="pm-3">
+         <title>System Security Plan (SSP) Development</title>
+         <prop name="risk-statement" value="Failure to develop a comprehensive SSP can result in inadequate documentation and security controls, leading to increased vulnerability to cyber threats and non-compliance with regulatory requirements." />
+         <prop name="published" value="2023-10-05T09:00:00+0800" />
+         <prop name="last-modified" value="2024-11-14T15:37:13+0800" />
+         <link href="#df7805b5-1324-421e-9bcf-1a12cca74f77" rel="reference">
+            <text>Data Protection (Data Security): 1.1</text>
+         </link>
+         <part id="pm-3_smt" name="statement">
+            <p>Develop and maintain a comprehensive System Security Plan (SSP) that accurately reflects the system characteristics and security controls in place for the organisation's systems and environments.</p>
+         </part>
+         <part id="pm-3_gdn" name="guidance">
+            <p>The SSP should be detailed, covering all aspects of security controls, roles, responsibilities, and operational processes. Regular updates are necessary to reflect changes in the security landscape and system evolution.</p>
+         </part>
+      </control>
+      <control id="pm-4">
+         <title>Approval of Residual Risks</title>
+         <param id="pm-4_prm_1" class="str">
+            <label>approving authority</label>
+            <guideline>
+               <p>The authority for approval of residual risks.</p>
+            </guideline>
+         </param>
+         <param id="pm-4_prm_2" class="int">
+            <label>review frequency</label>
+            <guideline>
+               <p>The frequency of risk review requirement.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to seek the right level of authority to accept and approve the residual risks regularly can lead to misalignment of the business implications and trade-offs from the controls set in the SSP with the Agency IDSC direction." />
+         <prop name="published" value="2023-10-12T11:45:00+0800" />
+         <prop name="last-modified" value="2024-11-01T10:26:13+0800" />
+         <part id="pm-4_smt" name="statement">
+            <p>Get acceptance and approval of the residual risks from agency's <insert type="param" id-ref="pm-4_prm_1" />, and review and seek approval every <insert type="param" id-ref="pm-4_prm_2" /> days.</p>
+         </part>
+         <part id="pm-4_gdn" name="guidance">
+            <p>Agencies should seek acceptance and approval from their <insert type="param" id-ref="pm-4_prm_1" /> on the residual risks based on the SSP and inform GovTech of the approval.</p>
+         </part>
+      </control>
+      <control id="pm-5">
+         <title>Central Submission of Approved System Security Plan (SSP)</title>
+         <prop name="risk-statement" value="Inconsistent or decentralised submission of the SSP can lead to decreased visibility of security and compliance adoption across Government." />
+         <prop name="published" value="2023-10-20T08:30:00+0800" />
+         <prop name="last-modified" value="2024-12-18T20:50:25+0800" />
+         <part id="pm-5_smt" name="statement">
+            <p>Submit approved SSPs centrally to maintain a unified and up-to-date repository of security plans and practices.</p>
+         </part>
+         <part id="pm-5_gdn" name="guidance">
+            <p>Use a central submission channel for SSPs.</p>
+         </part>
+      </control>
+      <control id="pm-6">
+         <title>System Documentation</title>
+         <prop name="risk-statement" value="Comprehensive documentation of system architecture, components, configurations, and dependencies is essential for effective management, troubleshooting, and security auditing." />
+         <prop name="published" value="2023-12-20T10:10:10+0800" />
+         <prop name="last-modified" value="2024-01-14T01:00:14+0800" />
+         <part id="pm-6_smt" name="statement">
+            <p>Maintain detailed, up-to-date documentation of all system information and architecture.</p>
+         </part>
+         <part id="pm-6_gdn" name="guidance">
+            <p>Example system documentation includes architecture and network diagrams, architecture decision records, hardware and software inventories, data flows, and configurations. This documentation should be regularly reviewed and updated to reflect changes in the environment. Documentation should be accessible to relevant personnel while ensuring sensitive information is protected. Adopt documentation-as-code practices and machine-readable formats (such as Markdown, JSON, YAML, etc), to facilitate version control, collaboration, and automation in maintaining documentation.</p>
+         </part>
+      </control>
+      <control id="pm-9">
+         <title>Cybersecurity Incident Response Testing</title>
+         <param id="pm-9_prm_1" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days for cybersecurity incident response testing.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Lack of regular incident response testing may lead to ineffective or delayed responses during actual security incidents, potentially increasing the impact and damage of such events." />
+         <part id="pm-9_smt" name="statement">
+            <p>Conduct incident response testing and exercises at least every <insert type="param" id-ref="pm-9_prm_1" /> day(s) to evaluate the effectiveness of incident response plans and procedures.</p>
+         </part>
+         <part id="pm-9_gdn" name="guidance">
+            <p>Include tabletop exercises, simulations, and full-scale drills in testing. Involve all relevant stakeholders. Document lessons learned and use them to improve incident response capabilities. Consider engaging third-party services for objective assessment.</p>
+         </part>
+      </control>
+      <control id="pm-10">
+         <title>Cybersecurity Leadership and Oversight</title>
+         <prop name="risk-statement" value="Lack of cybersecurity expertise at the board and senior management levels may lead to inadequate oversight and management of cybersecurity risks, potentially resulting in increased vulnerability to cyber threats and ineffective risk management strategies." />
+         <part id="pm-10_smt" name="statement">
+            <p>Ensure that the board of directors (or equivalent body) and senior management team includes at least one member that has knowledge and awareness of cybersecurity matters to have oversight of cybersecurity risks.</p>
+         </part>
+         <part id="pm-10_gdn" name="guidance">
+            <p>Regularly assess and document the cybersecurity expertise of board members and senior management. Provide ongoing cybersecurity training and briefings to maintain and enhance their knowledge. Consider appointing a dedicated Chief Information Security Officer (CISO) or equivalent role at the senior management level. Ensure clear communication channels between the board, senior management, and cybersecurity teams.</p>
+         </part>
+      </control>
+   </group>
+   <group id="st">
+      <title>Security Testing</title>
+      <part name="overview">
+         <p>Controls to validate the security of a system via internal and external testing.</p>
+      </part>
+      <control id="st-1">
+         <title>Vulnerability Assessment</title>
+         <param id="st-1_prm_1" class="str">
+            <label>type</label>
+            <guideline>
+               <p>The type of vulnerability assessment scanning.</p>
+            </guideline>
+         </param>
+         <param id="st-1_prm_2" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days for vulnerability assessment scans.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Without regular vulnerability assessment scans, hosts remain exposed to undetected security vulnerabilities or misconfigurations, increasing the risk of exploitation and unauthorised access to critical systems." />
+         <prop name="published" value="2023-08-02T10:22:32+0800" />
+         <prop name="last-modified" value="2025-02-10T09:23:02+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.8/S1</text>
+         </link>
+         <part id="st-1_smt" name="statement">
+            <p>Run regular <insert type="param" id-ref="st-1_prm_1" /> vulnerability assessment scans for eligible hosts at least every <insert type="param" id-ref="st-1_prm_2" /> day(s).</p>
+         </part>
+         <part id="st-1_gdn" name="guidance">
+            <p>Select agent-based or network-based scans as necessary. Implement authenticated scans where possible for greater coverage. Use scanners such as Amazon Inspector or Microsoft Defender for Cloud for continuous scanning of cloud systems. For on-premises systems or systems that require periodic scans, subscribe to Vulnerability Management System (VMS). For SaaS, refer to past vulnerability scanning reports done by the SaaS provider, if any.</p>
+         </part>
+      </control>
+      <control id="st-2">
+         <title>Cloud Security Posture Management</title>
+         <prop name="risk-statement" value="Lack of continuous configuration scans through cloud security posture management increases the risk of misconfigurations in cloud assets, leading to security vulnerabilities, data breaches, and unauthorised access." />
+         <prop name="published" value="2023-08-02T10:22:32+0800" />
+         <prop name="last-modified" value="2025-05-13T10:00:00+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.1/S6</text>
+         </link>
+         <part id="st-2_smt" name="statement">
+            <p>Set up cloud security posture management that performs continuous configuration scans on cloud assets.</p>
+         </part>
+         <part id="st-2_gdn" name="guidance">
+            <p>Use cloud security posture management tools such as AWS Security Hub, Azure Defender for Cloud, and Google Security Command Center.</p>
+         </part>
+      </control>
+      <control id="st-3">
+         <title>Public Vulnerability Disclosure Programme</title>
+         <param id="st-3_prm_1" class="str">
+            <label>type</label>
+            <guideline>
+               <p>The type of public vulnerability reporting channel.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Lack of a reporting channel for vulnerabilities increases the risk of undetected and unmitigated vulnerabilities." />
+         <prop name="published" value="2023-08-02T10:22:32+0800" />
+         <prop name="last-modified" value="2025-02-18T17:34:47+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 1.1: Vulnerability reports</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 5.1/S4</text>
+         </link>
+         <link href="#0062e6a3-8ac4-44db-92df-8357b437ca0c" rel="reference">
+            <text>NIST SP 800-53 RA-5(11): Public Disclosure Program</text>
+         </link>
+         <link href="#cbcac1ae-38f2-4488-ab72-faa303cd62fc" rel="reference">
+            <text>Cloud Controls Matrix TVM-09: Vulnerability Management Reporting</text>
+         </link>
+         <part id="st-3_smt" name="statement">
+            <p>Establish a public reporting channel for disclosing vulnerabilities in public-facing systems via <insert type="param" id-ref="st-3_prm_1" />.</p>
+         </part>
+         <part id="st-3_gdn" name="guidance">
+            <p>Use the <a href="#4cace601-3794-4a83-93ac-a77ffe8c10ee">security.txt standard</a> or add a link to the vulnerability reporting channel on all pages, such as in the footer.</p>
+         </part>
+      </control>
+      <control id="st-4">
+         <title>Security Testing Programme</title>
+         <param id="st-4_prm_1" class="str">
+            <label>type</label>
+            <guideline>
+               <p>The type of security testing programme.</p>
+            </guideline>
+         </param>
+         <param id="st-4_prm_2" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days of penetration testing frequency.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Without undergoing security testing, there's an increased risk of undetected security weaknesses, leaving the application susceptible to exploitation, data breaches, and unauthorised access." />
+         <prop name="published" value="2023-08-02T10:22:32+0800" />
+         <prop name="last-modified" value="2025-05-13T10:00:00+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 1.4: External testing</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.8/S1</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 4.1/S1</text>
+         </link>
+         <link href="#228ba95a-4976-405e-8ae8-15aced79b89f" rel="reference">
+            <text>WOG Security Testing Guidelines</text>
+         </link>
+         <part id="st-4_smt" name="statement">
+            <p>Conduct and document a <insert type="param" id-ref="st-4_prm_1" /> by internal teams or independent external parties every <insert type="param" id-ref="st-4_prm_2" /> day(s).</p>
+         </part>
+         <part id="st-4_gdn" name="guidance">
+            <p>Refer to the WOG Security Testing Guidelines for recommendations on the conduct of security testing engagements. For systems that are permitted to use Government Bug Bounty Programme as an alternative, obtain a passing rating based on the Agency Readiness Scorecard. For SaaS, refer to past penetration testing reports done by the SaaS provider, if any.</p>
+         </part>
+      </control>
+      <control id="st-5">
+         <title>Vulnerability Management</title>
+         <param id="st-5_prm_1" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days to remediate or risk accept critical vulnerability findings.</p>
+            </guideline>
+         </param>
+         <param id="st-5_prm_2" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days to remediate or risk accept high vulnerability findings.</p>
+            </guideline>
+         </param>
+         <param id="st-5_prm_3" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days to remediate or risk accept medium vulnerability findings.</p>
+            </guideline>
+         </param>
+         <param id="st-5_prm_4" class="int">
+            <label>time period (days)</label>
+            <guideline>
+               <p>The time period in days to remediate or risk accept low vulnerability findings.</p>
+            </guideline>
+         </param>
+         <prop name="risk-statement" value="Failure to promptly remediate vulnerabilities increases the risk of potential exploits, security breaches, and prolonged exposure to known vulnerabilities in the system." />
+         <prop name="published" value="2023-08-02T10:22:32+0800" />
+         <prop name="last-modified" value="2025-02-14T15:39:46+0800" />
+         <link href="#8723fc45-7378-478f-b61f-2e22a170e98c" rel="reference">
+            <text>MVSP 3.4: Time to fix vulnerabilities</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.8/S3</text>
+         </link>
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.8/S4</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 5.1/S3</text>
+         </link>
+         <part id="st-5_smt" name="statement">
+            <p>Triage, prioritise and then remediate or risk accept vulnerabilities that materially impact security within the following timeframe based on severity:</p>
+            <ul>
+               <li>Critical: <insert type="param" id-ref="st-5_prm_1" /> day(s)</li>
+               <li>High: <insert type="param" id-ref="st-5_prm_2" /> day(s)</li>
+               <li>Medium: <insert type="param" id-ref="st-5_prm_3" /> day(s)</li>
+               <li>Low: <insert type="param" id-ref="st-5_prm_4" /> day(s)</li>
+            </ul>
+         </part>
+         <part id="st-5_gdn" name="guidance">
+            <p>Vulnerabilities that materially impact security include vulnerabilities that have a high likelihood of exploitability, or are known to be exploited. Refer to resources such as the <a href="#3241e497-518c-4034-8072-e0e1ef14b435">Known Exploited Vulnerabilities Catalog</a> to prioritise vulnerabilities that should be remediated. Seek approval from the appropriate approving authority for risk acceptance. Document the actions taken.</p>
+         </part>
+      </control>
+   </group>
+   <group id="sc">
+      <title>Software Supply Chain</title>
+      <part name="overview">
+         <p>Controls to prevent tampering and improve the integrity of the software supply chain.</p>
+      </part>
+      <control id="sc-3">
+         <title>Peer Review</title>
+         <prop name="risk-statement" value="Without peer review and approval before merging, there is an increased risk of introducing undetected coding errors, security vulnerabilities, and maintaining codebase consistency may become challenging." />
+         <prop name="published" value="2023-08-02T11:48:56+0800" />
+         <prop name="last-modified" value="2024-03-20T15:00:49+0800" />
+         <link href="#da71948e-4dff-4a9d-a645-69ced821fe97" rel="reference">
+            <text>IM8 Cloud Security (IaaS and PaaS): 1.1/S2</text>
+         </link>
+         <link href="#ee9148b4-3f31-48c8-8503-24fb5cd73db8" rel="reference">
+            <text>IM8 Cloud ADS: 8.1/G1</text>
+         </link>
+         <link href="#9749c983-5562-4a6f-8852-7eecf9b38d2c" rel="reference">
+            <text>IM8 On-Premise ADS (Non-S): 8.1/G1</text>
+         </link>
+         <part id="sc-3_smt" name="statement">
+            <p>Require peer review and approval by a designated reviewer before merging into the default branch.</p>
+         </part>
+         <part id="sc-3_gdn" name="guidance">
+            <p>Use GitLab's protected branch and merge request settings, GitHub's branch protection settings or similar code repository controls to enforce this.</p>
+         </part>
+      </control>
+   </group>
+   <back-matter>
+      <resource uuid="e59c5a7c-8b1f-49ca-8de0-6ee0882180ce">
+         <title>SP 800-63B</title>
+         <citation>
+            <text>Grassi PA, Fenton JL, Newton EM, Perlner RA, Regenscheid AR, Burr WE, Richer, JP, Lefkovitz NB, Danker JM, Choong Y-Y, Greene KK, Theofanos MF (2017) Digital Identity Guidelines: Authentication and Lifecycle Management. (National Institute of Standards and Technology, Gaithersburg, MD), NIST Special Publication (SP) 800-63B, Includes updates as of March 2, 2020.</text>
+         </citation>
+         <rlink href="https://doi.org/10.6028/NIST.SP.800-63b" />
+      </resource>
+      <resource uuid="64357b22-9868-4453-9b9e-36c2665d12b3">
+         <title>SP 800-90Ar1</title>
+         <citation>
+            <text>Barker E, Kelsey J (2015) Recommendation for Random Number Generation Using Deterministic Random Bit Generators. (National Institute of Standards and Technology, Gaithersburg, MD), NIST Special Publication (SP) 800-90Ar1.</text>
+         </citation>
+         <rlink href="https://doi.org/10.6028/NIST.SP.800-90Ar1" />
+      </resource>
+      <resource uuid="424d176f-09ad-41c5-8a44-a064a9f1e37d">
+         <title>ICT and Data Incident Reporting Resources</title>
+         <rlink href="https://gccprod.sharepoint.com/sites/GOVTECH-digitalgov/GIROC/SitePages/Useful-Resources.aspx" />
+      </resource>
+      <resource uuid="d90ebf27-ad15-40c3-84f1-c83c98383d16">
+         <title>Cybersecurity Toolkit for IT Teams</title>
+         <rlink href="https://www.csa.gov.sg/our-programmes/support-for-enterprises/sg-cyber-safe-programme/cybersecurity-toolkits/cybersecurity-toolkit-for-it-teams" />
+      </resource>
+      <resource uuid="521952dd-5c57-4277-a069-4dae6bc0c28d">
+         <title>National Checklist Program Checklist Repository</title>
+         <rlink href="https://ncp.nist.gov/repository" />
+      </resource>
+      <resource uuid="09ba067b-8923-4f22-bb31-b8619edcaa07">
+         <title>CIS Critical Security Controls v8</title>
+         <rlink href="https://www.cisecurity.org/controls/v8" />
+      </resource>
+      <resource uuid="0062e6a3-8ac4-44db-92df-8357b437ca0c">
+         <title>SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations</title>
+         <rlink href="https://doi.org/10.6028/NIST.SP.800-53r5" />
+      </resource>
+      <resource uuid="8723fc45-7378-478f-b61f-2e22a170e98c">
+         <title>Minimum Viable Secure Product</title>
+         <rlink href="https://mvsp.dev/" />
+      </resource>
+      <resource uuid="da71948e-4dff-4a9d-a645-69ced821fe97">
+         <title>IM8 Cloud Security (IaaS and PaaS)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Cloud-Security.aspx" />
+      </resource>
+      <resource uuid="ee9148b4-3f31-48c8-8503-24fb5cd73db8">
+         <title>IM8 Cloud Application Development Security (ADS)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Application-Development-Security-(For-Cloud).aspx" />
+      </resource>
+      <resource uuid="3402c67f-c59f-440a-b82d-81cf4d92de90">
+         <title>IM8 Cloud Application Development and Operations (ADO)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Application-Development-and-Operations-(For-Cloud).aspx" />
+      </resource>
+      <resource uuid="9749c983-5562-4a6f-8852-7eecf9b38d2c">
+         <title>IM8 On-Premise Application Development Security (ADS) (For Non-S)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/On-Premise/Topics/Application-Development-Security-(For-Non-S).aspx" />
+      </resource>
+      <resource uuid="f3057503-f399-4735-9d7b-ea9830f3b2ac">
+         <title>IM8 On-Premise Infrastructure Security (IS) (For Non-S)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/On-Premise/Topics/Infrastructure-Security-(For-Non-S).aspx" />
+      </resource>
+      <resource uuid="52e1d19c-bf27-4de8-b66a-c2523c9a0d69">
+         <title>IM8 On-Premise Application Architecture Security (AAS) (For Non-S)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/On-Premise/Topics/Application-Architecture-Security-(For-Non-S).aspx" />
+      </resource>
+      <resource uuid="c83c5d3f-cb13-492b-9028-ab7dc717e396">
+         <title>MCI ICT Circular Minute No 5/2014: Internet Domain Names Registration, Management and Protection</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Circulars/ICT/Circular-Minutes/2014/Internet-Domain-Names-Registration,-Management-and.aspx" />
+      </resource>
+      <resource uuid="3241e497-518c-4034-8072-e0e1ef14b435">
+         <title>Known Exploited Vulnerabilities Catalog</title>
+         <rlink href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" />
+      </resource>
+      <resource uuid="228ba95a-4976-405e-8ae8-15aced79b89f">
+         <title>WOG Security Testing Guidelines</title>
+         <rlink href="https://docs.developer.tech.gov.sg/docs/security-testing-guidelines/" />
+      </resource>
+      <resource uuid="6a9eaf64-6b63-4d9f-932d-f9f835a4e9cb">
+         <description>
+            <p>OWASP Cryptographic Storage Cheat Sheet</p>
+         </description>
+         <rlink href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html" />
+      </resource>
+      <resource uuid="9f82e3e9-e85f-4253-90dc-39ef67a949e4">
+         <description>
+            <p>NIST CMVP Validated Modules</p>
+         </description>
+         <rlink href="https://csrc.nist.gov/Projects/cryptographic-module-validation-program/validated-modules" />
+      </resource>
+      <resource uuid="ae501bfa-d6e9-4f29-990b-11b3bf82c606">
+         <title>SP 800-56A revision 3</title>
+         <rlink href="https://doi.org/10.6028/NIST.SP.800-56Ar3" />
+      </resource>
+      <resource uuid="c5aa6da6-83ac-41e6-b4b7-fa898461e761">
+         <title>SP 800-56B revision 2</title>
+         <rlink href="https://doi.org/10.6028/NIST.SP.800-56Br2" />
+      </resource>
+      <resource uuid="1208c023-833f-40be-a901-5a271adcae2f">
+         <title>SP 800-56C revision 2</title>
+         <rlink href="https://doi.org/10.6028/NIST.SP.800-56Cr2" />
+      </resource>
+      <resource uuid="48ad54be-73c0-4e84-9da0-c63adb9a5af2">
+         <title>IM8 Risk Management Clause 1.1/S1</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Set-policies,-standards-and-guidelines-for-ICT-man/Topic/Risk-Management.aspx" />
+      </resource>
+      <resource uuid="935b00a7-1605-40ca-a37d-f31151c237c9">
+         <title>SP 800-57 revision 5</title>
+         <rlink href="https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-57pt1r5.pdf" />
+      </resource>
+      <resource uuid="e53f998a-09d0-4fc5-be2c-9d891c8cded3">
+         <title>IM8 Cloud SaaS Security</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Cloud-(SaaS)-Security.aspx" />
+      </resource>
+      <resource uuid="df7805b5-1324-421e-9bcf-1a12cca74f77">
+         <title>Data Protection (Data Security)</title>
+         <rlink href="https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Data/Data-(2)/Data-Protection-(Data-Security).aspx" />
+      </resource>
+      <resource uuid="cbcac1ae-38f2-4488-ab72-faa303cd62fc">
+         <title>Cloud Controls Matrix v4</title>
+         <rlink href="https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4" />
+      </resource>
+      <resource uuid="4cace601-3794-4a83-93ac-a77ffe8c10ee">
+         <title>security.txt Standard</title>
+         <rlink href="https://securitytxt.org" />
+      </resource>
+   </back-matter>
+</catalog>

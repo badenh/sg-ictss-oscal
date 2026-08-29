@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="c8fadcb0-e7ca-54ca-83fe-5543ded43008">
+   <metadata>
+      <title>Low-Risk - Level 0</title>
+      <last-modified>2026-03-24T00:00:00+08:00</last-modified>
+      <version>2026.03.24</version>
+      <oscal-version>1.1.2</oscal-version>
+      <prop name="label" value="low-risk-level-0" />
+      <prop name="risk" value="low-risk" />
+      <prop name="level" value="0" />
+      <role id="creator">
+         <title>Creator</title>
+      </role>
+      <role id="contact">
+         <title>Contact</title>
+      </role>
+      <party uuid="e738ab7c-ed26-4fe6-a1e7-f485265d50cc" type="organization">
+         <name>IM8-reform Executive Committee</name>
+         <email-address>kevin_kb_ng@tech.gov.sg</email-address>
+         <email-address>hunter_nield@tech.gov.sg</email-address>
+         <email-address>eugene_lim@tech.gov.sg</email-address>
+         <email-address>loke_yew_leong@moe.gov.sg</email-address>
+      </party>
+      <responsible-party role-id="creator">
+         <party-uuid>e738ab7c-ed26-4fe6-a1e7-f485265d50cc</party-uuid>
+      </responsible-party>
+      <responsible-party role-id="contact">
+         <party-uuid>e738ab7c-ed26-4fe6-a1e7-f485265d50cc</party-uuid>
+      </responsible-party>
+      <remarks>
+         <p>The Level 0 baseline includes controls that provide central oversight of systems' security. Agencies cannot deviate from controls in this baseline.</p>
+      </remarks>
+   </metadata>
+   <import href="trestle://catalogs/im8-reform.xml">
+      <include-controls>
+         <with-id>dp-1</with-id>
+         <with-id>lm-12</with-id>
+         <with-id>pm-3</with-id>
+         <with-id>pm-4</with-id>
+         <with-id>pm-5</with-id>
+         <with-id>is-11</with-id>
+         <with-id>is-14</with-id>
+      </include-controls>
+   </import>
+   <merge>
+      <combine method="merge" />
+      <as-is>true</as-is>
+   </merge>
+   <modify />
+</profile>

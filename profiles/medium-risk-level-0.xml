@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='utf-8'?>
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="fb4a54b8-603a-5fb6-a0a5-e9aaf94c7a8b">
+   <metadata>
+      <title>Medium-Risk - Level 0</title>
+      <last-modified>2026-03-24T00:00:00+08:00</last-modified>
+      <version>2026.03.24</version>
+      <oscal-version>1.1.2</oscal-version>
+      <prop name="label" value="medium-risk-level-0" />
+      <prop name="risk" value="medium-risk" />
+      <prop name="level" value="0" />
+      <role id="creator">
+         <title>Creator</title>
+      </role>
+      <role id="contact">
+         <title>Contact</title>
+      </role>
+      <party uuid="d42526af-0b2b-4b27-82b3-2a2f24db5f07" type="organization">
+         <name>IM8-reform Medium Risk Working Group</name>
+         <email-address>kevin_kb_ng@tech.gov.sg</email-address>
+         <email-address>hunter_nield@tech.gov.sg</email-address>
+         <email-address>goh_sheen_an@tech.gov.sg</email-address>
+         <email-address>alex_ng@tech.gov.sg</email-address>
+         <email-address>nitya@open.gov.sg</email-address>
+         <email-address>andy_hh_chua@tech.gov.sg</email-address>
+         <email-address>nicholas_tan_from.persolkelly@tech.gov.sg</email-address>
+         <email-address>ivan_leong@htx.gov.sg</email-address>
+         <email-address>samuel_huang@tech.gov.sg</email-address>
+         <email-address>eileen_goh@tech.gov.sg</email-address>
+         <email-address>eugene_lim@tech.gov.sg</email-address>
+      </party>
+      <responsible-party role-id="creator">
+         <party-uuid>d42526af-0b2b-4b27-82b3-2a2f24db5f07</party-uuid>
+      </responsible-party>
+      <responsible-party role-id="contact">
+         <party-uuid>d42526af-0b2b-4b27-82b3-2a2f24db5f07</party-uuid>
+      </responsible-party>
+      <remarks>
+         <p>The Level 0 baseline includes controls that provide central oversight of systems' security. Agencies cannot deviate from controls in this baseline.</p>
+      </remarks>
+   </metadata>
+   <import href="trestle://catalogs/im8-reform.xml">
+      <include-controls>
+         <with-id>as-1</with-id>
+         <with-id>as-3</with-id>
+         <with-id>as-7</with-id>
+         <with-id>as-8</with-id>
+         <with-id>st-1</with-id>
+         <with-id>st-3</with-id>
+         <with-id>st-4</with-id>
+         <with-id>ns-1</with-id>
+         <with-id>ns-5</with-id>
+         <with-id>br-1</with-id>
+         <with-id>dp-1</with-id>
+         <with-id>lm-3</with-id>
+         <with-id>lm-4</with-id>
+         <with-id>lm-6</with-id>
+         <with-id>lm-9</with-id>
+         <with-id>lm-12</with-id>
+         <with-id>ac-2</with-id>
+         <with-id>ac-3</with-id>
+         <with-id>ac-5</with-id>
+         <with-id>ac-6</with-id>
+         <with-id>pm-3</with-id>
+         <with-id>pm-4</with-id>
+         <with-id>pm-5</with-id>
+         <with-id>is-11</with-id>
+         <with-id>is-14</with-id>
+         <with-id>sd-8</with-id>
+      </include-controls>
+   </import>
+   <merge>
+      <combine method="merge" />
+      <as-is>true</as-is>
+   </merge>
+   <modify />
+</profile>

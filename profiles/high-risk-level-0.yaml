@@ -1,0 +1,86 @@
+profile:
+  uuid: 9715244b-7acf-5569-87d4-5d84988cb056
+  metadata:
+    title: High-Risk - Level 0
+    last-modified: '2026-03-24T00:00:00+08:00'
+    version: 2026.03.24
+    oscal-version: 1.1.2
+    props:
+    - name: label
+      value: high-risk-level-0
+    - name: risk
+      value: high-risk
+    - name: level
+      value: '0'
+    remarks: The Level 0 baseline includes controls that provide central oversight of systems' security.
+      Agencies cannot deviate from controls in this baseline.
+  imports:
+  - href: trestle://catalogs/im8-reform.yaml
+    include-controls:
+    - with-ids:
+      - as-1
+      - as-3
+      - as-4
+      - as-5
+      - as-6
+      - as-7
+      - as-8
+      - as-11
+      - as-12
+      - as-14
+      - sc-3
+      - st-1
+      - st-2
+      - st-3
+      - st-4
+      - st-5
+      - ns-1
+      - ns-5
+      - ns-8
+      - ns-11
+      - br-1
+      - br-2
+      - br-3
+      - br-4
+      - br-5
+      - br-6
+      - dp-1
+      - lm-1
+      - lm-2
+      - lm-3
+      - lm-4
+      - lm-5
+      - lm-6
+      - lm-7
+      - lm-8
+      - lm-9
+      - lm-12
+      - lm-13
+      - ac-1
+      - ac-2
+      - ac-3
+      - ac-5
+      - ac-6
+      - pm-1
+      - pm-2
+      - pm-3
+      - pm-4
+      - pm-5
+      - pm-6
+      - pm-9
+      - pm-10
+      - is-3
+      - is-5
+      - is-7
+      - is-11
+      - sd-6
+      - sd-8
+      - ck-1
+      - ck-4
+      - hr-1
+      - rs-1
+  merge:
+    combine:
+      method: merge
+    as-is: true
+  modify: {}

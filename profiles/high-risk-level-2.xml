@@ -1,0 +1,43 @@
+<?xml version='1.0' encoding='utf-8'?>
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="c1c96e56-a8eb-5b5b-93c3-bcdb90cb6ebf">
+   <metadata>
+      <title>High-Risk - Level 2</title>
+      <last-modified>2026-03-24T00:00:00+08:00</last-modified>
+      <version>2026.03.24</version>
+      <oscal-version>1.1.2</oscal-version>
+      <prop name="label" value="high-risk-level-2" />
+      <prop name="risk" value="high-risk" />
+      <prop name="level" value="2" />
+      <remarks>
+         <p>The Level 2 baseline includes controls that extend the security and maturity of a system. Agencies do not need to seek approval for deviations from controls in this baseline in any default system security plan. Deviations must be documented in a custom System Security Plan with explanations for each deviation and submitted centrally.</p>
+      </remarks>
+   </metadata>
+   <import href="trestle://profiles/high-risk-level-1.xml">
+      <include-all />
+   </import>
+   <import href="trestle://catalogs/im8-reform.xml">
+      <include-controls>
+         <with-id>as-10</with-id>
+         <with-id>sc-2</with-id>
+         <with-id>sc-7</with-id>
+         <with-id>sc-8</with-id>
+         <with-id>sc-9</with-id>
+         <with-id>lm-16</with-id>
+         <with-id>lm-17</with-id>
+         <with-id>ac-10</with-id>
+         <with-id>cs-1</with-id>
+         <with-id>cs-2</with-id>
+         <with-id>cs-5</with-id>
+         <with-id>cs-6</with-id>
+         <with-id>cs-11</with-id>
+         <with-id>is-14</with-id>
+         <with-id>sd-9</with-id>
+         <with-id>rs-3</with-id>
+      </include-controls>
+   </import>
+   <merge>
+      <combine method="merge" />
+      <as-is>true</as-is>
+   </merge>
+   <modify />
+</profile>
