@@ -1,0 +1,38 @@
+profile:
+  uuid: b3b699ac-13ba-5525-9a07-d84d001c59a6
+  metadata:
+    title: Low-Risk-On-Premises - Level 0
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
+    oscal-version: 1.1.2
+    props:
+    - name: label
+      value: low-risk-on-premises-level-0
+    - name: risk
+      value: low-risk-on-premises
+    - name: level
+      value: '0'
+    remarks: The Level 0 baseline includes controls that provide central oversight of systems' security.
+      Agencies cannot deviate from controls in this baseline.
+  imports:
+  - href: trestle://catalogs/cybersecurity.yaml
+    include-controls:
+    - with-ids:
+      - as-7
+      - dp-1
+      - lm-12
+      - ac-3
+      - ac-5
+      - ac-6
+      - pm-1
+      - pm-2
+      - pm-3
+      - pm-4
+      - pm-5
+      - is-11
+      - is-14
+  merge:
+    combine:
+      method: merge
+    as-is: true
+  modify: {}

@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="1e06217e-a999-55d4-97f9-55d5658457a6">
+   <metadata>
+      <title>Medium-Risk-Saas - Level 2</title>
+      <last-modified>2026-11-19T00:00:00+08:00</last-modified>
+      <version>2026.11.19</version>
+      <oscal-version>1.1.2</oscal-version>
+      <prop name="label" value="medium-risk-saas-level-2" />
+      <prop name="risk" value="medium-risk-saas" />
+      <prop name="level" value="2" />
+      <remarks>
+         <p>The Level 2 baseline includes controls that extend the security and maturity of a system. Agencies do not need to seek approval for deviations from controls in this baseline in any default system security plan. Deviations must be documented in a custom System Security Plan with explanations for each deviation and submitted centrally.</p>
+      </remarks>
+   </metadata>
+   <import href="trestle://profiles/medium-risk-saas-level-1.xml">
+      <include-all />
+   </import>
+   <import href="trestle://catalogs/cybersecurity.xml">
+      <include-controls>
+         <with-id>st-1</with-id>
+         <with-id>st-4</with-id>
+         <with-id>br-2</with-id>
+         <with-id>ck-2</with-id>
+         <with-id>ck-3</with-id>
+      </include-controls>
+   </import>
+   <import href="trestle://catalogs/gen-ai.xml">
+      <include-controls>
+         <with-id>ga-21</with-id>
+         <with-id>ga-22</with-id>
+      </include-controls>
+   </import>
+   <merge>
+      <combine method="merge" />
+      <as-is>true</as-is>
+   </merge>
+   <modify />
+</profile>

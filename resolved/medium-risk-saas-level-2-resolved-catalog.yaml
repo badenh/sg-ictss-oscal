@@ -1,0 +1,2085 @@
+catalog:
+  uuid: ffae3a8f-0b0c-55e9-8456-746dd9fca4fc
+  metadata:
+    title: Medium-Risk-Saas - Level 2 (resolved)
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
+    oscal-version: 1.1.2
+    props:
+    - name: label
+      value: medium-risk-saas-level-2
+    - name: risk
+      value: medium-risk-saas
+    - name: level
+      value: '2'
+    - name: resolution
+      value: profile-resolved
+    - name: keywords
+      value: IM8, GovTech, Singapore, cloud, instruction manual, application security
+    roles:
+    - id: creator
+      title: Creator
+    - id: contact
+      title: Contact
+    parties:
+    - uuid: e738ab7c-ed26-4fe6-a1e7-f485265d50cc
+      type: organization
+      name: Workstream 1A (Content), IM8-reform Executive Committee
+      email-addresses:
+      - kevin_kb_ng@tech.gov.sg
+      - hunter_nield@tech.gov.sg
+      - eugene_lim@pmo.gov.sg
+    responsible-parties:
+    - role-id: creator
+      party-uuids:
+      - e738ab7c-ed26-4fe6-a1e7-f485265d50cc
+    - role-id: contact
+      party-uuids:
+      - e738ab7c-ed26-4fe6-a1e7-f485265d50cc
+    remarks: The Level 2 baseline includes controls that extend the security and maturity of a system.
+      Agencies do not need to seek approval for deviations from controls in this baseline in any default
+      system security plan. Deviations must be documented in a custom System Security Plan with explanations
+      for each deviation and submitted centrally.
+  groups:
+  - id: ac
+    title: Access Control
+    parts:
+    - name: overview
+      prose: Controls to protect against unauthorised access to agency systems.
+    controls:
+    - id: ac-1
+      title: Principle of Least Privilege
+      props:
+      - name: risk-statement
+        value: Violating the principle of least privileges increases the risk of unauthorised access,
+          privilege escalation, and potential security breaches due to unnecessary permissions, compromising
+          the overall security posture.
+      - name: published
+        value: 2023-08-17T14:31:33+0800
+      - name: last-modified
+        value: 2025-02-07T10:16:55+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 4.2: Logical access'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S7'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.5/S4e'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.7/S1b'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.9'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.10'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.12'
+      parts:
+      - id: ac-1_smt
+        name: statement
+        prose: Deny access by default and grant only the minimum permissions required for authorised accounts
+          or processes to perform a specific function based on the account inventory implemented.
+      - id: ac-1_gdn
+        name: guidance
+        prose: Consider attribute- or feature-based access control for greater customisability and granularity.
+          Use automated tools such as AWS IAM Access Advisor or Azure AD Access Review to assist with
+          granular permission management.
+    - id: ac-2
+      title: Multi-Factor Authentication (MFA)
+      params:
+      - id: ac-2_prm_1
+        class: str
+        label: account type
+        guidelines:
+        - prose: The type of accounts.
+      props:
+      - name: risk-statement
+        value: Without requiring phishing-resistant Multi-Factor Authentication (MFA) for remote access,
+          there is an increased risk of unauthorised access, credential theft, and potential compromise
+          of sensitive systems, especially for accounts with elevated privileges.
+      - name: published
+        value: 2023-08-17T14:31:33+0800
+      - name: last-modified
+        value: 2024-11-20T12:52:44+0800
+      links:
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 IA-2(1): Multi-factor Authentication to Privileged Accounts'
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 4.2: Logical access'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S20a'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 2.4/S2'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.9'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.10'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.12'
+      parts:
+      - id: ac-2_smt
+        name: statement
+        prose: 'Require MFA for {{ insert: param, ac-2_prm_1 }} accounts at login.'
+      - id: ac-2_gdn
+        name: guidance
+        prose: Ensure that the authentication factors are different and independent of the accessing device.
+          For additional security, consider MFA for privileged actions at the application level (such
+          as step-up MFA challenges via PIAM tools).
+    - id: ac-3
+      title: Inactive and Expired Accounts
+      params:
+      - id: ac-3_prm_1
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days after account expiry.
+      - id: ac-3_prm_2
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days of account inactivity.
+      - id: ac-3_prm_3
+        class: str
+        label: type
+        guidelines:
+        - prose: The type of accounts.
+      props:
+      - name: risk-statement
+        value: Failure to disable or remove unused accounts or credentials with elevated access increases
+          the risk of unauthorised access, as dormant accounts may become targets for exploitation, compromising
+          the security of the system.
+      - name: published
+        value: 2023-08-17T14:31:33+0800
+      - name: last-modified
+        value: 2025-02-07T10:35:36+0800
+      links:
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 AC-2(3): Disable Accounts'
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 4.2: Logical access'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S15'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S18b'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 2.3/S2, 2.3/S3'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.9'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.10'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.12'
+      parts:
+      - id: ac-3_smt
+        name: statement
+        prose: 'Disable or remove {{ insert: param, ac-3_prm_3 }} accounts within {{ insert: param, ac-3_prm_1
+          }} day(s) from last day of authorised use or have not been used for {{ insert: param, ac-3_prm_2
+          }} day(s).'
+      - id: ac-3_gdn
+        name: guidance
+        prose: Use automated checks to identify accounts and credentials that should be disabled. Consider
+          using automated workflows such as System for Cross-domain Identity Management (SCIM) or identity
+          lifecycle management tools. For cloud service provider accounts, use tools such as AWS Config
+          iam-user-unused-credentials-check to manage Identity and Access Management (IAM) Users. For
+          accounts belonging to members of public, there is no need to disable accounts after a period
+          of inactivity. For SaaS, in cases where disabled accounts cannot be removed, revoke the access
+          rights of these disabled accounts.
+    - id: ac-4
+      title: Access Review
+      params:
+      - id: ac-4_prm_1
+        class: str
+        label: organisation-defined frequency
+        guidelines:
+        - prose: The access review frequency.
+      - id: ac-4_prm_2
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days for access removal.
+      props:
+      - name: risk-statement
+        value: Without regular access reviews and prompt removal of unauthorised or unnecessary access
+          rights, there is an increased risk of lingering access, potential misuse of privileges, and
+          compromised security, impacting the confidentiality and integrity of sensitive data.
+      - name: published
+        value: 2023-08-17T14:31:33+0800
+      - name: last-modified
+        value: 2025-02-10T17:24:06+0800
+      links:
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'AC-2: Account Management'
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 4.2: Logical access'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S13'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 2.3/S1, 2.3/S6'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.9'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.10'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.11'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.12'
+      parts:
+      - id: ac-4_smt
+        name: statement
+        prose: 'Perform an access review {{ insert: param, ac-4_prm_1 }} and remove unauthorised or unnecessary
+          access rights within {{ insert: param, ac-4_prm_2 }} day(s).'
+      - id: ac-4_gdn
+        name: guidance
+        prose: For application accounts, implement automated review workflows or reports. For cloud service
+          provider accounts and roles, use tools such as AWS IAM Access Advisor or Azure AD Access Review
+          to facilitate and manage access reviews.
+    - id: ac-6
+      title: Default Credentials
+      props:
+      - name: risk-statement
+        value: Failure to change default credentials prior to first use increases the risk of unauthorised
+          access, as default credentials are often well-known and targeted by attackers, compromising
+          the security of the system or device.
+      - name: published
+        value: 2023-10-02T10:34:05+0800
+      - name: last-modified
+        value: 2024-02-09T21:46:03+0800
+      links:
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 IA-5: Authenticator Management'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S1c'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S2c'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 2.2/S1d, 2.3/S5'
+      parts:
+      - id: ac-6_smt
+        name: statement
+        prose: Change default credentials prior to first use.
+      - id: ac-6_gdn
+        name: guidance
+        prose: Identify any default credentials used in any system components before deploying and change
+          them. Configure end-user systems to prompt for password change on first login after account
+          creation or reset.
+    - id: ac-14
+      title: Inventory of Accounts
+      props:
+      - name: risk-statement
+        value: Failure to maintain an accurate inventory of managed accounts increases the risk of unauthorised
+          access, account misuse, and security breaches due to unmonitored or orphaned accounts.
+      - name: published
+        value: 2024-10-22T08:00:00+0000
+      - name: last-modified
+        value: 2025-05-13T10:00:00+0800
+      links:
+      - href: '#09ba067b-8923-4f22-bb31-b8619edcaa07'
+        rel: reference
+        text: 'CIS Critical Security Controls v8 5.1: Establish and Maintain an Inventory of Accounts'
+      - href: '#dfd7a5ba-6dfc-4cfd-b9d3-c058a2fbf1d3'
+        rel: reference
+        text: 'NIST SP 800-53 AC-2: Account Management'
+      parts:
+      - id: ac-14_smt
+        name: statement
+        prose: Establish and maintain an inventory of all accounts and their access rights managed within
+          the system.
+      - id: ac-14_gdn
+        name: guidance
+        prose: Regularly review and update the account inventory to ensure accuracy and completeness.
+          Implement automated tools where feasible to assist in tracking and managing accounts and their
+          access rights. For SaaS, document and implement processes for the management of interactive
+          accounts. The documentation shall include the roles and responsibilities of the Access Rights
+          Coordinator, an access control matrix to identify accounts or roles with excessive privileges,
+          processes for identifying privileged accounts, and procedures for creating, enabling, modifying,
+          disabling, removing, and reviewing accounts and their access rights. It shall also cover procedures
+          to handle staff movement scenarios, including resignation or retirement, termination, role changes
+          within the agency, and extended leave.
+    - id: ac-18
+      title: Unauthorised Accounts
+      props:
+      - name: risk-statement
+        value: Failure to remove unauthorised accounts may result in such accounts remaining active and
+          being exploited, increasing the risk of unauthorised access and data breaches.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: ac-18_smt
+        name: statement
+        prose: Immediately disable and remove accounts that are identified as unauthorised and have not
+          been approved for use.
+      - id: ac-18_gdn
+        name: guidance
+        prose: 'Integrate account management tools with SaaS platforms to enable centralised visibility
+          and control of user accounts where feasible. or leverage the platform’s native account management
+          features if integration is not available.
+
+
+          For SaaS platforms utilised by public officers, CAM (Centralized Account Management) ensures
+          security and compliance by automatically removing or disabling user accounts whenever there
+          are changes in the officers’ movement records. This includes situations where an officer leaves
+          the service, transfers to a different department, or takes an extended leave of absence.
+
+
+          Perform periodic reviews of user accounts to identify and remove unauthorised or unnecessary
+          access.
+
+
+          Maintain audit logs of account status changes to support monitoring and accountability.'
+    - id: ac-19
+      title: Account Provisioning Control Validation
+      props:
+      - name: risk-statement
+        value: Direct provisioning on a system/platform bypasses centralised identity governance, creating
+          unmanaged accounts that are invisible to the account management tool. Such shadow accounts cannot
+          be subject to lifecycle controls (e.g., timely disablement, access reviews), increasing the
+          risk of unauthorised access, privilege accumulation, and undetected account misuse.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: ac-19_smt
+        name: statement
+        prose: Where an account management tool is deployed, validate that accounts can only be provisioned
+          through the tool.
+      - id: ac-19_gdn
+        name: guidance
+        prose: 'For Agency that implements account management tool to manage accounts for its system/platform,
+          configure the system/platform to disable or remove all direct account provisioning capabilities,
+          so that accounts cannot be created outside of the account management tool. Validation testing
+          should attempt to provision an account directly on the SaaS platform without invoking the account
+          management tool and confirm that the attempt is blocked or results in a non-functional account.
+          Reassessment is required whenever changes are made to the SaaS integration or account management
+          tool configuration.
+
+
+          Exception: Direct account provisioning on the system/platform may be permitted for designated
+          break-glass or emergency accounts, where such accounts are required to recover or administer
+          the system/platform in the event that the account management tool, single sign-on (SSO), or
+          supporting identity services are unavailable. Such accounts should be limited in number, subject
+          to enhanced monitoring and controls, and used only for emergency recovery or administrative
+          purposes.'
+    - id: ac-20
+      title: Account Deprovisioning Control Validation
+      props:
+      - name: risk-statement
+        value: Accounts that remain active beyond their authorised period create a window for unauthorised
+          access, whether through continued use by the departing user or exploitation by a third party.
+          Where the account management tool governs access, failure to disable accounts promptly at the
+          point of authorisation expiry undermines the entire access lifecycle control. This risk is heightened
+          for privileged accounts and systems processing sensitive government data.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: ac-20_smt
+        name: statement
+        prose: Where an account management tool is deployed, validate that accounts are disabled through
+          on the last day of authorised use.
+      - id: ac-20_gdn
+        name: guidance
+        prose: For Agency that implements account management tool to manage accounts for its system/platform,
+          simulate an account reaching its last day of authorised use and confirm that the account is
+          disabled on the account management tool by end of that day, with the corresponding system/platform
+          access revoked. Test cases should cover staff movement scenarios including resignation, termination,
+          role change, and extended leave.
+    - id: ac-21
+      title: Access Authorisation Control Validation
+      props:
+      - name: risk-statement
+        value: Granting system/platform access without validation by the account management tool breaks
+          the authorisation chain, allowing users who may have had their access revoked, modified, or
+          never formally approved to gain entry. This creates a direct risk of unauthorised access to
+          government data and services, and undermines the integrity of the entire identity and access
+          management framework governing the system/platform.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: ac-21_smt
+        name: statement
+        prose: Where an account management tool is deployed, validate that access to the system/platform
+          is granted only after the account management tool validates that the user is an authorised user.
+      - id: ac-21_gdn
+        name: guidance
+        prose: 'For Agency that implements account management tool to manage accounts for its system/platform,
+          simulate access attempts under the following scenarios and confirm that access is denied in
+          all cases where the account management tool has not validated the user as authorised. This can
+          include: (i) A user whose account exists on the system/platform but has not been provisioned
+          through the account management tool. (ii) A user whose account has been disabled through the
+          account management tool. Confirm that all authentication methods associated with the account,
+          including interactive login, API tokens, personal access tokens (PATs), OAuth credentials, and
+          other persistent authentication credentials, are revoked or rendered unusable (iii) A user attempts
+          to authenticate through an unauthorised authentication path (e.g. direct local system/platform
+          authentication where SSO is mandated or another authentication mechanism outside the approved
+          identity management workflow), and confirm that access is denied.'
+    - id: ac-22
+      title: Access Rights Binding Control Validation
+      props:
+      - name: risk-statement
+        value: Allowing access rights to be mapped from one account to another creates a pathway for unintended
+          privilege escalation, where a lower-privileged account could inherit elevated rights from another.
+          This undermines the principle of least privilege and breaks the traceability of access rights
+          to individually authorised users. In a SaaS context, this risk is compounded by the difficulty
+          of detecting such mappings without centralised visibility through the account management tool.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: ac-22_smt
+        name: statement
+        prose: Where an account management tool is deployed, validate that access rights assigned to an
+          account cannot be mapped or inherited by another account.
+      - id: ac-22_gdn
+        name: guidance
+        prose: For Agency that implements account management tool to manage accounts for its system/platform,
+          verify that access grants to any account must originate from the account management tool’s authorisation
+          workflow and no system/platform mechanism (clone, copy, bulk-assign, API) may be used to grant
+          access that hasn’t been authorised through the tool.
+    - id: ac-23
+      title: Password Reuse Restrictions
+      params:
+      - id: ac-23_prm_1
+        class: int
+        label: minimum password generations
+        guidelines:
+        - prose: The minimum number of previous passwords that cannot be reused.
+      props:
+      - name: risk-statement
+        value: Failure to enforce password reuse restrictions increases the risk of account compromise
+          due to repeated use of previously exposed or weak passwords.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: ac-23_smt
+        name: statement
+        prose: 'Prohibit password reuse for a minimum of {{ insert: param, ac-23_prm_1 }} generations.'
+      - id: ac-23_gdn
+        name: guidance
+        prose: 'Configure password policies to enforce a minimum password history of at least three previous
+          passwords.
+
+
+          Prevent users from reusing recent passwords when setting or resetting passwords.
+
+
+          Apply password history settings consistently across all systems and identity providers.
+
+
+          Monitor password policy enforcement to ensure compliance with defined requirements.'
+    - id: ac-24
+      title: Account Lockout on Failed Authentication Attempts
+      params:
+      - id: ac-24_prm_1
+        class: str
+        label: consecutive failed attempts threshold
+        guidelines:
+        - prose: The number of consecutive failed authentication attempts before account lockout.
+      props:
+      - name: risk-statement
+        value: Failure to enforce account lockout controls increases the risk of account compromise due
+          to brute force or repeated unauthorised authentication attempts.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: ac-24_smt
+        name: statement
+        prose: 'Lock the system account upon {{ insert: param, ac-24_prm_1 }} consecutive failed authentication
+          attempts.'
+      - id: ac-24_gdn
+        name: guidance
+        prose: 'Configure account lockout policies to enforce lockout after a defined number of consecutive
+          failed authentication attempts.
+
+
+          Define appropriate lockout duration and reset conditions to balance security and usability.
+
+
+          Apply lockout policies consistently across all systems and identity providers.
+
+
+          Monitor authentication attempts and account lockouts to detect potential brute force or credential
+          stuffing attacks.'
+  - id: as
+    title: Application Security
+    parts:
+    - name: overview
+      prose: Controls to prevent application vulnerabilities caused by insecure coding.
+    controls:
+    - id: as-5
+      title: Password Requirements
+      params:
+      - id: as-5_prm_1
+        class: int
+        label: number of characters
+        guidelines:
+        - prose: The minimum length of a password.
+      - id: as-5_prm_2
+        class: str
+        label: policy
+        guidelines:
+        - prose: The password policy.
+      - id: as-5_prm_3
+        class: str
+        label: type
+        guidelines:
+        - prose: The type of password.
+      props:
+      - name: risk-statement
+        value: Short or commonly used passwords increase the vulnerability to unauthorised access, potentially
+          leading to compromised accounts and unauthorised activities on the system.
+      - name: published
+        value: 2023-08-01T01:03:42+0800
+      - name: last-modified
+        value: 2024-03-01T12:02:40+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 2.4: Password policy'
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 IA-5(1): Password-based Authentication'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S1a'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S2a'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 2.2/S1'
+      parts:
+      - id: as-5_smt
+        name: statement
+        prose: 'Where SSO or passwordless is not supported, verify that {{ insert: param, as-5_prm_3 }}
+          passwords are at least {{ insert: param, as-5_prm_1 }} characters in length and {{ insert: param,
+          as-5_prm_2 }}.'
+      - id: as-5_gdn
+        name: guidance
+        prose: Latest NIST [SP 800-63B (opens in new tab)](#53c502d3-9e1e-561b-a977-e86e85862ef8) guidelines
+          found that password length is a primary factor in determining the strength of a password while
+          composition and complexity rules provide marginal security benefits.
+    - id: as-6
+      title: Password Salting and Hashing
+      props:
+      - name: risk-statement
+        value: Without salting and hashing, in case of a data breach, exposed passwords can be easily
+          extracted, leading to potential compromise of accounts and sensitive information.
+      - name: published
+        value: 2023-08-01T01:03:42+0800
+      - name: last-modified
+        value: 2024-02-09T21:46:03+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 2.4: Password policy'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S3'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 2.2/S3'
+      parts:
+      - id: as-6_smt
+        name: statement
+        prose: 'Store passwords as salted hashes using a password hashing scheme that is resistant to
+          offline attacks such as those described in NIST [SP 800-63b (opens in new tab)](#53c502d3-9e1e-561b-a977-e86e85862ef8).
+          The salt should be:
+
+
+          1. Generated using a cryptographically secure pseudo-random number generator in accordance with
+          industry standards;
+
+
+          1. At least 32 bits long; and
+
+
+          1. Randomly generated for each account.'
+      - id: as-6_gdn
+        name: guidance
+        prose: Refer to NIST [SP 800-90Ar1 (opens in new tab)](#64357b22-9868-4453-9b9e-36c2665d12b3)
+          for suitable pseudo-random number generators. Refer to NIST [SP 800-63b (opens in new tab)](#53c502d3-9e1e-561b-a977-e86e85862ef8)
+          Memorized Secret Verifiers section for suitable hashing schemes, like PBKDF2. For application
+          source code, use a cryptographically secure pseudo-random number generator function instead
+          of an insecure one, such as crypto.randomBytes instead of Math.random in Node.js and [java.security
+          (opens in new tab)](http://java.security).SecureRandom.nextBytes instead of java.util.Random
+          in Java.
+    - id: as-15
+      title: Password Change
+      props:
+      - name: risk-statement
+        value: Failure to enforce password changes upon suspected account compromise increases the risk
+          of prolonged unauthorised access, leading to potential data breaches and exploitation of systems.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: as-15_smt
+        name: statement
+        prose: Enforce password change upon suspected account compromise.
+      - id: as-15_gdn
+        name: guidance
+        prose: Implement mechanisms to detect signs of account compromise, such as unusual login activity
+          or multiple failed login attempts. Notify users promptly to change their passwords and provide
+          guidance on creating strong, unique passwords. Consider integrating multi-factor authentication
+          to enhance security.
+  - id: br
+    title: Backup and Recovery
+    parts:
+    - name: overview
+      prose: Controls to support backup and disaster recovery.
+    controls:
+    - id: br-1
+      title: Backup
+      params:
+      - id: br-1_prm_1
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days for backup.
+      props:
+      - name: risk-statement
+        value: Without regular backups stored in a secure and separate location, there is an increased
+          risk of data loss, system failures, and extended downtime in the event of accidental deletion,
+          hardware failures, or malicious attacks.
+      - name: published
+        value: 2023-08-10T18:00:44+0800
+      - name: last-modified
+        value: 2025-02-06T19:09:04+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 4.4: Backup and Disaster recovery'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.2/S2'
+      - href: '#f3057503-f399-4735-9d7b-ea9830f3b2ac'
+        rel: reference
+        text: 'IM8 On-Premise IS (Non-S): 1.5/S1'
+      parts:
+      - id: br-1_smt
+        name: statement
+        prose: 'Backup all important data and systems at least every {{ insert: param, br-1_prm_1 }} day(s),
+          and store backups in a secure and separate location.'
+      - id: br-1_gdn
+        name: guidance
+        prose: Use default CSP-managed backup services (e.g., AWS Backup, Azure Backup, GCP Backup and
+          DR Service). Consider alternative backup services only when default CSP services cannot be used.
+          Store backups and snapshots separately to primary data storage with data encrypted-at-rest.
+          For SaaS, ensure that SaaS provider is able to restore last backup.
+    - id: br-2
+      title: Recovery Testing
+      params:
+      - id: br-2_prm_1
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days for recovery testing.
+      props:
+      - name: risk-statement
+        value: Failure to regularly test recovery processes may result in ineffective response during
+          actual incidents, increasing the risk of prolonged downtime, data loss, and compromised business
+          continuity in the event of a disaster or system failure.
+      - name: published
+        value: 2023-08-10T18:00:44+0800
+      - name: last-modified
+        value: 2025-02-06T17:40:29+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 4.4: Backup and Disaster recovery'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.2/S1d'
+      - href: '#f3057503-f399-4735-9d7b-ea9830f3b2ac'
+        rel: reference
+        text: 'IM8 On-Premise IS (Non-S): 1.5/S1d'
+      parts:
+      - id: br-2_smt
+        name: statement
+        prose: 'Conduct testing of recovery processes at least every {{ insert: param, br-2_prm_1 }} day(s)
+          to ensure their effectiveness.'
+      - id: br-2_gdn
+        name: guidance
+        prose: Ensure each test verifies the system's ability to fully restore all data and services.
+  - id: ck
+    title: Cryptography, Encryption and Key Management
+    parts:
+    - name: overview
+      prose: Controls to secure cryptographic protocols.
+    controls:
+    - id: ck-2
+      title: Cryptographic Key Rotation
+      params:
+      - id: ck-2_prm_1
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days of cryptographic key rotation frequency.
+      props:
+      - name: risk-statement
+        value: Failing to rotate cryptographic keys increases the risk of broken encryption.
+      - name: published
+        value: 2024-11-05T16:50:47+0800
+      - name: last-modified
+        value: 2025-02-10T16:38:44+0800
+      links:
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 SC-12: Cryptographic Key Establishment and Management'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S23'
+      parts:
+      - id: ck-2_smt
+        name: statement
+        prose: 'Rotate cryptographic keys every {{ insert: param, ck-2_prm_1 }} days.'
+      - id: ck-2_gdn
+        name: guidance
+        prose: Cloud services such as AWS Key Management Service and Azure Key Vault enable automatic
+          rotation of cryptographic keys.
+    - id: ck-3
+      title: Cryptographic Key Management
+      props:
+      - name: risk-statement
+        value: Inadequate key management increase the risk of unauthorised access, data breaches, and
+          compromised cryptographic operations due to poorly managed or safeguarded cryptographic keys.
+      - name: published
+        value: 2024-11-05T16:50:47+0800
+      - name: last-modified
+        value: 2025-05-13T10:00:00+0800
+      links:
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 SC-12: Cryptographic Key Establishment and Management'
+      - href: '#935b00a7-1605-40ca-a37d-f31151c237c9'
+        rel: reference
+        text: 'NIST SP 800-57: Recommendation for Key Management'
+      parts:
+      - id: ck-3_smt
+        name: statement
+        prose: Implement cryptographic key management processes to ensure cryptographic keys are well-managed
+          and safeguarded throughout their lifecycle.
+      - id: ck-3_gdn
+        name: guidance
+        prose: Follow key management practices such as those described in NIST SP 800-57 or ISO/IEC 27017
+          to cover aspects including generation, registration, storage, distribution, installation, use,
+          rotation, backup, recovery, revocation, suspension, and destruction of keys.
+  - id: dp
+    title: Data Protection
+    parts:
+    - name: overview
+      prose: Controls to protect the data of a system.
+    controls:
+    - id: dp-2
+      title: Data at Rest Encryption
+      props:
+      - name: risk-statement
+        value: Without encrypting data at rest, there's an increased risk of unauthorised access and data
+          exposure in the event of physical theft, unauthorised access to storage media, or compromised
+          security controls, compromising the confidentiality of stored information.
+      - name: published
+        value: 2023-08-10T23:29:40+0800
+      - name: last-modified
+        value: 2025-02-06T19:05:36+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 2.8: Encryption'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.3/S2a'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 1.1/S1h'
+      - href: '#b1162f04-b565-419d-87f0-d3bb3cb905bf'
+        rel: reference
+        text: NIST FIPS 140-3
+      parts:
+      - id: dp-2_smt
+        name: statement
+        prose: Encrypt data at rest.
+      - id: dp-2_gdn
+        name: guidance
+        prose: Many CSP services encrypt data at rest by default but this should be confirmed and validated
+          depending on service usage.
+    - id: dp-3
+      title: Data in Transit Encryption
+      props:
+      - name: risk-statement
+        value: Failure to encrypt data in transit increases the risk of unauthorised interception and
+          eavesdropping, potentially leading to data breaches, unauthorised access, and compromise of
+          sensitive information during transmission.
+      - name: published
+        value: 2023-08-10T23:29:40+0800
+      - name: last-modified
+        value: 2025-02-06T19:05:36+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 2.8: Encryption'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.3/S2b'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 3.1/S3'
+      - href: '#b1162f04-b565-419d-87f0-d3bb3cb905bf'
+        rel: reference
+        text: NIST FIPS 140-3
+      parts:
+      - id: dp-3_smt
+        name: statement
+        prose: Encrypt data in transit.
+      - id: dp-3_gdn
+        name: guidance
+        prose: While some CSP services transparently encrypt data in transit at the network layer, data
+          at the application layer should be encrypted using protocols such as Transport Layer Security
+          (TLS) 1.2 and above
+    - id: dp-8
+      title: Data Classification Disclosure
+      props:
+      - name: risk-statement
+        value: Users who are not informed of the maximum allowed data classification may submit sensitive
+          information the system is not permitted to process, risking data breaches, legal violations,
+          and reputational harm.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: dp-8_smt
+        name: statement
+        prose: For internal applications serving public officers, specify the highest permitted security
+          and sensitivity classification for input data, such as text, audio, or multimedia/file uploads,
+          in the system's user interface and guides.
+      - id: dp-8_gdn
+        name: guidance
+        prose: Indicate with a clear message, either at or near the input field, the relevant data classification
+          that may be used with the system. For GenAI systems, note that any proposed deviations to this
+          control must be submitted to and approved by NAIG.
+    - id: dp-10
+      title: Secure Data Wipe and Verification
+      props:
+      - name: risk-statement
+        value: Ensuring resources destroy or securely wipe government information reduces the risk of
+          unauthorised access, data leakage, and ensures compliance with data protection and residency
+          requirement.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: dp-10_smt
+        name: statement
+        prose: Ensure that all government information in resources assigned to Third party are destroyed
+          or securely wiped.
+      - id: dp-10_gdn
+        name: guidance
+        prose: Use secure data wiping tools meeting international standards (NIST SP 800-88 or ISO/IEC
+          27040) for complete data destruction. Obtain documented evidence confirming secure destruction
+          of government information and conduct periodic compliance audit
+  - id: lm
+    title: Logging and Monitoring
+    parts:
+    - name: overview
+      prose: Controls to support detection and response to security and operations incidents.
+    controls:
+    - id: lm-2
+      title: Tamper-Resistant Log Storage
+      props:
+      - name: risk-statement
+        value: Without protection measures, logs are susceptible to unauthorised access, modification,
+          or deletion, leading to the risk of tampering, loss of crucial audit information, and compromised
+          forensic analysis capabilities during security incidents.
+      - name: published
+        value: 2023-08-16T12:41:27+0800
+      - name: last-modified
+        value: 2024-02-06T01:24:43+0800
+      links:
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S4'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S5'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S9d'
+      - href: '#f3057503-f399-4735-9d7b-ea9830f3b2ac'
+        rel: reference
+        text: 'IM8 On-Premise IS (Non-S): 7.1/S2'
+      parts:
+      - id: lm-2_smt
+        name: statement
+        prose: Protect logs from unauthorised access, modification, and deletion.
+      - id: lm-2_gdn
+        name: guidance
+        prose: Apply access control policies to logs based on the principle of least privilege. As far
+          as possible, only read access should be granted and tamper-resistant.
+    - id: lm-4
+      title: Audit Logging
+      props:
+      - name: risk-statement
+        value: Failure to log account activities may hinder the detection of unauthorised access attempts
+          or successful breaches, and impede effective incident investigation and response.
+      - name: published
+        value: 2023-08-16T12:41:27+0800
+      - name: last-modified
+        value: 2024-11-05T16:56:47+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 2.7: Logging'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S7'
+      - href: '#09ba067b-8923-4f22-bb31-b8619edcaa07'
+        rel: reference
+        text: 'CIS Critical Security Controls v8 8.2: Collect Audit Logs'
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 AU-2: Event Logging'
+      parts:
+      - id: lm-4_smt
+        name: statement
+        prose: Log user account activities and system audit events to detect anomalous or unauthorised
+          actions.
+      - id: lm-4_gdn
+        name: guidance
+        prose: For cloud, configure CloudTrail for AWS or its equivalents to log management and audit
+          events such as changes to accounts, access, IAM policies and resources. For SaaS and COTS applications,
+          enable audit logging to track account-related activities. Logs should capture activities like
+          authentication events (logins, MFA), access changes (role/permission modifications), and administrative
+          actions (user management tasks). Each log entry should include essential details such as user
+          identity, timestamp, source (IP/device), and the specific activity performed, to support effective
+          monitoring, investigation, and compliance audits. In addition, for SaaS onboarded to WOG Entra
+          or other identity providers, login attempts should be captured at the identity provider level.
+    - id: lm-9
+      title: Security Monitoring and Alerting
+      props:
+      - name: risk-statement
+        value: Without configuring security monitoring to identify potential security violations or breaches
+          and send automated alerts, there’s an increased risk of delayed or unnoticed security incidents,
+          hindering timely response and mitigation efforts to protect the system from further compromise.
+      - name: published
+        value: 2023-08-16T12:41:27+0800
+      - name: last-modified
+        value: 2025-02-06T17:38:56+0800
+      links:
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S3'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S7'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S10'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S11'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S13'
+      - href: '#f3057503-f399-4735-9d7b-ea9830f3b2ac'
+        rel: reference
+        text: 'IM8 On-Premise IS (Non-S): 7.2/S10'
+      parts:
+      - id: lm-9_smt
+        name: statement
+        prose: Configure security monitoring to identify potential security violations or breaches and
+          send automated alerts, and respond to them accordingly.
+      - id: lm-9_gdn
+        name: guidance
+        prose: 'For IaaS/PaaS, enable Amazon GuardDuty, Microsoft Azure Security Center, or their equivalents.
+          For SaaS, implement monitoring and detection capabilities to identify anomalous or unauthorised
+          activities, such as: a) Unauthorised privilege escalation or role changes b) Dormant or inactive
+          accounts becoming active c) Administrative actions performed outside approved change windows.
+          Where supported, integrate SaaS audit logs with centralised logging or monitoring platforms
+          (e.g., SIEM) to enable continuous monitoring and alerting. Where native logging is limited,
+          work with the SaaS provider to obtain visibility into security-relevant events.'
+    - id: lm-12
+      title: Central Security Log Management and Monitoring
+      params:
+      - id: lm-12_prm_1
+        class: str
+        label: service
+        guidelines:
+        - prose: The central security log management and monitoring service.
+      props:
+      - name: risk-statement
+        value: Lack of central security log management and monitoring increases the risk of delayed or
+          unnoticed security incidents, hindering effective response, and compromising the overall cybersecurity
+          posture.
+      - name: published
+        value: 2023-10-10T18:06:24+0800
+      - name: last-modified
+        value: 2024-05-29T21:33:13+0800
+      links:
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.9/S3'
+      - href: '#f3057503-f399-4735-9d7b-ea9830f3b2ac'
+        rel: reference
+        text: 'IM8 On-Premise IS (Non-S): 7.1/S3'
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 AU-6(4): Central Review and Analysis'
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 PL-9: Central Management'
+      parts:
+      - id: lm-12_smt
+        name: statement
+        prose: 'Centralise security log management and monitoring with {{ insert: param, lm-12_prm_1 }}.'
+      - id: lm-12_gdn
+        name: guidance
+        prose: Tenants on Government Commercial Cloud (GCC) already have Cloud Service Provider (CSP)
+          tenant security logs stored centrally and available for forwarding to Government Cyber Security
+          Operations Centre (GCSOC). Contact GCSOC for subscription and additional services.
+    - id: lm-19
+      title: Log Sanitisation
+      props:
+      - name: risk-statement
+        value: Failing to sanitise logs increases the risk of unauthorised exposure or misuse of sensitive
+          information and other confidential data. This exposure could lead to privacy breaches, financial
+          losses, compliance violations and damage to national reputation.
+      - name: published
+        value: 2024-10-16T12:30:00+0800
+      - name: last-modified
+        value: 2024-11-28T21:49:47+0800
+      parts:
+      - id: lm-19_smt
+        name: statement
+        prose: Sanitise logs to protect classified and sensitive data before it is recorded in any logging
+          system or shared to any third party.
+      - id: lm-19_gdn
+        name: guidance
+        prose: When logging classified and sensitive data, use sanitisation techniques like masking or
+          tokenisation to prevent information from stored in plaintext during log collection and before
+          logs are shared with any third party. This include information such as hostnames, IP addresses,
+          Personal Identifiable Information (PII), credentials, API keys, and payment details.
+  - id: sa
+    title: SaaS Security
+    parts:
+    - name: overview
+      prose: Controls for SaaS Security.
+    controls:
+    - id: sa-1
+      title: Supplier Assessments and Reviews
+      params:
+      - id: sa-1_prm_1
+        class: str
+        label: Assessing party
+        guidelines:
+        - prose: The party conducting the assessment.
+      props:
+      - name: risk-statement
+        value: Failure to assess suppliers may introduce supply chain risks associated with data residency
+          and jurisdiction.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: sa-1_smt
+        name: statement
+        prose: 'Seek an assessment by {{ insert: param, sa-1_prm_1 }} on the risks associated with suppliers
+          or contractors before using or subscribing to the service.'
+      - id: sa-1_gdn
+        name: guidance
+        prose: Submit SaaS usage via the Request for SaaS FormSG and the data residency assessment outcome
+          will be provided within 3 working days.
+    - id: sa-2
+      title: SaaS Account Management Tool Validation Testing
+      props:
+      - name: risk-statement
+        value: Failure to conduct validation testing of account management integrations with SaaS may
+          result in unauthorised account provisioning, delayed deactivation, and improper access rights,
+          increasing the likelihood of security breaches and unauthorised data access.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: sa-2_smt
+        name: statement
+        prose: Conduct validation tests on systems managed through the account management tool.
+      - id: sa-2_gdn
+        name: guidance
+        prose: Validation tests should minimally verify that account provisioning can only be performed
+          through the account management tool and not directly on the SaaS platform; accounts on the account
+          management tool are disabled on their last day of authorised use; access to a SaaS is granted
+          only after the account management tool validates that the user is an authorised user; and access
+          rights granted to an account cannot be mapped to another account. Validation tests have to be
+          conducted whenever there are changes that impact the management of accounts on SaaS.
+    - id: sa-3
+      title: SaaS WOG Credential Storage Restriction
+      props:
+      - name: risk-statement
+        value: Storing WOG credentials in third-party SaaS platforms may result in credentials being exposed
+          or compromised, increasing the risk of unauthorised access, data breaches, and misuse of critical
+          security information.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: sa-3_smt
+        name: statement
+        prose: Do not store Agency WOG credentials, such as passwords and private keys, in the SaaS, except
+          for WOG-managed identity management services.
+      - id: sa-3_gdn
+        name: guidance
+        prose: Implement secure credential management practices. Use approved identity federation.
+    - id: sa-4
+      title: SaaS Provider Encryption or Bring Your Own Key (BYOK)
+      props:
+      - name: risk-statement
+        value: Failure to implement proper encryption or manage keys securely may result in unauthorised
+          access to sensitive data, increasing the risk of exposure and breach, particularly if encryption
+          keys are compromised or mismanaged.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: sa-4_smt
+        name: statement
+        prose: Use strong cryptographic algorithms that are industry-recognised.
+      - id: sa-4_gdn
+        name: guidance
+        prose: Establish cryptographic key management procedures aligned with NIST SP 800-57. Regularly
+          review and update cryptographic implementations based on NIST recommendations and emerging threats.
+    - id: sa-5
+      title: Attestation Report Review
+      params:
+      - id: sa-5_prm_1
+        class: str
+        label: attestation report type
+        guidelines:
+        - prose: The type of attestation report.
+      - id: sa-5_prm_2
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days for report review.
+      props:
+      - name: risk-statement
+        value: Without reviewing the audit report by an independent third party may pose security and
+          compliance risks as there is no independent verification that the system meets industry standards
+          relating to data management and security controls, which potentially lead to data breaches and
+          reputational damage.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: sa-5_smt
+        name: statement
+        prose: 'Review the {{ insert: param, sa-5_prm_1 }} report every {{ insert: param, sa-5_prm_2 }}
+          day(s) and ensure that outstanding exceptions or findings are remediated.'
+      - id: sa-5_gdn
+        name: guidance
+        prose: The scope of the attestation report should minimally cover the risk assessment, risk mitigation,
+          logical and physical access controls, system operations and change management and should be
+          perfomed by an independent third party.
+  - id: pm
+    title: Security Programme Management
+    parts:
+    - name: overview
+      prose: Controls to implement cybersecurity governance, risk, and compliance processes and policies.
+    controls:
+    - id: pm-2
+      title: Risk Assessment
+      params:
+      - id: pm-2_prm_1
+        class: str
+        label: system owner
+        guidelines:
+        - prose: The owner of the system.
+      - id: pm-2_prm_2
+        class: str
+        label: risk assessment approver
+        guidelines:
+        - prose: The approver of the risk assessment.
+      - id: pm-2_prm_3
+        class: str
+        label: risk assessment use case
+        guidelines:
+        - prose: The use case of the risk assessment.
+        select:
+          how-many: one
+          choice:
+          - SaaS subscription
+          - initial full release
+      - id: pm-2_prm_4
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days for risk assessment.
+      props:
+      - name: risk-statement
+        value: Without developing and documenting risk assessment before the initial full release, there's
+          an increased risk of overlooking potential security threats, vulnerabilities, and regulatory
+          compliance issues, compromising the overall security posture of the system.
+      - name: published
+        value: 2023-08-18T12:51:56+0800
+      - name: last-modified
+        value: 2025-01-08T10:42:57+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 1.3: Self-assessment'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.1/S1'
+      - href: '#48ad54be-73c0-4e84-9da0-c63adb9a5af2'
+        rel: reference
+        text: 'IM8 Risk Management: 1.1/S1'
+      parts:
+      - id: pm-2_smt
+        name: statement
+        prose: 'Develop and document a risk assessment by {{ insert: param, pm-2_prm_1 }} and get it approved
+          by {{ insert: param, pm-2_prm_2 }} prior to {{ insert: param, pm-2_prm_3 }} and conduct a review
+          every {{ insert: param, pm-2_prm_4 }} day(s).'
+      - id: pm-2_gdn
+        name: guidance
+        prose: The Risk Assessment should cover Cyber Risk, Data Risk, Resiliency Risk, Business Risk,
+          Project Risk, Offshore Risk and other types of risk.
+    - id: pm-3
+      title: System Security Plan (SSP) Development
+      props:
+      - name: risk-statement
+        value: Failure to develop a comprehensive SSP at early stage can result in inadequate documentation
+          and security controls, leading to increased vulnerability to cyber threats and non-compliance
+          with regulatory requirements.
+      - name: published
+        value: 2023-10-05T09:00:00+0800
+      - name: last-modified
+        value: 2024-11-14T15:37:13+0800
+      links:
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'Data Protection (Data Security): 1.1'
+      parts:
+      - id: pm-3_smt
+        name: statement
+        prose: Develop and maintain a comprehensive System Security Plan (SSP) that accurately reflects
+          the system characteristics and security controls in place for the organisation's systems and
+          environments.
+      - id: pm-3_gdn
+        name: guidance
+        prose: Agencies should develop System Security Plan (SSP) as early as possible to identify risks
+          at early stage and ensure necessary controls are in place to reduce them, prior to system or
+          product go-live. The SSP should be detailed, covering all aspects of security controls, roles,
+          responsibilities, and operational processes. Regular updates are necessary to reflect changes
+          in the security landscape and system evolution.
+    - id: pm-4
+      title: Approval of Residual Risks
+      params:
+      - id: pm-4_prm_1
+        class: str
+        label: approving authority
+        guidelines:
+        - prose: The authority for approval of residual risks.
+      - id: pm-4_prm_2
+        class: int
+        label: review frequency
+        guidelines:
+        - prose: The frequency of risk review requirement.
+      props:
+      - name: risk-statement
+        value: Failure to seek the right level of authority to accept and approve the residual risks regularly
+          can lead to misalignment of the business implications and trade-offs from the controls set in
+          the SSP with the Agency IDSC direction.
+      - name: published
+        value: 2023-10-12T11:45:00+0800
+      - name: last-modified
+        value: 2024-11-01T10:26:13+0800
+      parts:
+      - id: pm-4_smt
+        name: statement
+        prose: 'Get acceptance and approval of the residual risks from agency''s {{ insert: param, pm-4_prm_1
+          }}, and review and seek approval every {{ insert: param, pm-4_prm_2 }} days.'
+      - id: pm-4_gdn
+        name: guidance
+        prose: 'Agencies should seek acceptance and approval from their {{ insert: param, pm-4_prm_1 }}
+          on the residual risks based on the SSP and inform GovTech of the approval.'
+    - id: pm-5
+      title: Central Submission of Approved System Security Plan (SSP)
+      props:
+      - name: risk-statement
+        value: Inconsistent or decentralised submission of the SSP can lead to decreased visibility of
+          security and compliance adoption across Government.
+      - name: published
+        value: 2023-10-20T08:30:00+0800
+      - name: last-modified
+        value: 2024-12-18T20:50:25+0800
+      parts:
+      - id: pm-5_smt
+        name: statement
+        prose: Submit approved SSPs centrally to maintain a unified and up-to-date repository of security
+          plans and practices.
+      - id: pm-5_gdn
+        name: guidance
+        prose: Use a central submission channel for SSPs.
+    - id: pm-7
+      title: Certification
+      params:
+      - id: pm-7_prm_1
+        class: str
+        label: certifications
+        guidelines:
+        - prose: The required certifications.
+      props:
+      - name: risk-statement
+        value: Third-party certification provides assurance that security controls have been properly
+          implemented in the Software as a Service (SaaS) provider.
+      - name: published
+        value: 2024-01-14T01:35:16+0800
+      - name: last-modified
+        value: 2024-03-01T12:02:40+0800
+      parts:
+      - id: pm-7_smt
+        name: statement
+        prose: 'Ensure that the Software as a Service (SaaS) provider is certified with {{ insert: param,
+          pm-7_prm_1 }}.'
+      - id: pm-7_gdn
+        name: guidance
+        prose: Ensure that the certification is up-to-date. Avoid certifications that are only attestations
+          without a pass/fail element.
+    - id: pm-8
+      title: SaaS Whitelisting
+      params:
+      - id: pm-8_prm_1
+        class: str
+        label: whitelisting authority
+        guidelines:
+        - prose: The whitelisting authority.
+      props:
+      - name: risk-statement
+        value: Failing to whitelist the SaaS may potentially expose sensitive data (e.g., Confidential
+          (Cloud-Eligible) or SENSITIVE-HIGH data) to the risk of data breaches.
+      - name: published
+        value: 2024-11-12T10:10:10+0800
+      - name: last-modified
+        value: 2025-01-27T17:16:45+0800
+      links:
+      - href: '#e53f998a-09d0-4fc5-be2c-9d891c8cded3'
+        rel: reference
+        text: 'IM8 SaaS Cloud Security: 7.1/S3'
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 CM-7(5): Authorized Software'
+      parts:
+      - id: pm-8_smt
+        name: statement
+        prose: 'Seek whitelisting assessment by {{ insert: param, pm-8_prm_1 }} before using or subscribing
+          to the service.'
+      - id: pm-8_gdn
+        name: guidance
+        prose: 'Refer to a centrally-maintained whitelist or {{ insert: param, pm-8_prm_1 }} for authorised
+          SaaS.'
+  - id: st
+    title: Security Testing
+    parts:
+    - name: overview
+      prose: Controls to validate the security of a system via internal and external testing.
+    controls:
+    - id: st-1
+      title: Vulnerability Assessment
+      params:
+      - id: st-1_prm_1
+        class: str
+        label: type
+        guidelines:
+        - prose: The type of vulnerability assessment scanning.
+      - id: st-1_prm_2
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days for vulnerability assessment scans.
+      props:
+      - name: risk-statement
+        value: Without regular vulnerability assessment scans, hosts remain exposed to undetected security
+          vulnerabilities or misconfigurations, increasing the risk of exploitation and unauthorised access
+          to critical systems.
+      - name: published
+        value: 2023-08-02T10:22:32+0800
+      - name: last-modified
+        value: 2025-02-10T09:23:02+0800
+      links:
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.8/S1'
+      parts:
+      - id: st-1_smt
+        name: statement
+        prose: 'Run regular {{ insert: param, st-1_prm_1 }} vulnerability assessment scans for eligible
+          hosts at least every {{ insert: param, st-1_prm_2 }} day(s).'
+      - id: st-1_gdn
+        name: guidance
+        prose: Select agent-based or network-based scans as necessary. Implement authenticated scans where
+          possible for greater coverage. For cloud systems, use scanners such as Amazon Inspector or Microsoft
+          Defender for Cloud for continuous scanning of cloud systems. For on-premises systems, subscribe
+          to Vulnerability Management System (VMS). For SaaS, refer to recent vulnerability scanning reports
+          done by the SaaS provider.
+    - id: st-4
+      title: Security Testing Programme
+      params:
+      - id: st-4_prm_1
+        class: str
+        label: type
+        guidelines:
+        - prose: The type of security testing programme.
+      - id: st-4_prm_2
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days of penetration testing frequency.
+      props:
+      - name: risk-statement
+        value: Without undergoing security testing, there’s an increased risk of undetected security weaknesses,
+          leaving the application susceptible to exploitation, data breaches, and unauthorised access.
+      - name: published
+        value: 2023-08-02T10:22:32+0800
+      - name: last-modified
+        value: 2025-05-13T10:00:00+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 1.4: External testing'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.8/S1'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 4.1/S1'
+      - href: '#228ba95a-4976-405e-8ae8-15aced79b89f'
+        rel: reference
+        text: WOG Security Testing Guidelines
+      parts:
+      - id: st-4_smt
+        name: statement
+        prose: 'Conduct and document a {{ insert: param, st-4_prm_1 }} by internal teams or independent
+          external parties every {{ insert: param, st-4_prm_2 }} day(s).'
+      - id: st-4_gdn
+        name: guidance
+        prose: 'Refer to the WOG Security Testing Guidelines for recommendations on the conduct of security
+          testing engagements. For systems that are permitted to use Government Bug Bounty Programme as
+          an alternative, obtain a passing rating based on the Agency Readiness Scorecard. For SaaS, refer
+          to recent penetration testing reports done by the SaaS provider.
+
+
+          For Low-Risk cloud systems, agencies should consider using GovTech’s AI-assisted penetration
+          testing tool - MAIA, to improve testing efficiency and coverage. Submit a MAIA engagement request
+          via this [link (opens in new tab)](https://go.gov.sg/maia-aipt-pt-requests). Regardless of the
+          approach taken, agencies remain responsible for ensuring test results are comprehensive, validating
+          significant findings, and remediating identified vulnerabilities.'
+  - id: ga
+    title: GA
+    controls:
+    - id: ga-10
+      title: External AI SaaS - Data classification
+      props:
+      - name: risk-statement
+        value: Government data processed by external SaaS may be exposed to unauthorised access, disclosure,
+          misuse, or retention, particularly where the service is hosted overseas, or the provider is
+          not legally bound to limit data retention and use.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-10_smt
+        name: statement
+        prose: 'If using an external AI Software-as-a-Service (SaaS), apply the following requirements
+          based on the security and sensitivity classification of the data being processed by the service.
+
+
+          CONFIDENTIAL (CLOUD-ELIGIBLE) or SENSITIVE-HIGH data: Use only services hosted in Singapore,
+          or services whitelisted by GovTech. Obtain a legally binding Zero Data Retention (ZDR) commitment
+          from the SaaS provider for data processed by AI models and related services before, during or
+          after model inference (e.g. embedding, reranking, web search, guardrail and post-processing
+          services).
+
+
+          RESTRICTED or SENSITIVE-NORMAL data: Obtain a legally binding ZDR commitment from the SaaS provider
+          for data processed by AI models and related services before, during or after model inference
+          (e.g. embedding, reranking, web search, guardrail and post-processing services).
+
+
+          ZDR commitments by SaaS providers must be set out in the relevant agreement(s) governing the
+          use of the service. The agreement(s) must require that input and output data processed by the
+          AI models and related services supporting the SaaS application’s generative AI functions are
+          not logged, stored, or retained for more than 24 hours for any purpose, nor used for model training
+          or improvement.'
+      - id: ga-10_gdn
+        name: guidance
+        prose: 'Use services hosted in Singapore where possible.
+
+
+          Verify data security and sensitivity classification with data owner before using data with external
+          SaaS.
+
+
+          Verify where AI models and related services are hosted with SaaS providers before using their
+          services.
+
+
+          Refer to the Annex below for further guidance on obtaining a legally binding ZDR commitment,
+          configurations that may be required for ZDR terms to take effect, definitions, and exceptions.'
+    - id: ga-14
+      title: Application safeguards - File uploads
+      props:
+      - name: risk-statement
+        value: File uploads increase the risk of the generative AI application processing data above its
+          permitted classification, for example where a higher-classified file is uploaded inadvertently,
+          or multiple files are uploaded without considering their collective classification.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-14_smt
+        name: statement
+        prose: If file uploads are enabled, implement safeguards to prevent users from uploading files
+          that, individually or collectively, exceed the data classification permitted for the generative
+          AI application.
+      - id: ga-14_gdn
+        name: guidance
+        prose: 'Implement safeguards best suited to your use case, e.g.:
+
+
+          (1) Data Loss Protection (“DLP”) tools to monitor file uploads;
+
+
+          (2) Restricting bulk or batch file uploads, or requiring users to confirm the security and sensitivity
+          classification of individual files before uploading them;
+
+
+          (3) Prompting users who upload large files to review their contents and the collective security
+          and sensitivity classification.
+
+
+          Any proposed deviations to L1 controls must be submitted to the AI Development Group (AIDG).'
+    - id: ga-15
+      title: Application safeguards - Consequential actions
+      props:
+      - name: risk-statement
+        value: Without appropriate safeguards, erroneous or unintended AI actions may have wide-ranging
+          or serious consequences, or result in effects that are difficult to reverse or recover from.
+          This may cause operational, security, financial, legal, regulatory, service delivery or reputational
+          harm.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-15_smt
+        name: statement
+        prose: 'For generative AI applications capable of executing consequential actions, implement appropriate
+          safeguards that prevent or limit the potential consequences of errors, and enable their timely
+          detection and recovery.
+
+
+          An action is consequential where, if executed incorrectly, it could have wide-reaching effects,
+          result in serious harm or adverse effects, or be difficult to reverse or recover from.'
+      - id: ga-15_gdn
+        name: guidance
+        prose: 'Assess the reach, impact and reversibility of actions that the generative AI application
+          can execute.
+
+
+          (1) Reach: the extent to which the effects of an action can extend beyond the immediate task
+          or use
+
+
+          (2) Impact: the severity of harm or adverse effects that could result from incorrect execution
+
+
+          (3) Reversibility: the extent to which the effects of an action can be readily reversed or recovered
+          from.
+
+
+          Implement appropriate safeguards based on the assessed risks. e.g.:
+
+
+          (1) Restricting the scope, permissions, frequency or scale of actions
+
+
+          (2) Providing action previews
+
+
+          (3) Maintaining appropriate logging and monitoring
+
+
+          (4) Implementing pause, rollback or other recovery mechanisms
+
+
+          (5) Requiring user confirmation or approval before execution where appropriate. Where this is
+          not appropriate or feasible, implement other safeguards to restrict the scope and impact of
+          the action and enable timely detection and recovery from errors.
+
+
+          Any proposed deviations to L1 controls must be submitted to the AI Development Group (AIDG).'
+    - id: ga-16
+      title: Application safeguards - Handling of web content
+      props:
+      - name: risk-statement
+        value: Content retrieved from the live web may contain malicious or hidden instructions, including
+          indirect prompt injections. If interpreted as instructions by the generative AI application,
+          such content may manipulate application behaviour, override intended instructions or safeguards,
+          trigger unauthorised actions, or result in unsafe or unauthorised output.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-16_smt
+        name: statement
+        prose: Implement safeguards that ensure that any content retrieved from the live web is treated
+          as untrusted reference data, cannot be interpreted or executed as instructions, and does not
+          override or alter the generative AI application’s intended behaviour.
+      - id: ga-16_gdn
+        name: guidance
+        prose: 'Process externally retrieved content from the web through sanitisation, filtering, or
+          guardrail checks before it is passed to the AI system. Remove or neutralise hidden prompts,
+          prompt injections, embedded instructions, or other malicious content in retrieved data. Wrap
+          retrieved content in explicit data boundaries and instruct the AI system to use it only as reference
+          material.
+
+
+          Any proposed deviations to L1 controls must be submitted to the AI Development Group (AIDG).'
+    - id: ga-17
+      title: Application safeguards - Provenance of web content
+      props:
+      - name: risk-statement
+        value: Without provenance tracking, product teams may be unable to reconstruct AI system activity,
+          verify the origin of outputs, investigate incidents, detect misuse, or demonstrate compliance
+          with governance, security, and audit requirements.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-17_smt
+        name: statement
+        prose: Record the provenance of any web content retrieved by the generative AI application, such
+          that its sources and use can be traced and reconstructed for auditability, investigation, and
+          accountability.
+      - id: ga-17_gdn
+        name: guidance
+        prose: 'Configure the application to capture structured event logs covering key user interactions,
+          model or agent tool calls, classification of files uploaded, and all other actions relevant
+          to the specific system or use case. Record web sources accessed by the AI system and sources
+          shared with users. Ensure logs are tamper-resistant, access-controlled, retained according to
+          organisational policy, and available for independent audit or incident investigation.
+
+
+          Any proposed deviations to L1 controls must be submitted to the AI Development Group (AIDG).'
+    - id: ga-18
+      title: Application safeguards - Accuracy of output and actions
+      props:
+      - name: risk-statement
+        value: Generative AI models have the potential to ‘hallucinate’, i.e. present false, misleading,
+          or out-of-date information as factually correct. This could cause misunderstandings, affect
+          the delivery of Government policies, functions, or services, or have other negative implications
+          where the information is relied on.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-18_smt
+        name: statement
+        prose: Define appropriate accuracy targets for the application based on its specific use case
+          and risks. Test the application’s output and actions against these standards. Implement measures
+          or guardrails to ensure application meets these accuracy standards.
+      - id: ga-18_gdn
+        name: guidance
+        prose: 'Define what constitutes accurate performance for the use case.
+
+
+          Determine appropriate accuracy standards for generated output and (if applicable) actions taken.
+
+
+          Test and measure accuracy using clearly defined metrics, test scenarios, and acceptance criteria.
+
+
+          Implement measures or guardrails to reduce inaccuracy and/or the impact of inaccurate content.
+
+
+          Repeat testing and monitor accuracy following any updates to models, system prompts, connected
+          tools, or other dependencies.
+
+
+          Refer to the Annex below for further guidance on accuracy testing methods and suitable measures.
+
+
+          Any proposed deviations to L1 controls must be submitted to the AI Development Group (AIDG).'
+    - id: ga-19
+      title: Application safeguards - Safety of output and actions
+      props:
+      - name: risk-statement
+        value: Generative AI applications may produce harmful, toxic, discriminatory, or otherwise inappropriate
+          output, or execute unsafe or unauthorised actions. This may result from the behaviour of the
+          underlying models or from malicious inputs, such as prompt injection, that manipulate the application
+          into disregarding intended instructions or safeguards. This may cause harm to persons, result
+          in unauthorised access to, disclosure, modification, or misuse of data, or adversely affect
+          systems, services or operations.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-19_smt
+        name: statement
+        prose: Identify safety risks relevant to the application based on its specific use case and risks.
+          This may include malicious input that manipulate the application’s behaviour; harmful, toxic,
+          discriminatory, illegal or otherwise inappropriate output; and unsafe or unauthorised actions.
+          Define appropriate safety standards for the application based on the potential impact of these
+          risks, test the application‘s output and actions against these standards, and implement measures
+          or guardrails to meet them.
+      - id: ga-19_gdn
+        name: guidance
+        prose: 'Assess the nature and potential impact of each identified safety risk, including potential
+          harm to persons, data, or systems.
+
+
+          Determine appropriate safety standards for generated output and (if applicable) actions taken.
+
+
+          Test and measure safety using clearly defined metrics, test scenarios or relevant adversarial
+          or malicious input, and acceptance criteria.
+
+
+          Implement measures or guardrails to meet the defined safety standards, including to inspect
+          and block prompt injections in user prompts and external content before use by the AI system.
+          Use the AI system’s native prompt injection detection capabilities where available, such as
+          Microsoft Defender Prompt Shield for Copilot. Where native capabilities are unavailable or insufficient,
+          implement additional AI guardrail tools such as AWS Bedrock Guardrails, Azure Prompt Shield,
+          or guardrails provided by GovTech.
+
+
+          Repeat testing and monitor safety following any updates to models, system prompts, connected
+          tools, or other dependencies.
+
+
+          Refer to the Annex below for further guidance on safety testing methods and suitable measures.
+
+
+          Any proposed deviations to L1 controls must be submitted to the AI Development Group (AIDG).'
+    - id: ga-20
+      title: Application safeguards - Quality of output and actions
+      props:
+      - name: risk-statement
+        value: Generative AI models may produce poor quality output that is irrelevant, incoherent, unclear,
+          or inappropriately presented, or execute actions that are misaligned with the user’s intent.
+          This may reduce the usefulness and effectiveness of the application, and/or prevent it from
+          performing its intended function.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-20_smt
+        name: statement
+        prose: Define what constitutes quality output for the generative AI application, such as relevance,
+          coherence, clarity, appropriate tone and format, alignment with user intent, or successful completion
+          of the intended task. Define appropriate output quality standards for the application based
+          on the application’s use case, test the application‘s output and actions against these standards,
+          and implement measures or guardrails to meet them.
+      - id: ga-20_gdn
+        name: guidance
+        prose: 'Identify the types of poor-quality performance that may arise based on the application’s
+          core function and establish clear standards and acceptance criteria to ensure the application
+          remains fit for purpose and users’ needs.
+
+
+          Test output and action quality using clearly defined metrics, test scenarios and acceptance
+          criteria. The complexity and structure of testing should be tailored to the application’s risk
+          profile.
+
+
+          Implement measures or guardrails to improve quality and reduce the impact of poor-quality outputs
+          or actions.
+
+
+          Document the standards, testing approach, measures or guardrails implemented, and results. Measure
+          and monitor quality and repeat testing after relevant model, prompt, tool, data source or other
+          dependency updates.
+
+
+          Refer to the Annex below for further guidance on output quality testing methods and suitable
+          measures.
+
+
+          Any proposed deviations to L1 controls must be submitted to the AI Development Group (AIDG).'
+    - id: ga-21
+      title: Deployment and use - Disclaimers on beta status
+      props:
+      - name: risk-statement
+        value: Users may over-rely on an application that is still undergoing testing if they are not
+          informed that it may contain errors or vulnerabilities, increasing the risk of harm or reputational
+          impact if the application does not perform as intended.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-21_smt
+        name: statement
+        prose: When a generative AI application is made available to users for testing prior to deployment,
+          inform users (1) of the experimental/beta status of the application, (2) that it is still undergoing
+          testing and refinement, (3) and that it may have errors or vulnerabilities.
+      - id: ga-21_gdn
+        name: guidance
+        prose: Provide a clear disclaimer or label wherever users interact with the application, explaining
+          that the application is still undergoing testing and refinement ahead of full deployment. Tailor
+          the label to how users interact with the application, such as a banner for a web-based interface
+          or a spoken disclaimer for a voice-based application.
+    - id: ga-22
+      title: Deployment and use - Disclaimers on risks and limitations
+      props:
+      - name: risk-statement
+        value: Users who are not informed of the risks and limitations of generative AI may over-rely
+          on or trust inaccurate model-generated outputs.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-22_smt
+        name: statement
+        prose: When a generative AI application is made available to users, whether for testing or deployment,
+          inform users of the risks and limitations of generative AI, including the possibility of inaccurate
+          or fabricated output (hallucination).
+      - id: ga-22_gdn
+        name: guidance
+        prose: 'Provide users with a prominent disclaimer or label on the risk of inaccurate generative
+          AI output. Present the disclaimer in a form appropriate to the application, such as a visual
+          disclaimer for a web-based interface or a spoken disclaimer for a voice-based application.
+
+
+          Include clauses on the risk of inaccurate or fabricated output in the application’s Terms of
+          Use.
+
+
+          Require users to explicitly acknowledge the risks of using generative AI before using the application,
+          such as by selecting a checkbox or clicking an “I Agree” button.
+
+
+          Ensure that educational materials, such as documentation, guides, playbooks or workshops, highlight
+          responsible use and best practices for users of the generative AI application.
+
+
+          Any proposed deviations to L1 controls must be submitted to the AI Development Group (AIDG).'
+    - id: ga-23
+      title: Deployment and use - Risk acceptance and approval
+      props:
+      - name: risk-statement
+        value: Without appropriate review, shortcomings in the safeguards implemented to address AI applications’
+          risks may not be identified. Applications may also not receive the level of scrutiny appropriate
+          to their risk profile, particularly where their potential impact warrants additional oversight.
+      - name: published
+        value: '2026-11-11T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-11T00:00:00+08:00'
+      parts:
+      - id: ga-23_smt
+        name: statement
+        prose: 'Before progressing a generative AI application to closed beta or deployment, ensure that
+          its risks are identified, assessed and addressed through the applicable IM8 controls, and that
+          the following approval, declaration, and review requirements are met.
+
+
+          PUBLIC-FACING, AGENTIC, OR NATIONAL INTEREST/SII/CII USE CASES
+
+
+          (1) Closed beta: Obtain approval of the SSP from the Agency’s IDSC or IDSC-delegate. Declare
+          the use case to the AI Development Group (AIDG).
+
+
+          (2) Deployment: Obtain and complete review by AIDG.
+
+
+          ALL OTHER USE CASES
+
+
+          (1) Closed beta: Obtain approval of the SSP from the Agency’s IDSC or IDSC-delegate.
+
+
+          (2) Deployment: Declare the use case to AIDG.
+
+
+          This control does not apply to use cases, agents or assistants built within the approved operating
+          boundaries of a Qualifying Platform, which would be considered use of AI rather than development
+          and deployment of AI.'
+      - id: ga-23_gdn
+        name: guidance
+        prose: Agencies may refer to Section (E) of SNG (PMO) Circular No. 7/2026 for definitions of closed
+          beta and deployment, and examples of the various use case categories.
+  - id: tp
+    title: TP
+    controls:
+    - id: tp-4
+      title: Contracts to Govern Third-Party Scope and Responsibilities
+      props:
+      - name: risk-statement
+        value: Establishing contracts or equivalent instruments using standardised templates ensures consistent
+          vendor obligations, clear accountability, and robust legal frameworks, thereby strengthening
+          project success and security posture.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
+      parts:
+      - id: tp-4_smt
+        name: statement
+        prose: Establish contracts or equivalent instruments with third parties to define and govern the
+          scope, responsibilities, security requirements, and compliance obligations for vendor-assigned
+          work.
+      - id: tp-4_gdn
+        name: guidance
+        prose: 'Agencies should utilise Standard ICT Contract Templates with contract clauses covering:
+          scope of work and service levels; data handling procedures across environments; monitoring SOPs
+          and audit rights; incident reporting and breach protocols; governance and compliance requirements;
+          subcontractor management with approval and disclosure obligations; and business continuity planning
+          including joint emergency exercises for critical systems.
+
+
+          Agencies should consider engaging offshore resources through a local Third Party selected from
+          GovTech’s bulk tender. If Agencies are not able to engage offshore resources through a local
+          Third Party selected from GovTech’s bulk tender, Agencies should ensure that the relevant offshore
+          development contractual provisions from the ICT Contract Template for Offshore Development are
+          incorporated in the contract. On award of the contract or equivalent instrument, Agencies can
+          consider to include the following into their exit management plans:
+
+
+          (a) Obligations of the Third Party during the transition period, including transfer of knowledge,
+          deliverables, or services to another Third Party or to the Agency; (b) Option for the Agency
+          to buy back equipment and software from the Third Party based on a formula for price determination;
+          (c) Transfer of relevant sub-contractor contracts and leases (e.g., maintenance and licensing
+          contracts) to another Third Party or to the Agency (d) Transfer of data, data structures and
+          methodologies to another Third Party or to the Agency; (e) Transfer or critical Third Party
+          staff to another Third Party or to the Agency; (f) Destruction of data by the Third Party; (g)
+          Retrieval of any assets that are provided to the Third Party; and (h) Any other agency-specific
+          requirements to be adhered to by the Third Party.'
+  back-matter:
+    resources:
+    - uuid: 64357b22-9868-4453-9b9e-36c2665d12b3
+      title: SP 800-90Ar1
+      citation:
+        text: Barker E, Kelsey J (2015) Recommendation for Random Number Generation Using Deterministic
+          Random Bit Generators. (National Institute of Standards and Technology, Gaithersburg, MD), NIST
+          Special Publication (SP) 800-90Ar1.
+      rlinks:
+      - href: https://doi.org/10.6028/NIST.SP.800-90Ar1
+    - uuid: 09ba067b-8923-4f22-bb31-b8619edcaa07
+      title: CIS Critical Security Controls v8
+      rlinks:
+      - href: https://www.cisecurity.org/controls/v8
+    - uuid: 0062e6a3-8ac4-44db-92df-8357b437ca0c
+      title: SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations
+      rlinks:
+      - href: https://doi.org/10.6028/NIST.SP.800-53r5
+    - uuid: 8723fc45-7378-478f-b61f-2e22a170e98c
+      title: Minimum Viable Secure Product
+      rlinks:
+      - href: https://mvsp.dev/
+    - uuid: da71948e-4dff-4a9d-a645-69ced821fe97
+      title: IM8 Cloud Security (IaaS and PaaS)
+      rlinks:
+      - href: https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Cloud-Security.aspx
+    - uuid: 9749c983-5562-4a6f-8852-7eecf9b38d2c
+      title: IM8 On-Premise Application Development Security (ADS) (For Non-S)
+      rlinks:
+      - href: https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/On-Premise/Topics/Application-Development-Security-(For-Non-S).aspx
+    - uuid: f3057503-f399-4735-9d7b-ea9830f3b2ac
+      title: IM8 On-Premise Infrastructure Security (IS) (For Non-S)
+      rlinks:
+      - href: https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/On-Premise/Topics/Infrastructure-Security-(For-Non-S).aspx
+    - uuid: 228ba95a-4976-405e-8ae8-15aced79b89f
+      title: WOG Security Testing Guidelines
+      rlinks:
+      - href: https://docs.developer.tech.gov.sg/docs/security-testing-guidelines/
+    - uuid: 48ad54be-73c0-4e84-9da0-c63adb9a5af2
+      title: IM8 Risk Management Clause 1.1/S1
+      rlinks:
+      - href: https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Set-policies,-standards-and-guidelines-for-ICT-man/Topic/Risk-Management.aspx
+    - uuid: 935b00a7-1605-40ca-a37d-f31151c237c9
+      title: SP 800-57 revision 5
+      rlinks:
+      - href: https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-57pt1r5.pdf
+    - uuid: e53f998a-09d0-4fc5-be2c-9d891c8cded3
+      title: IM8 Cloud SaaS Security
+      rlinks:
+      - href: https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Cloud-(SaaS)-Security.aspx
+    - uuid: df7805b5-1324-421e-9bcf-1a12cca74f77
+      title: Data Protection (Data Security)
+      rlinks:
+      - href: https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Data/Data-(2)/Data-Protection-(Data-Security).aspx
+    - uuid: b1162f04-b565-419d-87f0-d3bb3cb905bf
+      title: NIST FIPS 140-3
+      rlinks:
+      - href: https://csrc.nist.gov/pubs/fips/140-3/final
+    - uuid: dfd7a5ba-6dfc-4cfd-b9d3-c058a2fbf1d3
+      title: 'NIST SP 800-53 AC-2: Account Management'
+      rlinks:
+      - href: https://csf.tools/reference/nist-sp-800-53/r5/ac/ac-2/
+    - uuid: 53c502d3-9e1e-561b-a977-e86e85862ef8
+      title: SP 800-63B-4
+      citation:
+        text: 'Temoshok D, Fenton JL, Choong Y-Y, Lefkovitz NB, Regenscheid AR, Galluzzo R, Richer JP
+          (2025) Digital Identity Guidelines: Authentication and Authenticator Management. (National Institute
+          of Standards and Technology, Gaithersburg, MD), NIST Special Publication (SP) 800-63B-4.'
+      rlinks:
+      - href: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf
+      - href: https://doi.org/10.6028/NIST.SP.800-63b-4

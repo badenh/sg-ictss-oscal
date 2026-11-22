@@ -2,8 +2,8 @@ catalog:
   uuid: 98a0dbfb-09a4-5634-9efb-d47d093a2ea5
   metadata:
     title: High-Risk - Level 2 (resolved)
-    last-modified: '2026-03-24T00:00:00+08:00'
-    version: 2026.03.24
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
     oscal-version: 1.1.2
     props:
     - name: label
@@ -92,6 +92,12 @@ catalog:
           granular permission management.
     - id: ac-2
       title: Multi-Factor Authentication (MFA)
+      params:
+      - id: ac-2_prm_1
+        class: str
+        label: account type
+        guidelines:
+        - prose: The type of accounts.
       props:
       - name: risk-statement
         value: Without requiring phishing-resistant Multi-Factor Authentication (MFA) for remote access,
@@ -126,12 +132,12 @@ catalog:
       parts:
       - id: ac-2_smt
         name: statement
-        prose: Require MFA for privileged accounts at login.
+        prose: 'Require MFA for {{ insert: param, ac-2_prm_1 }} accounts at login.'
       - id: ac-2_gdn
         name: guidance
         prose: Ensure that the authentication factors are different and independent of the accessing device.
           For additional security, consider MFA for privileged actions at the application level (such
-          as step-up MFA challenges via PIM tools).
+          as step-up MFA challenges via PIAM tools).
     - id: ac-3
       title: Inactive and Expired Accounts
       params:
@@ -195,7 +201,10 @@ catalog:
         prose: Use automated checks to identify accounts and credentials that should be disabled. Consider
           using automated workflows such as System for Cross-domain Identity Management (SCIM) or identity
           lifecycle management tools. For cloud service provider accounts, use tools such as AWS Config
-          iam-user-unused-credentials-check to manage Identity and Access Management (IAM) Users.
+          iam-user-unused-credentials-check to manage Identity and Access Management (IAM) Users. For
+          accounts belonging to members of public, there is no need to disable accounts after a period
+          of inactivity. For SaaS, in cases where disabled accounts cannot be removed, revoke the access
+          rights of these disabled accounts.
     - id: ac-4
       title: Access Review
       params:
@@ -603,7 +612,13 @@ catalog:
         name: guidance
         prose: Regularly review and update the account inventory to ensure accuracy and completeness.
           Implement automated tools where feasible to assist in tracking and managing accounts and their
-          access rights.
+          access rights. For SaaS, document and implement processes for the management of interactive
+          accounts. The documentation shall include the roles and responsibilities of the Access Rights
+          Coordinator, an access control matrix to identify accounts or roles with excessive privileges,
+          processes for identifying privileged accounts, and procedures for creating, enabling, modifying,
+          disabling, removing, and reviewing accounts and their access rights. It shall also cover procedures
+          to handle staff movement scenarios, including resignation or retirement, termination, role changes
+          within the agency, and extended leave.
     - id: ac-16
       title: Separation of Duties
       props:
@@ -611,6 +626,10 @@ catalog:
         value: Failure to implement separation of duties increases the risk of fraud, errors, and misuse
           of systems due to excessive concentration of privileges, potentially compromising the integrity
           and security of critical operations.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
       parts:
       - id: ac-16_smt
         name: statement
@@ -814,9 +833,9 @@ catalog:
           as-5_prm_2 }}.'
       - id: as-5_gdn
         name: guidance
-        prose: Latest NIST [SP 800-63B](#e59c5a7c-8b1f-49ca-8de0-6ee0882180ce) guidelines found that password
-          length is a primary factor in determining the strength of a password while composition and complexity
-          rules provide marginal security benefits.
+        prose: Latest NIST [SP 800-63B (opens in new tab)](#53c502d3-9e1e-561b-a977-e86e85862ef8) guidelines
+          found that password length is a primary factor in determining the strength of a password while
+          composition and complexity rules provide marginal security benefits.
     - id: as-6
       title: Password Salting and Hashing
       props:
@@ -841,26 +860,27 @@ catalog:
       - id: as-6_smt
         name: statement
         prose: 'Store passwords as salted hashes using a password hashing scheme that is resistant to
-          offline attacks such as those described in NIST [SP 800-63b](#e59c5a7c-8b1f-49ca-8de0-6ee0882180ce).
+          offline attacks such as those described in NIST [SP 800-63b (opens in new tab)](#53c502d3-9e1e-561b-a977-e86e85862ef8).
           The salt should be:
 
 
-          * Generated using a cryptographically secure pseudo-random number generator in accordance with
+          1. Generated using a cryptographically secure pseudo-random number generator in accordance with
           industry standards;
 
 
-          * At least 32 bits long; and
+          1. At least 32 bits long; and
 
 
-          * Randomly generated for each account.'
+          1. Randomly generated for each account.'
       - id: as-6_gdn
         name: guidance
-        prose: Refer to NIST [SP 800-90Ar1](#64357b22-9868-4453-9b9e-36c2665d12b3) for suitable pseudo-random
-          number generators. Refer to NIST [SP 800-63b](#e59c5a7c-8b1f-49ca-8de0-6ee0882180ce) Memorized
-          Secret Verifiers section for suitable hashing schemes, including Argon2, scrypt, and PBKDF2.
-          For application source code, use a cryptographically secure pseudo-random number generator function
-          instead of an insecure one, such as crypto.randomBytes instead of Math.random in Node.js and
-          java.security.SecureRandom.nextBytes instead of java.util.Random in Java.
+        prose: Refer to NIST [SP 800-90Ar1 (opens in new tab)](#64357b22-9868-4453-9b9e-36c2665d12b3)
+          for suitable pseudo-random number generators. Refer to NIST [SP 800-63b (opens in new tab)](#53c502d3-9e1e-561b-a977-e86e85862ef8)
+          Memorized Secret Verifiers section for suitable hashing schemes, like PBKDF2. For application
+          source code, use a cryptographically secure pseudo-random number generator function instead
+          of an insecure one, such as crypto.randomBytes instead of Math.random in Node.js and [java.security
+          (opens in new tab)](http://java.security).SecureRandom.nextBytes instead of java.util.Random
+          in Java.
     - id: as-7
       title: Access Control Check Enforcement
       props:
@@ -983,7 +1003,7 @@ catalog:
       title: Session Management
       params:
       - id: as-11_prm_1
-        class: int
+        class: float
         label: time period (hours)
         guidelines:
         - prose: The maximum time period in hours of a user's session.
@@ -1105,6 +1125,10 @@ catalog:
       - name: risk-statement
         value: Failure to enforce password changes upon suspected account compromise increases the risk
           of prolonged unauthorised access, leading to potential data breaches and exploitation of systems.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
       parts:
       - id: as-15_smt
         name: statement
@@ -1270,14 +1294,18 @@ catalog:
         value: Failure to develop a Business Continuity Plan may result in prolonged system downtime,
           loss of critical data, and diminished organisational resilience during disruptive events, increasing
           the risk of financial and reputational damage.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: br-5_smt
         name: statement
         prose: Develop a business continuity plan.
       - id: br-5_gdn
         name: guidance
-        prose: Refer to the [Cyber Security Agency's Cybersecurity Toolkit for IT Teams](#d90ebf27-ad15-40c3-84f1-c83c98383d16)
-          for a business continuity plan template.
+        prose: Refer to the [Cyber Security Agency's Cybersecurity Toolkit for IT Teams (opens in new
+          tab)](#d90ebf27-ad15-40c3-84f1-c83c98383d16) for a business continuity plan template.
     - id: br-6
       title: Business Continuity Exercise
       params:
@@ -1291,6 +1319,10 @@ catalog:
         value: Failure to conduct regular business continuity exercises may lead to unpreparedness during
           an actual disruption, increasing response times, operational impact, and the risk of ineffective
           recovery, ultimately jeopardising business operations and stakeholder trust.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: br-6_smt
         name: statement
@@ -1676,6 +1708,10 @@ catalog:
       - name: risk-statement
         value: Inadequate key storage and access controls can lead to unauthorised key access and potential
           data breaches.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: ck-4_smt
         name: statement
@@ -1798,7 +1834,7 @@ catalog:
         name: guidance
         prose: While some CSP services transparently encrypt data in transit at the network layer, data
           at the application layer should be encrypted using protocols such as Transport Layer Security
-          (TLS) and Secure Socket Layer (SSL).
+          (TLS) 1.2 and above
     - id: dp-4
       title: Central Cloud Tenant Management
       params:
@@ -1857,6 +1893,10 @@ catalog:
       - name: risk-statement
         value: Inadequate or infrequent security awareness programs increase the likelihood of successful
           social engineering attacks or data breaches and non-compliance due to human error or negligence.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: hr-1_smt
         name: statement
@@ -1878,6 +1918,10 @@ catalog:
         value: Inadequate screening may lead to the hiring of individuals with criminal histories, falsified
           credentials or conflicts of interest. This potentially leads to insider threats, causing damage
           to the organisation.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: hr-2_smt
         name: statement
@@ -1894,6 +1938,10 @@ catalog:
         value: Inadequate employment termination processes can lead to unauthorised access to sensitive
           information due to either disgruntled employees retaining access or attackers exploiting non-disabled
           accounts.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: hr-3_smt
         name: statement
@@ -2328,6 +2376,23 @@ catalog:
         prose: Agencies must use the "gov.sg" Sender ID via the Postman tool to send SMSes to members
           of the public unless exempted. Whitelist Sender IDs used to send SMSes and blacklist Sender
           IDs which are variants of the whitelisted Sender IDs, agency names, or names of services.
+    - id: is-15
+      title: Official URL shorteners
+      props:
+      - name: risk-statement
+        value: These URL shorteners are controlled and a good indicator of credibility of the website.
+          Assures users that they are accessing a legitimate link.
+      - name: published
+        value: '2026-10-19T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-10-19T00:00:00+08:00'
+      parts:
+      - id: is-15_smt
+        name: statement
+        prose: Only use Go.gov.sg URL shortener to shorten URLs. Education Institutions may use for.edu.sg.
+      - id: is-15_gdn
+        name: guidance
+        prose: Shorten long URLs with the official government URL shorteners.
   - id: lm
     title: Logging and Monitoring
     parts:
@@ -2396,7 +2461,7 @@ catalog:
       - id: lm-2_gdn
         name: guidance
         prose: Apply access control policies to logs based on the principle of least privilege. As far
-          as possible, only read access should be granted. Logs sent to GCC Central Logs are tamper-resistant.
+          as possible, only read access should be granted and tamper-resistant.
     - id: lm-3
       title: Network Flow Logging
       props:
@@ -2423,9 +2488,8 @@ catalog:
       title: Audit Logging
       props:
       - name: risk-statement
-        value: Neglecting to log and manage audit events increases the risk of undetected security incidents,
-          compromises visibility into system activities, and hinders effective forensic analysis and compliance
-          monitoring.
+        value: Failure to log account activities may hinder the detection of unauthorised access attempts
+          or successful breaches, and impede effective incident investigation and response.
       - name: published
         value: 2023-08-16T12:41:27+0800
       - name: last-modified
@@ -2446,12 +2510,18 @@ catalog:
       parts:
       - id: lm-4_smt
         name: statement
-        prose: Log management and audit events.
+        prose: Log user account activities and system audit events to detect anomalous or unauthorised
+          actions.
       - id: lm-4_gdn
         name: guidance
         prose: For cloud, configure CloudTrail for AWS or its equivalents to log management and audit
-          events such as changes to accounts, access, IAM policies and resources. For SaaS and COTS, enable
-          audit logging features.
+          events such as changes to accounts, access, IAM policies and resources. For SaaS and COTS applications,
+          enable audit logging to track account-related activities. Logs should capture activities like
+          authentication events (logins, MFA), access changes (role/permission modifications), and administrative
+          actions (user management tasks). Each log entry should include essential details such as user
+          identity, timestamp, source (IP/device), and the specific activity performed, to support effective
+          monitoring, investigation, and compliance audits. In addition, for SaaS onboarded to WOG Entra
+          or other identity providers, login attempts should be captured at the identity provider level.
     - id: lm-5
       title: Database Logging
       props:
@@ -2579,7 +2649,7 @@ catalog:
       props:
       - name: risk-statement
         value: Without configuring security monitoring to identify potential security violations or breaches
-          and send automated alerts, there's an increased risk of delayed or unnoticed security incidents,
+          and send automated alerts, there’s an increased risk of delayed or unnoticed security incidents,
           hindering timely response and mitigation efforts to protect the system from further compromise.
       - name: published
         value: 2023-08-16T12:41:27+0800
@@ -2611,7 +2681,13 @@ catalog:
           send automated alerts, and respond to them accordingly.
       - id: lm-9_gdn
         name: guidance
-        prose: Enable Amazon GuardDuty, Microsoft Azure Security Center, or their equivalents.
+        prose: 'For IaaS/PaaS, enable Amazon GuardDuty, Microsoft Azure Security Center, or their equivalents.
+          For SaaS, implement monitoring and detection capabilities to identify anomalous or unauthorised
+          activities, such as: a) Unauthorised privilege escalation or role changes b) Dormant or inactive
+          accounts becoming active c) Administrative actions performed outside approved change windows.
+          Where supported, integrate SaaS audit logs with centralised logging or monitoring platforms
+          (e.g., SIEM) to enable continuous monitoring and alerting. Where native logging is limited,
+          work with the SaaS provider to obtain visibility into security-relevant events.'
     - id: lm-10
       title: Resource Usage Monitoring and Alerting
       props:
@@ -2829,10 +2905,10 @@ catalog:
           system or shared to any third party.
       - id: lm-19_gdn
         name: guidance
-        prose: Identify types of classified and sensitive data that may appear in logs. When logging,
-          consider using sanitisation techniques like masking or tokenisation. This ensures that sensitive
-          information — such as PII, credentials, API keys, and payment details — are not stored in plaintext
-          during log collection.
+        prose: When logging classified and sensitive data, use sanitisation techniques like masking or
+          tokenisation to prevent information from stored in plaintext during log collection and before
+          logs are shared with any third party. This include information such as hostnames, IP addresses,
+          Personal Identifiable Information (PII), credentials, API keys, and payment details.
     - id: lm-21
       title: Detection Updates
       params:
@@ -2844,6 +2920,10 @@ catalog:
       props:
       - name: risk-statement
         value: Outdated detection rules increase the risk of undetected compromises.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
       parts:
       - id: lm-21_smt
         name: statement
@@ -3232,6 +3312,10 @@ catalog:
       - name: risk-statement
         value: Failure to deploy services across multiple availability zones increases the risk of extended
           service outages due to a single point of failure.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: rs-1_smt
         name: statement
@@ -3249,6 +3333,10 @@ catalog:
         value: Failure to implement dynamic resource scaling may lead to inefficient resource utilisation
           and potential service degradation during spikes in demand. This can lead to system outages during
           peak loads, reducing overall system performance and reliability.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: rs-2_smt
         name: statement
@@ -3274,6 +3362,10 @@ catalog:
       - name: risk-statement
         value: Inadequate load testing may lead to unexpected system failures during periods of high demand,
           leading to service interruptions.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: rs-3_smt
         name: statement
@@ -3558,6 +3650,10 @@ catalog:
         value: Failure to perform dynamic analysis in a controlled environment before production deployment
           increases the risk of undetected runtime vulnerabilities, potentially leading to security breaches,
           data leaks, and compromised system integrity in the production environment.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: sd-9_smt
         name: statement
@@ -3578,6 +3674,10 @@ catalog:
         value: Failure to implement a comprehensive secure software development lifecycle increases the
           risk of introducing vulnerabilities throughout the development process, potentially leading
           to security breaches, data leaks, and compromised system integrity in production environments.
+      - name: published
+        value: '2026-03-24T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-03-24T00:00:00+08:00'
       parts:
       - id: sd-10_smt
         name: statement
@@ -3681,15 +3781,15 @@ catalog:
           every {{ insert: param, pm-2_prm_4 }} day(s).'
       - id: pm-2_gdn
         name: guidance
-        prose: 'The Risk Assessment should cover Cyber Risk, Data Risk, Resiliency Risk, Business Risk,
-          Project Risk, Offshore Risk and other types of risk where applicable. '
+        prose: The Risk Assessment should cover Cyber Risk, Data Risk, Resiliency Risk, Business Risk,
+          Project Risk, Offshore Risk and other types of risk.
     - id: pm-3
       title: System Security Plan (SSP) Development
       props:
       - name: risk-statement
-        value: Failure to develop a comprehensive SSP can result in inadequate documentation and security
-          controls, leading to increased vulnerability to cyber threats and non-compliance with regulatory
-          requirements.
+        value: Failure to develop a comprehensive SSP at early stage can result in inadequate documentation
+          and security controls, leading to increased vulnerability to cyber threats and non-compliance
+          with regulatory requirements.
       - name: published
         value: 2023-10-05T09:00:00+0800
       - name: last-modified
@@ -3706,9 +3806,11 @@ catalog:
           environments.
       - id: pm-3_gdn
         name: guidance
-        prose: The SSP should be detailed, covering all aspects of security controls, roles, responsibilities,
-          and operational processes. Regular updates are necessary to reflect changes in the security
-          landscape and system evolution.
+        prose: Agencies should develop System Security Plan (SSP) as early as possible to identify risks
+          at early stage and ensure necessary controls are in place to reduce them, prior to system or
+          product go-live. The SSP should be detailed, covering all aspects of security controls, roles,
+          responsibilities, and operational processes. Regular updates are necessary to reflect changes
+          in the security landscape and system evolution.
     - id: pm-4
       title: Approval of Residual Risks
       params:
@@ -3792,6 +3894,10 @@ catalog:
       - name: risk-statement
         value: Lack of regular incident response testing may lead to ineffective or delayed responses
           during actual security incidents, potentially increasing the impact and damage of such events.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
       parts:
       - id: pm-9_smt
         name: statement
@@ -3809,6 +3915,10 @@ catalog:
         value: Lack of cybersecurity expertise at the board and senior management levels may lead to inadequate
           oversight and management of cybersecurity risks, potentially resulting in increased vulnerability
           to cyber threats and ineffective risk management strategies.
+      - name: published
+        value: '2026-11-10T00:00:00+08:00'
+      - name: last-modified
+        value: '2026-11-10T00:00:00+08:00'
       parts:
       - id: pm-10_smt
         name: statement
@@ -3862,10 +3972,10 @@ catalog:
       - id: st-1_gdn
         name: guidance
         prose: Select agent-based or network-based scans as necessary. Implement authenticated scans where
-          possible for greater coverage. Use scanners such as Amazon Inspector or Microsoft Defender for
-          Cloud for continuous scanning of cloud systems. For on-premises systems or systems that require
-          periodic scans, subscribe to Vulnerability Management System (VMS). For SaaS, refer to past
-          vulnerability scanning reports done by the SaaS provider, if any.
+          possible for greater coverage. For cloud systems, use scanners such as Amazon Inspector or Microsoft
+          Defender for Cloud for continuous scanning of cloud systems. For on-premises systems, subscribe
+          to Vulnerability Management System (VMS). For SaaS, refer to recent vulnerability scanning reports
+          done by the SaaS provider.
     - id: st-2
       title: Cloud Security Posture Management
       props:
@@ -3943,7 +4053,7 @@ catalog:
         - prose: The time period in days of penetration testing frequency.
       props:
       - name: risk-statement
-        value: Without undergoing security testing, there's an increased risk of undetected security weaknesses,
+        value: Without undergoing security testing, there’s an increased risk of undetected security weaknesses,
           leaving the application susceptible to exploitation, data breaches, and unauthorised access.
       - name: published
         value: 2023-08-02T10:22:32+0800
@@ -3969,10 +4079,17 @@ catalog:
           external parties every {{ insert: param, st-4_prm_2 }} day(s).'
       - id: st-4_gdn
         name: guidance
-        prose: Refer to the WOG Security Testing Guidelines for recommendations on the conduct of security
+        prose: 'Refer to the WOG Security Testing Guidelines for recommendations on the conduct of security
           testing engagements. For systems that are permitted to use Government Bug Bounty Programme as
           an alternative, obtain a passing rating based on the Agency Readiness Scorecard. For SaaS, refer
-          to past penetration testing reports done by the SaaS provider, if any.
+          to recent penetration testing reports done by the SaaS provider.
+
+
+          For Low-Risk cloud systems, agencies should consider using GovTech’s AI-assisted penetration
+          testing tool - MAIA, to improve testing efficiency and coverage. Submit a MAIA engagement request
+          via this [link (opens in new tab)](https://go.gov.sg/maia-aipt-pt-requests). Regardless of the
+          approach taken, agencies remain responsible for ensuring test results are comprehensive, validating
+          significant findings, and remediating identified vulnerabilities.'
     - id: st-5
       title: Vulnerability Management
       params:
@@ -4468,3 +4585,12 @@ catalog:
       title: security.txt Standard
       rlinks:
       - href: https://securitytxt.org
+    - uuid: 53c502d3-9e1e-561b-a977-e86e85862ef8
+      title: SP 800-63B-4
+      citation:
+        text: 'Temoshok D, Fenton JL, Choong Y-Y, Lefkovitz NB, Regenscheid AR, Galluzzo R, Richer JP
+          (2025) Digital Identity Guidelines: Authentication and Authenticator Management. (National Institute
+          of Standards and Technology, Gaithersburg, MD), NIST Special Publication (SP) 800-63B-4.'
+      rlinks:
+      - href: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf
+      - href: https://doi.org/10.6028/NIST.SP.800-63b-4

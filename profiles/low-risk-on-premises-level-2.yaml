@@ -1,0 +1,57 @@
+profile:
+  uuid: 5798ef87-66f1-5804-acf2-3d724d69f90c
+  metadata:
+    title: Low-Risk-On-Premises - Level 2
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
+    oscal-version: 1.1.2
+    props:
+    - name: label
+      value: low-risk-on-premises-level-2
+    - name: risk
+      value: low-risk-on-premises
+    - name: level
+      value: '2'
+    remarks: The Level 2 baseline includes controls that extend the security and maturity of a system.
+      Agencies do not need to seek approval for deviations from controls in this baseline in any default
+      system security plan. Deviations must be documented in a custom System Security Plan with explanations
+      for each deviation and submitted centrally.
+  imports:
+  - href: trestle://profiles/low-risk-on-premises-level-1.yaml
+    include-all: {}
+  - href: trestle://catalogs/cybersecurity.yaml
+    include-controls:
+    - with-ids:
+      - as-10
+      - as-12
+      - as-13
+      - as-14
+      - sc-2
+      - sc-7
+      - sc-8
+      - sc-9
+      - ns-11
+      - br-2
+      - dp-6
+      - lm-5
+      - lm-11
+      - lm-13
+      - lm-14
+      - lm-15
+      - lm-16
+      - lm-17
+      - lm-19
+      - ac-10
+      - ac-11
+      - ac-13
+      - is-8
+      - is-12
+      - is-13
+      - sd-3
+      - ck-1
+      - ck-2
+  merge:
+    combine:
+      method: merge
+    as-is: true
+  modify: {}

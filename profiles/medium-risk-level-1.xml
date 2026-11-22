@@ -2,8 +2,8 @@
 <profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="b7747060-bab3-5545-8cf0-bb68c0d6ed34">
    <metadata>
       <title>Medium-Risk - Level 1</title>
-      <last-modified>2026-03-24T00:00:00+08:00</last-modified>
-      <version>2026.03.24</version>
+      <last-modified>2026-11-19T00:00:00+08:00</last-modified>
+      <version>2026.11.19</version>
       <oscal-version>1.1.2</oscal-version>
       <prop name="label" value="medium-risk-level-1" />
       <prop name="risk" value="medium-risk" />
@@ -41,12 +41,15 @@
    <import href="trestle://profiles/medium-risk-level-0.xml">
       <include-all />
    </import>
-   <import href="trestle://catalogs/im8-reform.xml">
+   <import href="trestle://catalogs/cybersecurity.xml">
       <include-controls>
+         <with-id>as-1</with-id>
          <with-id>as-2</with-id>
+         <with-id>as-3</with-id>
          <with-id>as-4</with-id>
          <with-id>as-5</with-id>
          <with-id>as-6</with-id>
+         <with-id>as-8</with-id>
          <with-id>as-9</with-id>
          <with-id>as-11</with-id>
          <with-id>as-15</with-id>
@@ -55,14 +58,20 @@
          <with-id>sc-4</with-id>
          <with-id>sc-5</with-id>
          <with-id>sc-6</with-id>
+         <with-id>st-1</with-id>
          <with-id>st-2</with-id>
+         <with-id>st-3</with-id>
+         <with-id>st-4</with-id>
          <with-id>st-5</with-id>
+         <with-id>ns-1</with-id>
          <with-id>ns-2</with-id>
          <with-id>ns-3</with-id>
          <with-id>ns-4</with-id>
+         <with-id>ns-5</with-id>
          <with-id>ns-6</with-id>
          <with-id>ns-7</with-id>
          <with-id>ns-8</with-id>
+         <with-id>br-1</with-id>
          <with-id>br-2</with-id>
          <with-id>br-3</with-id>
          <with-id>dp-2</with-id>
@@ -70,12 +79,17 @@
          <with-id>dp-4</with-id>
          <with-id>lm-1</with-id>
          <with-id>lm-2</with-id>
+         <with-id>lm-3</with-id>
+         <with-id>lm-4</with-id>
          <with-id>lm-5</with-id>
+         <with-id>lm-6</with-id>
          <with-id>lm-7</with-id>
          <with-id>lm-8</with-id>
+         <with-id>lm-9</with-id>
          <with-id>lm-10</with-id>
          <with-id>lm-19</with-id>
          <with-id>ac-1</with-id>
+         <with-id>ac-2</with-id>
          <with-id>ac-4</with-id>
          <with-id>ac-7</with-id>
          <with-id>ac-8</with-id>
@@ -88,8 +102,6 @@
          <with-id>cs-8</with-id>
          <with-id>cs-9</with-id>
          <with-id>cs-10</with-id>
-         <with-id>pm-1</with-id>
-         <with-id>pm-2</with-id>
          <with-id>pm-6</with-id>
          <with-id>is-1</with-id>
          <with-id>is-2</with-id>
@@ -102,6 +114,7 @@
          <with-id>is-10</with-id>
          <with-id>is-12</with-id>
          <with-id>is-13</with-id>
+         <with-id>is-15</with-id>
          <with-id>sd-1</with-id>
          <with-id>sd-2</with-id>
          <with-id>sd-3</with-id>
@@ -109,6 +122,7 @@
          <with-id>sd-5</with-id>
          <with-id>sd-6</with-id>
          <with-id>sd-7</with-id>
+         <with-id>sd-8</with-id>
          <with-id>ck-1</with-id>
          <with-id>ck-2</with-id>
       </include-controls>

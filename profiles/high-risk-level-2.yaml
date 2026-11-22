@@ -2,8 +2,8 @@ profile:
   uuid: c1c96e56-a8eb-5b5b-93c3-bcdb90cb6ebf
   metadata:
     title: High-Risk - Level 2
-    last-modified: '2026-03-24T00:00:00+08:00'
-    version: 2026.03.24
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
     oscal-version: 1.1.2
     props:
     - name: label
@@ -19,7 +19,7 @@ profile:
   imports:
   - href: trestle://profiles/high-risk-level-1.yaml
     include-all: {}
-  - href: trestle://catalogs/im8-reform.yaml
+  - href: trestle://catalogs/cybersecurity.yaml
     include-controls:
     - with-ids:
       - as-10

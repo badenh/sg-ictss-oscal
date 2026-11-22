@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="684f6120-696d-5101-950c-bfc25c92c494">
+   <metadata>
+      <title>Medium-Risk-Saas - Level 0</title>
+      <last-modified>2026-11-19T00:00:00+08:00</last-modified>
+      <version>2026.11.19</version>
+      <oscal-version>1.1.2</oscal-version>
+      <prop name="label" value="medium-risk-saas-level-0" />
+      <prop name="risk" value="medium-risk-saas" />
+      <prop name="level" value="0" />
+      <remarks>
+         <p>The Level 0 baseline includes controls that provide central oversight of systems' security. Agencies cannot deviate from controls in this baseline.</p>
+      </remarks>
+   </metadata>
+   <import href="trestle://catalogs/cybersecurity.xml">
+      <include-controls>
+         <with-id>pm-2</with-id>
+         <with-id>pm-3</with-id>
+         <with-id>pm-4</with-id>
+         <with-id>pm-5</with-id>
+         <with-id>pm-8</with-id>
+         <with-id>sa-1</with-id>
+      </include-controls>
+   </import>
+   <import href="trestle://catalogs/gen-ai.xml">
+      <include-controls>
+         <with-id>ga-10</with-id>
+         <with-id>ga-23</with-id>
+      </include-controls>
+   </import>
+   <merge>
+      <combine method="merge" />
+      <as-is>true</as-is>
+   </merge>
+   <modify />
+</profile>

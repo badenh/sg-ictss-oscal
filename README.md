@@ -24,20 +24,26 @@ https://pages.nist.gov/OSCAL/
 Unusually, GovTech *does* publish OSCAL — at
 [GovTechSG/tech-standards](https://github.com/GovTechSG/tech-standards). The
 problem is that it has fallen behind the portal. Those files are dated
-`2025.05.13`; the portal is at `2026.03.26`. In between: 25 controls added,
-three groups added (Generative AI, Human Resource, Resiliency), one group
-dropped (Third Party Management), 17 parameters added, 44 pieces of control
-prose rewritten — and no profile at all for the High-Risk Cloud CII SSP, which
-the portal has published since March 2026.
+`2025.05.13`; the portal is at `2026.11.19`. In between: the portal has
+restructured into three control-catalog domains (Cybersecurity, Generative
+AI, Organisational), 31 controls have been added, three groups have been
+added to Cybersecurity (Human Resource, Resiliency, SaaS Security), the old
+Third Party Management group has moved out, and seven additional System
+Security Plans have been published (Low-/Medium-Risk SaaS, Low-Risk
+On-Premises, Generative AI, Sandbox, DSS-High, DSS-Others) — none of which
+have any upstream OSCAL at all, including the High-Risk Cloud CII SSP the
+portal has carried since March 2026.
 
 We wrote some scripts which regenerate the OSCAL from the portal. In this
 repository we provide:
 
-- the Cybersecurity control catalog, current as at the portal's own date, under
-  two identities so it can be consumed either way
-- OSCAL profiles for each of the three cloud SSPs at each of its three levels,
-  including the three **High-Risk Cloud CII** profiles that have no upstream
-  equivalent
+- three control catalogs (Cybersecurity, Generative AI, Organisational),
+  current as at the portal's own dates. The Cybersecurity catalog is
+  published under two identities so it can be consumed either way
+- OSCAL profiles for each of these SSPs, at every level the portal defines:
+  Low-Risk Cloud, Medium-Risk Cloud, **High-Risk Cloud CII**,
+  **Low-Risk SaaS**, **Medium-Risk SaaS**, **Low-Risk On-Premises** and
+  **Generative AI** — none of which have an upstream OSCAL equivalent
 - resolved OSCAL profile catalogs for all of the above
 - all of it in JSON, XML and YAML
 
@@ -57,82 +63,120 @@ interested in those scripts, please contact the maintainer.
 
 ## Contents
 
-_Last updated: 2026-08-29_
+_Last updated: 2026-11-23_
 
 The directory layout mirrors `GovTechSG/tech-standards`, and filenames match
-theirs exactly, so every profile's `trestle://catalogs/…` href resolves here
-without rewriting and the tree can be dropped into that repository as-is. The
-version lives in each document's `metadata.version`, not in its filename. All
-artifacts target **OSCAL 1.1.2**, matching what GovTech publishes.
+theirs exactly where upstream has an equivalent, so every profile's
+`trestle://catalogs/…` href resolves here without rewriting and the tree can
+be dropped into that repository as-is. The version lives in each document's
+`metadata.version`, not in its filename. All artifacts target
+**OSCAL 1.1.2**, matching what GovTech publishes.
 
-    catalogs/     the control catalog, two identities, 3 formats  =  6 files
-    profiles/     9 profiles × 3 formats                          = 27 files
-    resolved/     9 resolved profile catalogs × 3 formats         = 27 files
+    catalogs/     3 catalogs (Cybersecurity has a 2nd compat identity) × 3  = 12 files
+    profiles/     20 profiles × 3 formats                                   = 60 files
+    resolved/     20 resolved profile catalogs × 3 formats                  = 60 files
 
-### The catalog
+### The catalogs
 
-156 controls across 17 groups, from the portal's Cybersecurity control catalog.
+The portal now publishes three control-catalog domains. This repository
+carries all three. The Cybersecurity catalog is the one `GovTechSG/tech-
+standards` has historical OSCAL for; the other two are new to OSCAL here.
 
-| Artifact | JSON | XML | YAML |
-| --- | --- | --- | --- |
-| Cybersecurity Control Catalog | `catalogs/cybersecurity.json` | `.xml` | `.yaml` |
-| Instruction Manual 8 Reform | `catalogs/im8-reform.json` | `.xml` | `.yaml` |
+| Catalog | Controls | Groups | File |
+| --- | ---: | ---: | --- |
+| Cybersecurity | 162 | 17 | `catalogs/cybersecurity.{json,xml,yaml}` |
+| Cybersecurity (IM8-Reform compat identity) | 162 | 17 | `catalogs/im8-reform.{json,xml,yaml}` |
+| Generative AI | 15 | 1 | `catalogs/gen-ai.{json,xml,yaml}` |
+| Organisational | 1 | 1 | `catalogs/organisational.{json,xml,yaml}` |
 
-**Two files, identical bodies, different identity.** `cybersecurity.json` uses
-the portal's current name and its own UUID, matching how the portal now
-structures things and leaving room for a DSS catalog beside it.
-`im8-reform.json` keeps the legacy title and the upstream UUID, so it is a
-drop-in replacement for the file in `GovTechSG/tech-standards`. The profiles
-here import the legacy path. Two OSCAL documents must never share a UUID, so
+**On the two Cybersecurity identities.** `cybersecurity.json` uses the
+portal's current name and its own UUID, matching how the portal structures
+things today, with sibling catalogs (`gen-ai.json`, `organisational.json`)
+beside it. `im8-reform.json` keeps the legacy title and the upstream UUID,
+so it is a drop-in replacement for the file in `GovTechSG/tech-standards`.
+The bodies are identical. Two OSCAL documents must never share a UUID, so
 the retitled primary has its own.
+
+The three catalogs cover the following groups.
+
+**Cybersecurity** — 162 controls across 17 groups.
 
 | Group | | Controls | |
 | --- | --- | ---: | --- |
-| AC | Access Control | 16 | Controls to protect against unauthorised access to agency systems. |
+| AC | Access Control | 23 | Controls to protect against unauthorised access to agency systems. |
 | AS | Application Security | 15 | Controls to prevent application vulnerabilities caused by insecure coding. |
 | BR | Backup and Recovery | 6 | Controls to support backup and disaster recovery. |
-| CK | Cryptography, Encryption and Key Management | 4 | Controls to secure cryptographic protocols. |
 | CS | Container Security | 11 | Controls to secure container building, distribution, and deployment. |
+| CK | Cryptography, Encryption and Key Management | 4 | Controls to secure cryptographic protocols. |
+| DP | Data Protection | 9 | Controls to protect the data of a system. |
 | DC | Datacentre | 2 | Controls to secure datacentre system components. |
-| DP | Data Protection | 8 | Controls to protect the data of a system. |
-| GA | Generative AI | 8 | Controls for the use of generative AI/LLMs within applications. |
 | HR | Human Resource | 3 | Controls for human resources. |
-| IS | Infrastructure Security | 14 | Controls to secure infrastructure that host applications, services, and data. |
+| IS | Infrastructure Security | 15 | Controls to secure infrastructure that host applications, services, and data. |
 | LM | Logging and Monitoring | 21 | Controls to support detection and response to security and operations incidents. |
 | NS | Network Security | 11 | Controls to secure the network boundaries of a system. |
-| PM | Security Programme Management | 10 | Controls to implement cybersecurity governance, risk, and compliance processes and policies. |
 | RS | Resiliency | 3 | Controls for resiliency. |
-| SC | Software Supply Chain | 9 | Controls to prevent tampering and improve the integrity of the software supply chain. |
+| SA | SaaS Security | 5 | Controls for use of SaaS. |
 | SD | Secure Development | 10 | Controls to secure the development pipeline and perform source code quality assurance. |
+| PM | Security Programme Management | 10 | Controls to implement cybersecurity governance, risk, and compliance processes and policies. |
 | ST | Security Testing | 5 | Controls to validate the security of a system via internal and external testing. |
+| SC | Software Supply Chain | 9 | Controls to prevent tampering and improve the integrity of the software supply chain. |
+
+**Generative AI** — 15 controls in the `GA` group, covering use of generative
+AI/LLMs within applications (prompt injection defences, sensitive data
+handling, model and provider governance, usage monitoring).
+
+**Organisational** — 1 control (`TP-4`) in the `TP` group, carrying the sole
+Third Party Management requirement the portal still publishes after the 2026
+restructure.
 
 Each control carries its statement as `parts[name=statement]`, its
 recommendations as `parts[name=guidance]`, and its risk statement as a
-`risk-statement` prop. 58 parameters are declared across the catalog, using
-OSCAL's `{{ insert: param, … }}` placeholders in statement text. 110 controls
-carry `rel="reference"` links into a 50-resource back-matter covering MVSP,
-NIST SP 800-53, NIST SP 800-63, the IM8 clause library and Singapore government
-circulars.
+`risk-statement` prop. 62 parameters are declared across the Cybersecurity
+catalog, using OSCAL's `{{ insert: param, … }}` placeholders in statement
+text. 110 controls carry `rel="reference"` links into a 53-resource
+back-matter covering MVSP, NIST SP 800-53, NIST SP 800-63, the IM8 clause
+library and Singapore government circulars. The Generative AI and
+Organisational catalogs have one parameter and no reference links yet — the
+portal has not published a cross-walk for the new domains.
 
 ### Profiles and resolved profile catalogs
 
-For each risk tier and level: an OSCAL profile document (selecting control ids)
-and a resolved profile catalog (the filtered catalog itself, with empty groups
-pruned and back-matter reduced to what the retained controls reference).
+For each tier and level: an OSCAL profile document (selecting control ids)
+and a resolved profile catalog (the filtered catalog(s) themselves, with
+empty groups pruned and back-matter reduced to what the retained controls
+reference).
 
 | SSP | Level | New at this level | Cumulative | Profile | Resolved profile catalog |
 | --- | --- | ---: | ---: | --- | --- |
-| Low-Risk Cloud | 0 | 7 | 7 | `profiles/low-risk-level-0.*` | `resolved/low-risk-level-0-resolved-catalog.*` |
-| Low-Risk Cloud | 1 | 78 | 85 | `profiles/low-risk-level-1.*` | `resolved/low-risk-level-1-resolved-catalog.*` |
-| Low-Risk Cloud | 2 | 32 | 117 | `profiles/low-risk-level-2.*` | `resolved/low-risk-level-2-resolved-catalog.*` |
-| Medium-Risk Cloud | 0 | 26 | 26 | `profiles/medium-risk-level-0.*` | `resolved/medium-risk-level-0-resolved-catalog.*` |
-| Medium-Risk Cloud | 1 | 68 | 94 | `profiles/medium-risk-level-1.*` | `resolved/medium-risk-level-1-resolved-catalog.*` |
-| Medium-Risk Cloud | 2 | 23 | 117 | `profiles/medium-risk-level-2.*` | `resolved/medium-risk-level-2-resolved-catalog.*` |
-| High-Risk Cloud CII | 0 | 61 | 61 | `profiles/high-risk-level-0.*` | `resolved/high-risk-level-0-resolved-catalog.*` |
-| High-Risk Cloud CII | 1 | 60 | 121 | `profiles/high-risk-level-1.*` | `resolved/high-risk-level-1-resolved-catalog.*` |
-| High-Risk Cloud CII | 2 | 16 | 137 | `profiles/high-risk-level-2.*` | `resolved/high-risk-level-2-resolved-catalog.*` |
+| Low-Risk Cloud | 0 | 13 | 13 | `profiles/low-risk-level-0.*` | `resolved/low-risk-level-0-resolved-catalog.*` |
+| Low-Risk Cloud | 1 | 73 | 86 | `profiles/low-risk-level-1.*` | `resolved/low-risk-level-1-resolved-catalog.*` |
+| Low-Risk Cloud | 2 | 32 | 118 | `profiles/low-risk-level-2.*` | `resolved/low-risk-level-2-resolved-catalog.*` |
+| Medium-Risk Cloud | 0 | 13 | 13 | `profiles/medium-risk-level-0.*` | `resolved/medium-risk-level-0-resolved-catalog.*` |
+| Medium-Risk Cloud | 1 | 82 | 95 | `profiles/medium-risk-level-1.*` | `resolved/medium-risk-level-1-resolved-catalog.*` |
+| Medium-Risk Cloud | 2 | 23 | 118 | `profiles/medium-risk-level-2.*` | `resolved/medium-risk-level-2-resolved-catalog.*` |
+| High-Risk Cloud CII | 0 | 14 | 14 | `profiles/high-risk-level-0.*` | `resolved/high-risk-level-0-resolved-catalog.*` |
+| High-Risk Cloud CII | 1 | 108 | 122 | `profiles/high-risk-level-1.*` | `resolved/high-risk-level-1-resolved-catalog.*` |
+| High-Risk Cloud CII | 2 | 16 | 138 | `profiles/high-risk-level-2.*` | `resolved/high-risk-level-2-resolved-catalog.*` |
+| Low-Risk SaaS | 0 | 7 | 7 | `profiles/low-risk-saas-level-0.*` | `resolved/low-risk-saas-level-0-resolved-catalog.*` |
+| Low-Risk SaaS | 1 | 38 | 45 | `profiles/low-risk-saas-level-1.*` | `resolved/low-risk-saas-level-1-resolved-catalog.*` |
+| Low-Risk SaaS | 2 | 5 | 50 | `profiles/low-risk-saas-level-2.*` | `resolved/low-risk-saas-level-2-resolved-catalog.*` |
+| Medium-Risk SaaS | 0 | 8 | 8 | `profiles/medium-risk-saas-level-0.*` | `resolved/medium-risk-saas-level-0-resolved-catalog.*` |
+| Medium-Risk SaaS | 1 | 39 | 47 | `profiles/medium-risk-saas-level-1.*` | `resolved/medium-risk-saas-level-1-resolved-catalog.*` |
+| Medium-Risk SaaS | 2 | 7 | 54 | `profiles/medium-risk-saas-level-2.*` | `resolved/medium-risk-saas-level-2-resolved-catalog.*` |
+| Low-Risk On-Premises | 0 | 13 | 13 | `profiles/low-risk-on-premises-level-0.*` | `resolved/low-risk-on-premises-level-0-resolved-catalog.*` |
+| Low-Risk On-Premises | 1 | 63 | 76 | `profiles/low-risk-on-premises-level-1.*` | `resolved/low-risk-on-premises-level-1-resolved-catalog.*` |
+| Low-Risk On-Premises | 2 | 28 | 104 | `profiles/low-risk-on-premises-level-2.*` | `resolved/low-risk-on-premises-level-2-resolved-catalog.*` |
+| Generative AI | 0 | 4 | 4 | `profiles/gen-ai-level-0.*` | `resolved/gen-ai-level-0-resolved-catalog.*` |
+| Generative AI | 1 | 11 | 15 | `profiles/gen-ai-level-1.*` | `resolved/gen-ai-level-1-resolved-catalog.*` |
 
-`*` is `json`, `xml` or `yaml`.
+`*` is `json`, `xml` or `yaml`. The portal does not define a Generative AI
+level 2.
+
+**The SaaS, on-premises and gen-ai profiles import more than one catalog.**
+A SaaS profile, for example, pulls controls from Cybersecurity, Generative
+AI and Organisational, so its `imports` section lists three `trestle://`
+hrefs and its resolved catalog spans groups from all three. Each contributing
+catalog is in this repository alongside the profile.
 
 **Levels are cumulative by import chain, not by enumeration.** A level-N profile
 lists only the controls the SSP page assigns to level N and pulls everything
@@ -150,18 +194,20 @@ The level semantics are GovTech's:
 - **Level 2** — extends security and maturity. Deviations need documenting but
   not approving.
 
-**The High-Risk Cloud CII profiles are new.** The portal has published the
-High-Risk Cloud CII SSP since March 2026; `GovTechSG/tech-standards` has never
-had a matching profile. These three are that gap filled.
+**Eleven of these profiles are new to OSCAL.** `GovTechSG/tech-standards` has
+never had profiles for the High-Risk Cloud CII SSP (3), the two SaaS tiers
+(6), the Low-Risk On-Premises tier (3), or the Generative AI SSP (2). The
+portal has published every one of those SSPs. These eleven profiles are that
+gap filled.
 
 ### Cross-framework references
 
-References are structured, not prose. The catalog's back-matter holds 50
-resources — MVSP, NIST SP 800-53 Rev. 5, NIST SP 800-63B, SP 800-56A/B/C,
-SP 800-57, FIPS 140-3, CIS Critical Security Controls v8, the Cloud Controls
-Matrix v4, SLSA, OWASP, CSA and CISA material, the IM8 clause library, and
-Singapore government circulars — and 110 controls point at them with
-`rel="reference"` links whose text carries the specific clause.
+References are structured, not prose. The Cybersecurity catalog's back-matter
+holds 53 resources — MVSP, NIST SP 800-53 Rev. 5, NIST SP 800-63B,
+SP 800-56A/B/C, SP 800-57, FIPS 140-3, CIS Critical Security Controls v8,
+the Cloud Controls Matrix v4, SLSA, OWASP, CSA and CISA material, the IM8
+clause library, and Singapore government circulars — and 110 controls point
+at them with `rel="reference"` links whose text carries the specific clause.
 
 This makes crosswalks queryable. For example, every control citing the IM8 Cloud
 Security clause library:
@@ -197,8 +243,8 @@ checked against:
   parameters declared iff referenced, no dangling back-matter links
 - control-by-control fidelity back to the portal pages the build read
 
-Status at last publish: **100 checks, 0 failures**, 20 JSON and 20 XML documents
-valid, 156/156 controls verified against the source.
+Status at last publish: **218 checks, 0 failures**, 44 JSON and 44 XML
+documents valid, 162/162 Cybersecurity controls verified against the source.
 
 Two independent runs — one live from the portal, one from the pinned HTML
 snapshot — produce byte-identical catalogs and profiles.
@@ -243,29 +289,41 @@ reference replaced with NIST SP 800-61). `dp-4` is rewritten end to end, from
 management structure". If anything downstream quotes control text, it needs
 re-reading, not just re-diffing.
 
-**4. Third Party Management is gone.** The published profiles select six `tp-*`
-controls. The portal no longer publishes that group in the Cybersecurity
-catalog, and the controls are not in the Digital Service Standards catalog
-either. Their subject matter — SaaS SLAs, offshore development scope, supplier
-assessment, third-party audit, attestation reports — has no equivalent among the
-25 new controls, so this is a removal rather than a renumbering. The portal is
-self-consistent: the current SSP pages no longer select TP either. Only the
-stale profiles do.
+**4. Third Party Management has moved, not been dropped.** The published
+profiles in `GovTechSG/tech-standards` select six `tp-*` controls. The portal
+no longer publishes `TP` in the Cybersecurity catalog. Five of those controls
+have been retired outright; the remaining one (`tp-4`) has been relocated to
+a new top-level **Organisational** control-catalog domain, which this
+repository carries as `catalogs/organisational.*`. The SaaS SSPs cite it from
+there. So the upstream profiles are stale in two ways: they select five
+controls that no longer exist, and the href `trestle://catalogs/im8-reform.*`
+no longer contains the sixth.
+
+**5. The Generative AI group has moved into its own catalog.** The `ga-*`
+controls were previously inside the Cybersecurity catalog. The portal has
+split them into a dedicated **Generative AI** control-catalog domain, with
+15 controls (up from eight). This is carried here as `catalogs/gen-ai.*` and
+the SaaS and Generative AI SSPs import it alongside Cybersecurity. Profiles
+that pre-date the split will fail to resolve `ga-*` ids against the current
+Cybersecurity catalog.
 
 ## Known caveats
 
-- **46 controls carry no reference links.** The portal does not publish the
-  `rel: reference` cross-walk at all, so links can only be carried forward from
-  the prior OSCAL by control id. The 25 controls added since `2025.05.13` — the
-  whole of Generative AI, Human Resource and Resiliency among them — have none,
-  and neither do 21 pre-existing controls that never had any. No tool can fix
-  that; it needs GovTech.
-- **The High-Risk profiles carry no party attribution.** Each published GovTech
-  profile names a working group with civil servants' email addresses. There is
-  no published High-Risk equivalent, and copying another tier's group into a
-  compliance artefact would be a false attribution, so the `roles`, `parties`
-  and `responsible-parties` blocks are omitted. This is valid OSCAL and an
-  honest gap, not an oversight.
+- **52 controls carry no reference links.** The portal does not publish the
+  `rel: reference` cross-walk at all, so links can only be carried forward
+  from the prior OSCAL by control id. 31 controls are new since `2025.05.13`
+  — including the whole of Human Resource, Resiliency and SaaS Security,
+  and both the Generative AI and Organisational catalogs — and 21
+  pre-existing controls never had links. No tool can fix that; it needs
+  GovTech.
+- **The new profiles carry no party attribution.** Each upstream GovTech
+  profile names a working group with civil servants' email addresses, and
+  GovTech has published that attribution only for Low-Risk and Medium-Risk
+  Cloud. Copying another tier's group into a compliance artefact would be a
+  false attribution, so the `roles`, `parties` and `responsible-parties`
+  blocks are omitted from the High-Risk Cloud CII, SaaS, On-Premises and
+  Generative AI profiles. This is valid OSCAL and an honest gap, not an
+  oversight.
 - **XML and YAML profiles import their own format.** A JSON profile imports the
   JSON catalog, an XML profile the XML catalog. This is the one place the three
   serialisations of a document deliberately differ.
@@ -274,14 +332,17 @@ stale profiles do.
   merging and no `modify`, and each resolved catalog is asserted equal to its
   profile chain's selection. If you need canonical resolution, run the profiles
   through `oscal-cli`.
-- **The Digital Service Standards catalog is not here.** The portal publishes a
-  second catalog at `/control-catalog/dss/` (9 groups, 92 controls). No profile
-  currently imports it and it has no prior OSCAL to merge from, so it is out of
-  scope for now.
-- **Dates.** `metadata.version` is the source page's own "Last updated" date —
-  `2026.03.26` for the catalog, `2026.03.24` for the profiles — and
-  `last-modified` is that date at `00:00:00+08:00`. The published upstream files
-  use `18:00:00+08:00`, which appears arbitrary.
+- **The Digital Service Standards catalog is not here.** The portal
+  publishes a Digital Service Standards catalog at `/control-catalog/dss/`
+  (9 groups, 92 controls) and SSPs for DSS-High and DSS-Others. These are
+  out of scope for this repository for now.
+- **The Sandbox SSP is not here.** The portal publishes a Sandbox SSP; it is
+  out of scope for this repository for now.
+- **Dates.** `metadata.version` is the source page's own "Last updated" date
+  (the Cybersecurity catalog is at `2026.11.19`; individual Generative AI
+  and Organisational pages carry their own dates), and `last-modified` is
+  that date at `00:00:00+08:00`. The published upstream files use
+  `18:00:00+08:00`, which appears arbitrary.
 
 ## Copyright
 

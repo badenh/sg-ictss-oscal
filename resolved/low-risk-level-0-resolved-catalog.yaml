@@ -2,8 +2,8 @@ catalog:
   uuid: 4fa5b9c2-7097-5bf5-89da-0d1bde5113d9
   metadata:
     title: Low-Risk - Level 0 (resolved)
-    last-modified: '2026-03-24T00:00:00+08:00'
-    version: 2026.03.24
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
     oscal-version: 1.1.2
     props:
     - name: label
@@ -39,6 +39,179 @@ catalog:
     remarks: The Level 0 baseline includes controls that provide central oversight of systems' security.
       Agencies cannot deviate from controls in this baseline.
   groups:
+  - id: ac
+    title: Access Control
+    parts:
+    - name: overview
+      prose: Controls to protect against unauthorised access to agency systems.
+    controls:
+    - id: ac-3
+      title: Inactive and Expired Accounts
+      params:
+      - id: ac-3_prm_1
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days after account expiry.
+      - id: ac-3_prm_2
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days of account inactivity.
+      - id: ac-3_prm_3
+        class: str
+        label: type
+        guidelines:
+        - prose: The type of accounts.
+      props:
+      - name: risk-statement
+        value: Failure to disable or remove unused accounts or credentials with elevated access increases
+          the risk of unauthorised access, as dormant accounts may become targets for exploitation, compromising
+          the security of the system.
+      - name: published
+        value: 2023-08-17T14:31:33+0800
+      - name: last-modified
+        value: 2025-02-07T10:35:36+0800
+      links:
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 AC-2(3): Disable Accounts'
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 4.2: Logical access'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S15'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S18b'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 2.3/S2, 2.3/S3'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.9'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.10'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.12'
+      parts:
+      - id: ac-3_smt
+        name: statement
+        prose: 'Disable or remove {{ insert: param, ac-3_prm_3 }} accounts within {{ insert: param, ac-3_prm_1
+          }} day(s) from last day of authorised use or have not been used for {{ insert: param, ac-3_prm_2
+          }} day(s).'
+      - id: ac-3_gdn
+        name: guidance
+        prose: Use automated checks to identify accounts and credentials that should be disabled. Consider
+          using automated workflows such as System for Cross-domain Identity Management (SCIM) or identity
+          lifecycle management tools. For cloud service provider accounts, use tools such as AWS Config
+          iam-user-unused-credentials-check to manage Identity and Access Management (IAM) Users. For
+          accounts belonging to members of public, there is no need to disable accounts after a period
+          of inactivity. For SaaS, in cases where disabled accounts cannot be removed, revoke the access
+          rights of these disabled accounts.
+    - id: ac-5
+      title: Endpoint Device Hardening
+      props:
+      - name: risk-statement
+        value: Without requiring hardened endpoint devices for remote access, there's an increased risk
+          of compromised endpoints, potential malware infections, and security breaches, which could lead
+          to unauthorised access and compromise the integrity of systems.
+      - name: published
+        value: 2023-08-17T14:31:33+0800
+      - name: last-modified
+        value: 2025-05-13T10:00:00+0800
+      links:
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S20a'
+      - href: '#f3057503-f399-4735-9d7b-ea9830f3b2ac'
+        rel: reference
+        text: 'IM8 On-Premise IS (Non-S): 1.3/S1, 4.7/S3'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.9'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.10'
+      - href: '#df7805b5-1324-421e-9bcf-1a12cca74f77'
+        rel: reference
+        text: 'IM8 Data Protection (Data Security): 1.12'
+      parts:
+      - id: ac-5_smt
+        name: statement
+        prose: Require hardened endpoint devices for remote developer, maintainer, or administrator access.
+      - id: ac-5_gdn
+        name: guidance
+        prose: Use Endpoint Management platforms to continuously check and enforce device security posture
+          and deny access if the hardening requirements are not met.
+    - id: ac-6
+      title: Default Credentials
+      props:
+      - name: risk-statement
+        value: Failure to change default credentials prior to first use increases the risk of unauthorised
+          access, as default credentials are often well-known and targeted by attackers, compromising
+          the security of the system or device.
+      - name: published
+        value: 2023-10-02T10:34:05+0800
+      - name: last-modified
+        value: 2024-02-09T21:46:03+0800
+      links:
+      - href: '#0062e6a3-8ac4-44db-92df-8357b437ca0c'
+        rel: reference
+        text: 'NIST SP 800-53 IA-5: Authenticator Management'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S1c'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.4/S2c'
+      - href: '#9749c983-5562-4a6f-8852-7eecf9b38d2c'
+        rel: reference
+        text: 'IM8 On-Premise ADS (Non-S): 2.2/S1d, 2.3/S5'
+      parts:
+      - id: ac-6_smt
+        name: statement
+        prose: Change default credentials prior to first use.
+      - id: ac-6_gdn
+        name: guidance
+        prose: Identify any default credentials used in any system components before deploying and change
+          them. Configure end-user systems to prompt for password change on first login after account
+          creation or reset.
+  - id: as
+    title: Application Security
+    parts:
+    - name: overview
+      prose: Controls to prevent application vulnerabilities caused by insecure coding.
+    controls:
+    - id: as-7
+      title: Access Control Check Enforcement
+      props:
+      - name: risk-statement
+        value: Failure to perform access control checks on authenticated requests increases the risk of
+          unauthorised access to sensitive data or functionalities, potentially leading to data breaches
+          and misuse of system resources.
+      - name: published
+        value: 2023-08-01T01:03:42+0800
+      - name: last-modified
+        value: 2024-02-06T01:24:43+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 3.3: Vulnerability prevention'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.7/S8a'
+      parts:
+      - id: as-7_smt
+        name: statement
+        prose: Perform access control checks on all authenticated requests.
+      - id: as-7_gdn
+        name: guidance
+        prose: Utilise authorisation filters or middleware to force all authenticated requests to undergo
+          access control checks.
   - id: dp
     title: Data Protection
     parts:
@@ -205,13 +378,100 @@ catalog:
     - name: overview
       prose: Controls to implement cybersecurity governance, risk, and compliance processes and policies.
     controls:
+    - id: pm-1
+      title: Cybersecurity Incident Management Plan
+      props:
+      - name: risk-statement
+        value: Lack of a cybersecurity incident management plan increases the risk of ineffective response
+          to cybersecurity incidents, hindering the ability to contain, mitigate, and recover from security
+          breaches, potentially leading to extended downtime and data compromise.
+      - name: published
+        value: 2023-08-18T12:51:56+0800
+      - name: last-modified
+        value: 2024-05-21T00:23:39+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 1.7: Incident handling'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.1/S3'
+      - href: '#424d176f-09ad-41c5-8a44-a064a9f1e37d'
+        rel: reference
+        text: GIROC ICT and Data Incident Reporting Resources
+      parts:
+      - id: pm-1_smt
+        name: statement
+        prose: Develop, document, and disseminate an organisation-level cybersecurity incident management
+          plan to respond to cybersecurity incidents.
+      - id: pm-1_gdn
+        name: guidance
+        prose: Refer to the NIST SP 800-61 Computer Security Incident Handling Guide for guidelines on
+          incident planning and handling.
+    - id: pm-2
+      title: Risk Assessment
+      params:
+      - id: pm-2_prm_1
+        class: str
+        label: system owner
+        guidelines:
+        - prose: The owner of the system.
+      - id: pm-2_prm_2
+        class: str
+        label: risk assessment approver
+        guidelines:
+        - prose: The approver of the risk assessment.
+      - id: pm-2_prm_3
+        class: str
+        label: risk assessment use case
+        guidelines:
+        - prose: The use case of the risk assessment.
+        select:
+          how-many: one
+          choice:
+          - SaaS subscription
+          - initial full release
+      - id: pm-2_prm_4
+        class: int
+        label: time period (days)
+        guidelines:
+        - prose: The time period in days for risk assessment.
+      props:
+      - name: risk-statement
+        value: Without developing and documenting risk assessment before the initial full release, there's
+          an increased risk of overlooking potential security threats, vulnerabilities, and regulatory
+          compliance issues, compromising the overall security posture of the system.
+      - name: published
+        value: 2023-08-18T12:51:56+0800
+      - name: last-modified
+        value: 2025-01-08T10:42:57+0800
+      links:
+      - href: '#8723fc45-7378-478f-b61f-2e22a170e98c'
+        rel: reference
+        text: 'MVSP 1.3: Self-assessment'
+      - href: '#da71948e-4dff-4a9d-a645-69ced821fe97'
+        rel: reference
+        text: 'IM8 Cloud Security (IaaS and PaaS): 1.1/S1'
+      - href: '#48ad54be-73c0-4e84-9da0-c63adb9a5af2'
+        rel: reference
+        text: 'IM8 Risk Management: 1.1/S1'
+      parts:
+      - id: pm-2_smt
+        name: statement
+        prose: 'Develop and document a risk assessment by {{ insert: param, pm-2_prm_1 }} and get it approved
+          by {{ insert: param, pm-2_prm_2 }} prior to {{ insert: param, pm-2_prm_3 }} and conduct a review
+          every {{ insert: param, pm-2_prm_4 }} day(s).'
+      - id: pm-2_gdn
+        name: guidance
+        prose: The Risk Assessment should cover Cyber Risk, Data Risk, Resiliency Risk, Business Risk,
+          Project Risk, Offshore Risk and other types of risk.
     - id: pm-3
       title: System Security Plan (SSP) Development
       props:
       - name: risk-statement
-        value: Failure to develop a comprehensive SSP can result in inadequate documentation and security
-          controls, leading to increased vulnerability to cyber threats and non-compliance with regulatory
-          requirements.
+        value: Failure to develop a comprehensive SSP at early stage can result in inadequate documentation
+          and security controls, leading to increased vulnerability to cyber threats and non-compliance
+          with regulatory requirements.
       - name: published
         value: 2023-10-05T09:00:00+0800
       - name: last-modified
@@ -228,9 +488,11 @@ catalog:
           environments.
       - id: pm-3_gdn
         name: guidance
-        prose: The SSP should be detailed, covering all aspects of security controls, roles, responsibilities,
-          and operational processes. Regular updates are necessary to reflect changes in the security
-          landscape and system evolution.
+        prose: Agencies should develop System Security Plan (SSP) as early as possible to identify risks
+          at early stage and ensure necessary controls are in place to reduce them, prior to system or
+          product go-live. The SSP should be detailed, covering all aspects of security controls, roles,
+          responsibilities, and operational processes. Regular updates are necessary to reflect changes
+          in the security landscape and system evolution.
     - id: pm-4
       title: Approval of Residual Risks
       params:
@@ -282,6 +544,10 @@ catalog:
         prose: Use a central submission channel for SSPs.
   back-matter:
     resources:
+    - uuid: 424d176f-09ad-41c5-8a44-a064a9f1e37d
+      title: ICT and Data Incident Reporting Resources
+      rlinks:
+      - href: https://gccprod.sharepoint.com/sites/GOVTECH-digitalgov/GIROC/SitePages/Useful-Resources.aspx
     - uuid: 0062e6a3-8ac4-44db-92df-8357b437ca0c
       title: SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations
       rlinks:
@@ -298,6 +564,10 @@ catalog:
       title: IM8 Cloud Application Development and Operations (ADO)
       rlinks:
       - href: https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Cloud/Topics/Application-Development-and-Operations-(For-Cloud).aspx
+    - uuid: 9749c983-5562-4a6f-8852-7eecf9b38d2c
+      title: IM8 On-Premise Application Development Security (ADS) (For Non-S)
+      rlinks:
+      - href: https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/On-Premise/Topics/Application-Development-Security-(For-Non-S).aspx
     - uuid: f3057503-f399-4735-9d7b-ea9830f3b2ac
       title: IM8 On-Premise Infrastructure Security (IS) (For Non-S)
       rlinks:
@@ -322,6 +592,10 @@ catalog:
         Trusted Networks)'
       rlinks:
       - href: https://intranet.mof.gov.sg/portal/IM/Circulars/ICT/Circulars/2024/AMENDMENTS-TO-PMO-(SNDGO)-CIRCULAR-NO-1-2024-IMPLE.aspx
+    - uuid: 48ad54be-73c0-4e84-9da0-c63adb9a5af2
+      title: IM8 Risk Management Clause 1.1/S1
+      rlinks:
+      - href: https://intranet.mof.gov.sg/portal/IM/Themes/IT-Management/Set-policies,-standards-and-guidelines-for-ICT-man/Topic/Risk-Management.aspx
     - uuid: e53f998a-09d0-4fc5-be2c-9d891c8cded3
       title: IM8 Cloud SaaS Security
       rlinks:

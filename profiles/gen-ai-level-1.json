@@ -1,0 +1,68 @@
+{
+  "profile": {
+    "uuid": "980231e1-a12d-5927-b875-c7e0529b9be2",
+    "metadata": {
+      "title": "Gen-Ai - Level 1",
+      "last-modified": "2026-11-11T00:00:00+08:00",
+      "version": "2026.11.11",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "label",
+          "value": "gen-ai-level-1"
+        },
+        {
+          "name": "risk",
+          "value": "gen-ai"
+        },
+        {
+          "name": "level",
+          "value": "1"
+        }
+      ],
+      "remarks": "The Level 1 baseline includes controls that support a standard secure product. Agencies can seek approval from the agency's ICT and Digitalisation Steering Committee (IDSC) or delegated approval authority such as the agency CIO or CISO for deviations from controls in this baseline in any default system security plan. Deviations must be documented in a custom System Security Plan with explanations for each deviation and submitted centrally. If a control is not applicable to the system, the agency does not need to seek IDSC approval but must provide explanation for why it is not applicable."
+    },
+    "imports": [
+      {
+        "href": "trestle://profiles/gen-ai-level-0.json",
+        "include-all": {}
+      },
+      {
+        "href": "trestle://catalogs/cybersecurity.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "dp-8"
+            ]
+          }
+        ]
+      },
+      {
+        "href": "trestle://catalogs/gen-ai.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "ga-12",
+              "ga-13",
+              "ga-14",
+              "ga-15",
+              "ga-16",
+              "ga-17",
+              "ga-18",
+              "ga-19",
+              "ga-20",
+              "ga-22"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "combine": {
+        "method": "merge"
+      },
+      "as-is": true
+    },
+    "modify": {}
+  }
+}

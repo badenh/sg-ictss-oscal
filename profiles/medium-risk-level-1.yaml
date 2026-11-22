@@ -2,8 +2,8 @@ profile:
   uuid: b7747060-bab3-5545-8cf0-bb68c0d6ed34
   metadata:
     title: Medium-Risk - Level 1
-    last-modified: '2026-03-24T00:00:00+08:00'
-    version: 2026.03.24
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
     oscal-version: 1.1.2
     props:
     - name: label
@@ -49,13 +49,16 @@ profile:
   imports:
   - href: trestle://profiles/medium-risk-level-0.yaml
     include-all: {}
-  - href: trestle://catalogs/im8-reform.yaml
+  - href: trestle://catalogs/cybersecurity.yaml
     include-controls:
     - with-ids:
+      - as-1
       - as-2
+      - as-3
       - as-4
       - as-5
       - as-6
+      - as-8
       - as-9
       - as-11
       - as-15
@@ -64,14 +67,20 @@ profile:
       - sc-4
       - sc-5
       - sc-6
+      - st-1
       - st-2
+      - st-3
+      - st-4
       - st-5
+      - ns-1
       - ns-2
       - ns-3
       - ns-4
+      - ns-5
       - ns-6
       - ns-7
       - ns-8
+      - br-1
       - br-2
       - br-3
       - dp-2
@@ -79,12 +88,17 @@ profile:
       - dp-4
       - lm-1
       - lm-2
+      - lm-3
+      - lm-4
       - lm-5
+      - lm-6
       - lm-7
       - lm-8
+      - lm-9
       - lm-10
       - lm-19
       - ac-1
+      - ac-2
       - ac-4
       - ac-7
       - ac-8
@@ -97,8 +111,6 @@ profile:
       - cs-8
       - cs-9
       - cs-10
-      - pm-1
-      - pm-2
       - pm-6
       - is-1
       - is-2
@@ -111,6 +123,7 @@ profile:
       - is-10
       - is-12
       - is-13
+      - is-15
       - sd-1
       - sd-2
       - sd-3
@@ -118,6 +131,7 @@ profile:
       - sd-5
       - sd-6
       - sd-7
+      - sd-8
       - ck-1
       - ck-2
   merge:

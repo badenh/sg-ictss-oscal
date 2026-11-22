@@ -1,0 +1,198 @@
+{
+  "catalog": {
+    "uuid": "6b8aa278-d09a-5253-ba0f-4c9ed4b0e6d6",
+    "metadata": {
+      "title": "Gen-Ai - Level 0 (resolved)",
+      "last-modified": "2026-11-11T00:00:00+08:00",
+      "version": "2026.11.11",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "label",
+          "value": "gen-ai-level-0"
+        },
+        {
+          "name": "risk",
+          "value": "gen-ai"
+        },
+        {
+          "name": "level",
+          "value": "0"
+        },
+        {
+          "name": "resolution",
+          "value": "profile-resolved"
+        },
+        {
+          "name": "keywords",
+          "value": "IM8, GovTech, Singapore, cloud, instruction manual, application security"
+        }
+      ],
+      "roles": [
+        {
+          "id": "creator",
+          "title": "Creator"
+        },
+        {
+          "id": "contact",
+          "title": "Contact"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "e738ab7c-ed26-4fe6-a1e7-f485265d50cc",
+          "type": "organization",
+          "name": "Workstream 1A (Content), IM8-reform Executive Committee",
+          "email-addresses": [
+            "kevin_kb_ng@tech.gov.sg",
+            "hunter_nield@tech.gov.sg",
+            "eugene_lim@pmo.gov.sg"
+          ]
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "creator",
+          "party-uuids": [
+            "e738ab7c-ed26-4fe6-a1e7-f485265d50cc"
+          ]
+        },
+        {
+          "role-id": "contact",
+          "party-uuids": [
+            "e738ab7c-ed26-4fe6-a1e7-f485265d50cc"
+          ]
+        }
+      ],
+      "remarks": "The Level 0 baseline includes controls that provide central oversight of systems' security. Agencies cannot deviate from controls in this baseline."
+    },
+    "groups": [
+      {
+        "id": "ga",
+        "title": "GA",
+        "controls": [
+          {
+            "id": "ga-9",
+            "title": "External AI API services - Data classification",
+            "props": [
+              {
+                "name": "risk-statement",
+                "value": "Government data processed by external AI API services may be exposed to unauthorised access, disclosure, misuse, or retention, particularly where the service is hosted overseas, or the provider is not legally bound to limit data retention and use."
+              },
+              {
+                "name": "published",
+                "value": "2026-11-11T00:00:00+08:00"
+              },
+              {
+                "name": "last-modified",
+                "value": "2026-11-11T00:00:00+08:00"
+              }
+            ],
+            "parts": [
+              {
+                "id": "ga-9_smt",
+                "name": "statement",
+                "prose": "If using external AI API services, apply the following requirements based on the security and sensitivity classification of the data being processed by the service.\n\nCONFIDENTIAL data: Use only services served by models hosted in Singapore. Obtain a legally binding Zero Data Retention (ZDR) commitment from the API service provider(s). Access the service via environments authorized for CONFIDENTIAL data (e.g. GCC+).\n\nCONFIDENTIAL (CLOUD-ELIGIBLE) or SENSITIVE-HIGH data: Use services served by models hosted in Singapore, or services whitelisted by GovTech. Obtain a legally binding Zero Data Retention (ZDR) commitment from the API service provider(s). Access the service via environments authorized for CONFIDENTIAL (CLOUD-ELIGIBLE) data (e.g. GCC).\n\nRESTRICTED or SENSITIVE-NORMAL data: Obtain a legally binding Zero Data Retention (ZDR) commitment from the API service provider(s). Access the service via environments authorized for RESTRICTED data (e.g. GCC).\n\nExternal AI API services refer to AI models and related services operated by third-party providers outside the Government, accessed via API as part of a generative AI workflow. These include generative AI models, as well as services that process data before, during or after model inference (e.g. embedding, reranking, web search, guardrail and post-processing services).\n\nZDR commitments by API service providers must be set out in the relevant agreement(s) governing the use of the service. The agreement(s) must require the provider not to log, store or retain input and output data for more than 24 hours for any purpose, or use such data for model training or improvement. ZDR commitments have already been obtained centrally for selected models and services available through GCC, GCC+, and PlatformAI. Product Teams using these services must only ensure that any configurations required for the ZDR terms to take effect are enabled."
+              },
+              {
+                "id": "ga-9_gdn",
+                "name": "guidance",
+                "prose": "Use services served by models hosted in Singapore where possible.\n\nVerify data security and sensitivity classification with data owner before using data with external AI API services.\n\nVerify where models are hosted with AI API service providers before using their services.\n\nRefer to the Annex below for further guidance on obtaining a legally binding ZDR commitment, configurations that may be required for ZDR terms to take effect, definitions, and exceptions."
+              }
+            ]
+          },
+          {
+            "id": "ga-11",
+            "title": "Self-hosted generative AI models - Environments",
+            "props": [
+              {
+                "name": "risk-statement",
+                "value": "Hosting a model in an environment that is not permitted for the classification of data it processes may expose classified data to unauthorised access or exfiltration."
+              },
+              {
+                "name": "published",
+                "value": "2026-11-11T00:00:00+08:00"
+              },
+              {
+                "name": "last-modified",
+                "value": "2026-11-11T00:00:00+08:00"
+              }
+            ],
+            "parts": [
+              {
+                "id": "ga-11_smt",
+                "name": "statement",
+                "prose": "If self-hosting generative AI models in an environment you own or manage (e.g. GCC, GCC+, on-premise servers, local machines), use an environment permitted for the highest classification of data that will be processed by the model."
+              },
+              {
+                "id": "ga-11_gdn",
+                "name": "guidance",
+                "prose": "Determine the highest classification of data that the model will process, and verify that the hosting environment is permitted to process and store data at that classification. Refer to applicable IM8 controls for the requirements that the hosting environment must meet for that data classification, including requirements relating to where the environment is hosted."
+              }
+            ]
+          },
+          {
+            "id": "ga-21",
+            "title": "Deployment and use - Disclaimers on beta status",
+            "props": [
+              {
+                "name": "risk-statement",
+                "value": "Users may over-rely on an application that is still undergoing testing if they are not informed that it may contain errors or vulnerabilities, increasing the risk of harm or reputational impact if the application does not perform as intended."
+              },
+              {
+                "name": "published",
+                "value": "2026-11-11T00:00:00+08:00"
+              },
+              {
+                "name": "last-modified",
+                "value": "2026-11-11T00:00:00+08:00"
+              }
+            ],
+            "parts": [
+              {
+                "id": "ga-21_smt",
+                "name": "statement",
+                "prose": "When a generative AI application is made available to users for testing prior to deployment, inform users (1) of the experimental/beta status of the application, (2) that it is still undergoing testing and refinement, (3) and that it may have errors or vulnerabilities."
+              },
+              {
+                "id": "ga-21_gdn",
+                "name": "guidance",
+                "prose": "Provide a clear disclaimer or label wherever users interact with the application, explaining that the application is still undergoing testing and refinement ahead of full deployment. Tailor the label to how users interact with the application, such as a banner for a web-based interface or a spoken disclaimer for a voice-based application."
+              }
+            ]
+          },
+          {
+            "id": "ga-23",
+            "title": "Deployment and use - Risk acceptance and approval",
+            "props": [
+              {
+                "name": "risk-statement",
+                "value": "Without appropriate review, shortcomings in the safeguards implemented to address AI applications’ risks may not be identified. Applications may also not receive the level of scrutiny appropriate to their risk profile, particularly where their potential impact warrants additional oversight."
+              },
+              {
+                "name": "published",
+                "value": "2026-11-11T00:00:00+08:00"
+              },
+              {
+                "name": "last-modified",
+                "value": "2026-11-11T00:00:00+08:00"
+              }
+            ],
+            "parts": [
+              {
+                "id": "ga-23_smt",
+                "name": "statement",
+                "prose": "Before progressing a generative AI application to closed beta or deployment, ensure that its risks are identified, assessed and addressed through the applicable IM8 controls, and that the following approval, declaration, and review requirements are met.\n\nPUBLIC-FACING, AGENTIC, OR NATIONAL INTEREST/SII/CII USE CASES\n\n(1) Closed beta: Obtain approval of the SSP from the Agency’s IDSC or IDSC-delegate. Declare the use case to the AI Development Group (AIDG).\n\n(2) Deployment: Obtain and complete review by AIDG.\n\nALL OTHER USE CASES\n\n(1) Closed beta: Obtain approval of the SSP from the Agency’s IDSC or IDSC-delegate.\n\n(2) Deployment: Declare the use case to AIDG.\n\nThis control does not apply to use cases, agents or assistants built within the approved operating boundaries of a Qualifying Platform, which would be considered use of AI rather than development and deployment of AI."
+              },
+              {
+                "id": "ga-23_gdn",
+                "name": "guidance",
+                "prose": "Agencies may refer to Section (E) of SNG (PMO) Circular No. 7/2026 for definitions of closed beta and deployment, and examples of the various use case categories."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

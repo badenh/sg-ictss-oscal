@@ -1,0 +1,75 @@
+profile:
+  uuid: cdbb5dfa-31c4-5ab0-be05-90e14a6137f4
+  metadata:
+    title: Low-Risk-Saas - Level 1
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
+    oscal-version: 1.1.2
+    props:
+    - name: label
+      value: low-risk-saas-level-1
+    - name: risk
+      value: low-risk-saas
+    - name: level
+      value: '1'
+    remarks: The Level 1 baseline includes controls that support a standard secure product. Agencies can
+      seek approval from the agency's ICT and Digitalisation Steering Committee (IDSC) or delegated approval
+      authority such as the agency CIO or CISO for deviations from controls in this baseline in any default
+      system security plan. Deviations must be documented in a custom System Security Plan with explanations
+      for each deviation and submitted centrally. If a control is not applicable to the system, the agency
+      does not need to seek IDSC approval but must provide explanation for why it is not applicable.
+  imports:
+  - href: trestle://profiles/low-risk-saas-level-0.yaml
+    include-all: {}
+  - href: trestle://catalogs/cybersecurity.yaml
+    include-controls:
+    - with-ids:
+      - as-5
+      - as-6
+      - as-15
+      - br-1
+      - dp-2
+      - dp-3
+      - dp-8
+      - dp-10
+      - lm-2
+      - lm-4
+      - lm-9
+      - lm-12
+      - lm-19
+      - ac-1
+      - ac-2
+      - ac-3
+      - ac-4
+      - ac-6
+      - ac-14
+      - ac-18
+      - ac-19
+      - ac-20
+      - ac-21
+      - ac-22
+      - ac-23
+      - ac-24
+      - pm-7
+      - sa-2
+      - sa-3
+      - sa-4
+  - href: trestle://catalogs/gen-ai.yaml
+    include-controls:
+    - with-ids:
+      - ga-14
+      - ga-15
+      - ga-16
+      - ga-17
+      - ga-18
+      - ga-19
+      - ga-20
+  - href: trestle://catalogs/organisational.yaml
+    include-controls:
+    - with-ids:
+      - tp-4
+  merge:
+    combine:
+      method: merge
+    as-is: true
+  modify: {}

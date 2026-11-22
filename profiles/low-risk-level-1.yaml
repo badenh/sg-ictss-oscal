@@ -2,8 +2,8 @@ profile:
   uuid: 2356e646-bf44-574d-9ad5-53ac3d793cc7
   metadata:
     title: Low-Risk - Level 1
-    last-modified: '2026-03-24T00:00:00+08:00'
-    version: 2026.03.24
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
     oscal-version: 1.1.2
     props:
     - name: label
@@ -42,7 +42,7 @@ profile:
   imports:
   - href: trestle://profiles/low-risk-level-0.yaml
     include-all: {}
-  - href: trestle://catalogs/im8-reform.yaml
+  - href: trestle://catalogs/cybersecurity.yaml
     include-controls:
     - with-ids:
       - as-1
@@ -51,7 +51,6 @@ profile:
       - as-4
       - as-5
       - as-6
-      - as-7
       - as-8
       - as-9
       - as-11
@@ -90,10 +89,7 @@ profile:
       - lm-10
       - ac-1
       - ac-2
-      - ac-3
       - ac-4
-      - ac-5
-      - ac-6
       - ac-7
       - ac-8
       - ac-9
@@ -104,8 +100,6 @@ profile:
       - cs-7
       - cs-9
       - cs-10
-      - pm-1
-      - pm-2
       - pm-6
       - is-1
       - is-2
@@ -116,6 +110,7 @@ profile:
       - is-7
       - is-9
       - is-10
+      - is-15
       - sd-1
       - sd-2
       - sd-4

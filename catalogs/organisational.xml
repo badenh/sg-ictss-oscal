@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<catalog xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="53293db2-5737-58b1-81bf-38d719219e0c">
+   <metadata>
+      <title>Organisational Control Catalog</title>
+      <last-modified>2026-11-11T00:00:00+08:00</last-modified>
+      <version>2026.11.11</version>
+      <oscal-version>1.1.2</oscal-version>
+   </metadata>
+   <group id="tp">
+      <title>TP</title>
+      <control id="tp-4">
+         <title>Contracts to Govern Third-Party Scope and Responsibilities</title>
+         <prop name="risk-statement" value="Establishing contracts or equivalent instruments using standardised templates ensures consistent vendor obligations, clear accountability, and robust legal frameworks, thereby strengthening project success and security posture." />
+         <prop name="published" value="2026-11-10T00:00:00+08:00" />
+         <prop name="last-modified" value="2026-11-10T00:00:00+08:00" />
+         <part id="tp-4_smt" name="statement">
+            <p>Establish contracts or equivalent instruments with third parties to define and govern the scope, responsibilities, security requirements, and compliance obligations for vendor-assigned work.</p>
+         </part>
+         <part id="tp-4_gdn" name="guidance">
+            <p>Agencies should utilise Standard ICT Contract Templates with contract clauses covering: scope of work and service levels; data handling procedures across environments; monitoring SOPs and audit rights; incident reporting and breach protocols; governance and compliance requirements; subcontractor management with approval and disclosure obligations; and business continuity planning including joint emergency exercises for critical systems.</p>
+            <p>Agencies should consider engaging offshore resources through a local Third Party selected from GovTech’s bulk tender. If Agencies are not able to engage offshore resources through a local Third Party selected from GovTech’s bulk tender, Agencies should ensure that the relevant offshore development contractual provisions from the ICT Contract Template for Offshore Development are incorporated in the contract. On award of the contract or equivalent instrument, Agencies can consider to include the following into their exit management plans:</p>
+            <p>(a) Obligations of the Third Party during the transition period, including transfer of knowledge, deliverables, or services to another Third Party or to the Agency; (b) Option for the Agency to buy back equipment and software from the Third Party based on a formula for price determination; (c) Transfer of relevant sub-contractor contracts and leases (e.g., maintenance and licensing contracts) to another Third Party or to the Agency (d) Transfer of data, data structures and methodologies to another Third Party or to the Agency; (e) Transfer or critical Third Party staff to another Third Party or to the Agency; (f) Destruction of data by the Third Party; (g) Retrieval of any assets that are provided to the Third Party; and (h) Any other agency-specific requirements to be adhered to by the Third Party.</p>
+         </part>
+      </control>
+   </group>
+</catalog>

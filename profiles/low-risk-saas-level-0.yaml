@@ -1,0 +1,35 @@
+profile:
+  uuid: 96f16eff-3f85-535f-9bba-4f1810ad8b82
+  metadata:
+    title: Low-Risk-Saas - Level 0
+    last-modified: '2026-11-19T00:00:00+08:00'
+    version: 2026.11.19
+    oscal-version: 1.1.2
+    props:
+    - name: label
+      value: low-risk-saas-level-0
+    - name: risk
+      value: low-risk-saas
+    - name: level
+      value: '0'
+    remarks: The Level 0 baseline includes controls that provide central oversight of systems' security.
+      Agencies cannot deviate from controls in this baseline.
+  imports:
+  - href: trestle://catalogs/cybersecurity.yaml
+    include-controls:
+    - with-ids:
+      - pm-2
+      - pm-3
+      - pm-4
+      - pm-5
+      - sa-1
+  - href: trestle://catalogs/gen-ai.yaml
+    include-controls:
+    - with-ids:
+      - ga-10
+      - ga-23
+  merge:
+    combine:
+      method: merge
+    as-is: true
+  modify: {}

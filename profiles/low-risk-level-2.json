@@ -3,8 +3,8 @@
     "uuid": "7a7a107b-ca1a-53b3-8853-68c7eb494e3c",
     "metadata": {
       "title": "Low-Risk - Level 2",
-      "last-modified": "2026-03-24T00:00:00+08:00",
-      "version": "2026.03.24",
+      "last-modified": "2026-11-19T00:00:00+08:00",
+      "version": "2026.11.19",
       "oscal-version": "1.1.2",
       "props": [
         {
@@ -65,7 +65,7 @@
         "include-all": {}
       },
       {
-        "href": "trestle://catalogs/im8-reform.json",
+        "href": "trestle://catalogs/cybersecurity.json",
         "include-controls": [
           {
             "with-ids": [

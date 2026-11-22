@@ -1,0 +1,48 @@
+{
+  "profile": {
+    "uuid": "0c8990ef-ade0-55b7-87ff-ab629ece0071",
+    "metadata": {
+      "title": "Gen-Ai - Level 0",
+      "last-modified": "2026-11-11T00:00:00+08:00",
+      "version": "2026.11.11",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "label",
+          "value": "gen-ai-level-0"
+        },
+        {
+          "name": "risk",
+          "value": "gen-ai"
+        },
+        {
+          "name": "level",
+          "value": "0"
+        }
+      ],
+      "remarks": "The Level 0 baseline includes controls that provide central oversight of systems' security. Agencies cannot deviate from controls in this baseline."
+    },
+    "imports": [
+      {
+        "href": "trestle://catalogs/gen-ai.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "ga-9",
+              "ga-11",
+              "ga-21",
+              "ga-23"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "combine": {
+        "method": "merge"
+      },
+      "as-is": true
+    },
+    "modify": {}
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "profile": {
+    "uuid": "684f6120-696d-5101-950c-bfc25c92c494",
+    "metadata": {
+      "title": "Medium-Risk-Saas - Level 0",
+      "last-modified": "2026-11-19T00:00:00+08:00",
+      "version": "2026.11.19",
+      "oscal-version": "1.1.2",
+      "props": [
+        {
+          "name": "label",
+          "value": "medium-risk-saas-level-0"
+        },
+        {
+          "name": "risk",
+          "value": "medium-risk-saas"
+        },
+        {
+          "name": "level",
+          "value": "0"
+        }
+      ],
+      "remarks": "The Level 0 baseline includes controls that provide central oversight of systems' security. Agencies cannot deviate from controls in this baseline."
+    },
+    "imports": [
+      {
+        "href": "trestle://catalogs/cybersecurity.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "pm-2",
+              "pm-3",
+              "pm-4",
+              "pm-5",
+              "pm-8",
+              "sa-1"
+            ]
+          }
+        ]
+      },
+      {
+        "href": "trestle://catalogs/gen-ai.json",
+        "include-controls": [
+          {
+            "with-ids": [
+              "ga-10",
+              "ga-23"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "combine": {
+        "method": "merge"
+      },
+      "as-is": true
+    },
+    "modify": {}
+  }
+}

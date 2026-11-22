@@ -3,8 +3,8 @@
     "uuid": "fb4a54b8-603a-5fb6-a0a5-e9aaf94c7a8b",
     "metadata": {
       "title": "Medium-Risk - Level 0",
-      "last-modified": "2026-03-24T00:00:00+08:00",
-      "version": "2026.03.24",
+      "last-modified": "2026-11-19T00:00:00+08:00",
+      "version": "2026.11.19",
       "oscal-version": "1.1.2",
       "props": [
         {
@@ -68,36 +68,23 @@
     },
     "imports": [
       {
-        "href": "trestle://catalogs/im8-reform.json",
+        "href": "trestle://catalogs/cybersecurity.json",
         "include-controls": [
           {
             "with-ids": [
-              "as-1",
-              "as-3",
               "as-7",
-              "as-8",
-              "st-1",
-              "st-3",
-              "st-4",
-              "ns-1",
-              "ns-5",
-              "br-1",
               "dp-1",
-              "lm-3",
-              "lm-4",
-              "lm-6",
-              "lm-9",
               "lm-12",
-              "ac-2",
               "ac-3",
               "ac-5",
               "ac-6",
+              "pm-1",
+              "pm-2",
               "pm-3",
               "pm-4",
               "pm-5",
               "is-11",
-              "is-14",
-              "sd-8"
+              "is-14"
             ]
           }
         ]

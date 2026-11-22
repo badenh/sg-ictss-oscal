@@ -2,8 +2,8 @@
 <profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="fb4a54b8-603a-5fb6-a0a5-e9aaf94c7a8b">
    <metadata>
       <title>Medium-Risk - Level 0</title>
-      <last-modified>2026-03-24T00:00:00+08:00</last-modified>
-      <version>2026.03.24</version>
+      <last-modified>2026-11-19T00:00:00+08:00</last-modified>
+      <version>2026.11.19</version>
       <oscal-version>1.1.2</oscal-version>
       <prop name="label" value="medium-risk-level-0" />
       <prop name="risk" value="medium-risk" />
@@ -38,34 +38,21 @@
          <p>The Level 0 baseline includes controls that provide central oversight of systems' security. Agencies cannot deviate from controls in this baseline.</p>
       </remarks>
    </metadata>
-   <import href="trestle://catalogs/im8-reform.xml">
+   <import href="trestle://catalogs/cybersecurity.xml">
       <include-controls>
-         <with-id>as-1</with-id>
-         <with-id>as-3</with-id>
          <with-id>as-7</with-id>
-         <with-id>as-8</with-id>
-         <with-id>st-1</with-id>
-         <with-id>st-3</with-id>
-         <with-id>st-4</with-id>
-         <with-id>ns-1</with-id>
-         <with-id>ns-5</with-id>
-         <with-id>br-1</with-id>
          <with-id>dp-1</with-id>
-         <with-id>lm-3</with-id>
-         <with-id>lm-4</with-id>
-         <with-id>lm-6</with-id>
-         <with-id>lm-9</with-id>
          <with-id>lm-12</with-id>
-         <with-id>ac-2</with-id>
          <with-id>ac-3</with-id>
          <with-id>ac-5</with-id>
          <with-id>ac-6</with-id>
+         <with-id>pm-1</with-id>
+         <with-id>pm-2</with-id>
          <with-id>pm-3</with-id>
          <with-id>pm-4</with-id>
          <with-id>pm-5</with-id>
          <with-id>is-11</with-id>
          <with-id>is-14</with-id>
-         <with-id>sd-8</with-id>
       </include-controls>
    </import>
    <merge>
